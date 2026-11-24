@@ -62,7 +62,9 @@ func (c *Client) ArchiveEnvironment(ctx context.Context, environmentID string, s
 	return &wrap.Environment, nil
 }
 
-// ListEnvironments lists Environments with optional query filters.
+// ListEnvironments lists shared templates first, followed by account environments.
+// Tag identifies the source; template items carry TemplateVersion and use ID as template_id.
+// Tag optionally filters the source; Limit and Page apply after filtering.
 func (c *Client) ListEnvironments(
 	ctx context.Context,
 	params *environment.EnvironmentsListParams,
