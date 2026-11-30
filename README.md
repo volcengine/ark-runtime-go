@@ -119,6 +119,20 @@ func main() {
 }
 ```
 
+### Audio generation
+
+`client.GenerateAudio(ctx, request)` calls the synchronous `/contents/generations`
+endpoint for reference generation, audio separation, or video dubbing. Construct
+the typed request with `arkruntime/model/audiogeneration`; audio, image, and video inputs
+must specify their scene's `Role`. The response exposes HTTP headers through
+`GetHeader()` and uses the SDK's standard API errors, retries, and cancellation.
+This is separate from asynchronous video generation tasks.
+
+See the [three-scene example](examples/volc/audiogeneration) and its
+[run instructions](examples/README.md#audio-generation). Optional fields remain
+omitted unless set with a `NewOptNil...` constructor; use `SetToNull()` for an
+explicit JSON null. Explicit zero and false are preserved.
+
 ## Request extensions
 
 All APIs with JSON object request bodies accept additional top-level fields
