@@ -25,6 +25,35 @@ func (s *AudioURL) SetURL(val string) {
 	s.URL = val
 }
 
+// Breakdown of the completion tokens of a 3D generation task.
+// Ref: #/components/schemas/CompletionTokensDetails
+type CompletionTokensDetails struct {
+	// Tokens consumed by geometry generation; 0 when the task has none.
+	GeometryTokens int64 `json:"geometry_tokens"`
+	// Tokens consumed by texture generation; 0 when the task has none.
+	TextureTokens int64 `json:"texture_tokens"`
+}
+
+// GetGeometryTokens returns the value of GeometryTokens.
+func (s *CompletionTokensDetails) GetGeometryTokens() int64 {
+	return s.GeometryTokens
+}
+
+// GetTextureTokens returns the value of TextureTokens.
+func (s *CompletionTokensDetails) GetTextureTokens() int64 {
+	return s.TextureTokens
+}
+
+// SetGeometryTokens sets the value of GeometryTokens.
+func (s *CompletionTokensDetails) SetGeometryTokens(val int64) {
+	s.GeometryTokens = val
+}
+
+// SetTextureTokens sets the value of TextureTokens.
+func (s *CompletionTokensDetails) SetTextureTokens(val int64) {
+	s.TextureTokens = val
+}
+
 // Snapshot of a content-generation task.
 // Ref: #/components/schemas/ContentGenerationTask
 type ContentGenerationTask struct {
@@ -1215,6 +1244,52 @@ func (o OptBool) Or(d bool) bool {
 	return d
 }
 
+// NewOptCompletionTokensDetails returns new OptCompletionTokensDetails with value set to v.
+func NewOptCompletionTokensDetails(v CompletionTokensDetails) OptCompletionTokensDetails {
+	return OptCompletionTokensDetails{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptCompletionTokensDetails is optional CompletionTokensDetails.
+type OptCompletionTokensDetails struct {
+	Value CompletionTokensDetails
+	Set   bool
+}
+
+// IsSet returns true if OptCompletionTokensDetails was set.
+func (o OptCompletionTokensDetails) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptCompletionTokensDetails) Reset() {
+	var v CompletionTokensDetails
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptCompletionTokensDetails) SetTo(v CompletionTokensDetails) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptCompletionTokensDetails) Get() (v CompletionTokensDetails, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptCompletionTokensDetails) Or(d CompletionTokensDetails) CompletionTokensDetails {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptDraftTask returns new OptDraftTask with value set to v.
 func NewOptDraftTask(v DraftTask) OptDraftTask {
 	return OptDraftTask{
@@ -2139,6 +2214,9 @@ func (s *TaskStatus) UnmarshalText(data []byte) error {
 type TaskUsage struct {
 	// Tokens consumed by the completion.
 	CompletionTokens int64 `json:"completion_tokens"`
+	// Geometry / texture breakdown of `completion_tokens`, returned by 3D
+	// generation tasks. The two parts add up to `completion_tokens`.
+	CompletionTokensDetails OptCompletionTokensDetails `json:"completion_tokens_details"`
 	// Total tokens consumed by the request.
 	TotalTokens int64 `json:"total_tokens"`
 	// Per-tool usage breakdown.
@@ -2148,6 +2226,11 @@ type TaskUsage struct {
 // GetCompletionTokens returns the value of CompletionTokens.
 func (s *TaskUsage) GetCompletionTokens() int64 {
 	return s.CompletionTokens
+}
+
+// GetCompletionTokensDetails returns the value of CompletionTokensDetails.
+func (s *TaskUsage) GetCompletionTokensDetails() OptCompletionTokensDetails {
+	return s.CompletionTokensDetails
 }
 
 // GetTotalTokens returns the value of TotalTokens.
@@ -2163,6 +2246,11 @@ func (s *TaskUsage) GetToolUsage() OptToolUsage {
 // SetCompletionTokens sets the value of CompletionTokens.
 func (s *TaskUsage) SetCompletionTokens(val int64) {
 	s.CompletionTokens = val
+}
+
+// SetCompletionTokensDetails sets the value of CompletionTokensDetails.
+func (s *TaskUsage) SetCompletionTokensDetails(val OptCompletionTokensDetails) {
+	s.CompletionTokensDetails = val
 }
 
 // SetTotalTokens sets the value of TotalTokens.
