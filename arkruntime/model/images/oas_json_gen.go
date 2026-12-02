@@ -1908,6 +1908,106 @@ func (s *OptLayerDecompositionOptions) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
+// Encode encodes BoundingBox as json.
+func (o OptNilBoundingBox) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes BoundingBox from json.
+func (o *OptNilBoundingBox) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptNilBoundingBox to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v BoundingBox
+		o.Value = v
+		o.Set = true
+		o.Null = true
+		return nil
+	}
+	o.Set = true
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptNilBoundingBox) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptNilBoundingBox) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes float64 as json.
+func (o OptNilFloat64) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	if o.Null {
+		e.Null()
+		return
+	}
+	e.Float64(float64(o.Value))
+}
+
+// Decode decodes float64 from json.
+func (o *OptNilFloat64) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptNilFloat64 to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v float64
+		o.Value = v
+		o.Set = true
+		o.Null = true
+		return nil
+	}
+	o.Set = true
+	o.Null = false
+	v, err := d.Float64()
+	if err != nil {
+		return err
+	}
+	o.Value = float64(v)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptNilFloat64) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptNilFloat64) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes OptimizePromptMode as json.
 func (o OptOptimizePromptMode) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -2648,6 +2748,18 @@ func (s *TextLine) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.UnrotatedBoundingBox.Set {
+			e.FieldStart("unrotated_bounding_box")
+			s.UnrotatedBoundingBox.Encode(e)
+		}
+	}
+	{
+		if s.RotationAngle.Set {
+			e.FieldStart("rotation_angle")
+			s.RotationAngle.Encode(e)
+		}
+	}
+	{
 		if s.Runs != nil {
 			e.FieldStart("runs")
 			e.ArrStart()
@@ -2659,9 +2771,11 @@ func (s *TextLine) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfTextLine = [2]string{
+var jsonFieldsNameOfTextLine = [4]string{
 	0: "bounding_box",
-	1: "runs",
+	1: "unrotated_bounding_box",
+	2: "rotation_angle",
+	3: "runs",
 }
 
 // Decode decodes TextLine from json.
@@ -2681,6 +2795,26 @@ func (s *TextLine) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"bounding_box\"")
+			}
+		case "unrotated_bounding_box":
+			if err := func() error {
+				s.UnrotatedBoundingBox.Reset()
+				if err := s.UnrotatedBoundingBox.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"unrotated_bounding_box\"")
+			}
+		case "rotation_angle":
+			if err := func() error {
+				s.RotationAngle.Reset()
+				if err := s.RotationAngle.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"rotation_angle\"")
 			}
 		case "runs":
 			if err := func() error {
@@ -2951,9 +3085,21 @@ func (s *TextStyle) encodeFields(e *jx.Encoder) {
 			s.Translucent.Encode(e)
 		}
 	}
+	{
+		if s.FontSize.Set {
+			e.FieldStart("font_size")
+			s.FontSize.Encode(e)
+		}
+	}
+	{
+		if s.LetterSpacing.Set {
+			e.FieldStart("letter_spacing")
+			s.LetterSpacing.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfTextStyle = [8]string{
+var jsonFieldsNameOfTextStyle = [10]string{
 	0: "similar_font_family",
 	1: "foreground_color",
 	2: "bold",
@@ -2962,6 +3108,8 @@ var jsonFieldsNameOfTextStyle = [8]string{
 	5: "strikethrough",
 	6: "shadow",
 	7: "translucent",
+	8: "font_size",
+	9: "letter_spacing",
 }
 
 // Decode decodes TextStyle from json.
@@ -3051,6 +3199,26 @@ func (s *TextStyle) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"translucent\"")
+			}
+		case "font_size":
+			if err := func() error {
+				s.FontSize.Reset()
+				if err := s.FontSize.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"font_size\"")
+			}
+		case "letter_spacing":
+			if err := func() error {
+				s.LetterSpacing.Reset()
+				if err := s.LetterSpacing.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"letter_spacing\"")
 			}
 		default:
 			return d.Skip()

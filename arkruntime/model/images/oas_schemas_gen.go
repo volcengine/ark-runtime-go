@@ -1290,6 +1290,132 @@ func (o OptLayerDecompositionOptions) Or(d LayerDecompositionOptions) LayerDecom
 	return d
 }
 
+// NewOptNilBoundingBox returns new OptNilBoundingBox with value set to v.
+func NewOptNilBoundingBox(v BoundingBox) OptNilBoundingBox {
+	return OptNilBoundingBox{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilBoundingBox is optional nullable BoundingBox.
+type OptNilBoundingBox struct {
+	Value BoundingBox
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilBoundingBox was set.
+func (o OptNilBoundingBox) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilBoundingBox) Reset() {
+	var v BoundingBox
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilBoundingBox) SetTo(v BoundingBox) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilBoundingBox) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilBoundingBox) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v BoundingBox
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilBoundingBox) Get() (v BoundingBox, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilBoundingBox) Or(d BoundingBox) BoundingBox {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNilFloat64 returns new OptNilFloat64 with value set to v.
+func NewOptNilFloat64(v float64) OptNilFloat64 {
+	return OptNilFloat64{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilFloat64 is optional nullable float64.
+type OptNilFloat64 struct {
+	Value float64
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilFloat64 was set.
+func (o OptNilFloat64) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilFloat64) Reset() {
+	var v float64
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilFloat64) SetTo(v float64) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilFloat64) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilFloat64) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v float64
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilFloat64) Get() (v float64, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilFloat64) Or(d float64) float64 {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptOptimizePromptMode returns new OptOptimizePromptMode with value set to v.
 func NewOptOptimizePromptMode(v OptimizePromptMode) OptOptimizePromptMode {
 	return OptOptimizePromptMode{
@@ -2093,6 +2219,10 @@ func (s *SequentialImageGenerationOptions) SetMaxImages(val OptInt32) {
 type TextLine struct {
 	// Text-line bounds in base-image coordinates.
 	BoundingBox OptBoundingBox `json:"bounding_box"`
+	// Fitted text bounds before rotation, in base-image coordinates. Null when unavailable.
+	UnrotatedBoundingBox OptNilBoundingBox `json:"unrotated_bounding_box"`
+	// Signed text-axis rotation in degrees. Zero for horizontal text, null when unavailable.
+	RotationAngle OptNilFloat64 `json:"rotation_angle"`
 	// Text segments with individual styles.
 	Runs []TextRun `json:"runs"`
 }
@@ -2100,6 +2230,16 @@ type TextLine struct {
 // GetBoundingBox returns the value of BoundingBox.
 func (s *TextLine) GetBoundingBox() OptBoundingBox {
 	return s.BoundingBox
+}
+
+// GetUnrotatedBoundingBox returns the value of UnrotatedBoundingBox.
+func (s *TextLine) GetUnrotatedBoundingBox() OptNilBoundingBox {
+	return s.UnrotatedBoundingBox
+}
+
+// GetRotationAngle returns the value of RotationAngle.
+func (s *TextLine) GetRotationAngle() OptNilFloat64 {
+	return s.RotationAngle
 }
 
 // GetRuns returns the value of Runs.
@@ -2110,6 +2250,16 @@ func (s *TextLine) GetRuns() []TextRun {
 // SetBoundingBox sets the value of BoundingBox.
 func (s *TextLine) SetBoundingBox(val OptBoundingBox) {
 	s.BoundingBox = val
+}
+
+// SetUnrotatedBoundingBox sets the value of UnrotatedBoundingBox.
+func (s *TextLine) SetUnrotatedBoundingBox(val OptNilBoundingBox) {
+	s.UnrotatedBoundingBox = val
+}
+
+// SetRotationAngle sets the value of RotationAngle.
+func (s *TextLine) SetRotationAngle(val OptNilFloat64) {
+	s.RotationAngle = val
 }
 
 // SetRuns sets the value of Runs.
@@ -2186,6 +2336,12 @@ type TextStyle struct {
 	Strikethrough   OptBool   `json:"strikethrough"`
 	Shadow          OptBool   `json:"shadow"`
 	Translucent     OptBool   `json:"translucent"`
+	// Estimated font size in pixels, fitted once per line and shared by its runs. Omitted when
+	// unavailable.
+	FontSize OptFloat64 `json:"font_size"`
+	// Estimated spacing between characters in pixels, fitted once per line and shared by its runs.
+	// Omitted when unavailable.
+	LetterSpacing OptFloat64 `json:"letter_spacing"`
 }
 
 // GetSimilarFontFamily returns the value of SimilarFontFamily.
@@ -2228,6 +2384,16 @@ func (s *TextStyle) GetTranslucent() OptBool {
 	return s.Translucent
 }
 
+// GetFontSize returns the value of FontSize.
+func (s *TextStyle) GetFontSize() OptFloat64 {
+	return s.FontSize
+}
+
+// GetLetterSpacing returns the value of LetterSpacing.
+func (s *TextStyle) GetLetterSpacing() OptFloat64 {
+	return s.LetterSpacing
+}
+
 // SetSimilarFontFamily sets the value of SimilarFontFamily.
 func (s *TextStyle) SetSimilarFontFamily(val OptString) {
 	s.SimilarFontFamily = val
@@ -2266,6 +2432,16 @@ func (s *TextStyle) SetShadow(val OptBool) {
 // SetTranslucent sets the value of Translucent.
 func (s *TextStyle) SetTranslucent(val OptBool) {
 	s.Translucent = val
+}
+
+// SetFontSize sets the value of FontSize.
+func (s *TextStyle) SetFontSize(val OptFloat64) {
+	s.FontSize = val
+}
+
+// SetLetterSpacing sets the value of LetterSpacing.
+func (s *TextStyle) SetLetterSpacing(val OptFloat64) {
+	s.LetterSpacing = val
 }
 
 // Ref: #/components/schemas/Tool
