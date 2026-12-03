@@ -111,6 +111,119 @@ func (s *AudioURL) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
+func (s *CompletionTokensDetails) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *CompletionTokensDetails) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("geometry_tokens")
+		e.Int64(s.GeometryTokens)
+	}
+	{
+		e.FieldStart("texture_tokens")
+		e.Int64(s.TextureTokens)
+	}
+}
+
+var jsonFieldsNameOfCompletionTokensDetails = [2]string{
+	0: "geometry_tokens",
+	1: "texture_tokens",
+}
+
+// Decode decodes CompletionTokensDetails from json.
+func (s *CompletionTokensDetails) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CompletionTokensDetails to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "geometry_tokens":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Int64()
+				s.GeometryTokens = int64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"geometry_tokens\"")
+			}
+		case "texture_tokens":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Int64()
+				s.TextureTokens = int64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"texture_tokens\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode CompletionTokensDetails")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfCompletionTokensDetails) {
+					name = jsonFieldsNameOfCompletionTokensDetails[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CompletionTokensDetails) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CompletionTokensDetails) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
 func (s *ContentGenerationTask) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
@@ -2207,6 +2320,39 @@ func (s *OptBool) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
+// Encode encodes CompletionTokensDetails as json.
+func (o OptCompletionTokensDetails) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes CompletionTokensDetails from json.
+func (o *OptCompletionTokensDetails) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptCompletionTokensDetails to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptCompletionTokensDetails) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptCompletionTokensDetails) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes DraftTask as json.
 func (o OptDraftTask) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -2992,6 +3138,12 @@ func (s *TaskUsage) encodeFields(e *jx.Encoder) {
 		e.Int64(s.CompletionTokens)
 	}
 	{
+		if s.CompletionTokensDetails.Set {
+			e.FieldStart("completion_tokens_details")
+			s.CompletionTokensDetails.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("total_tokens")
 		e.Int64(s.TotalTokens)
 	}
@@ -3003,10 +3155,11 @@ func (s *TaskUsage) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfTaskUsage = [3]string{
+var jsonFieldsNameOfTaskUsage = [4]string{
 	0: "completion_tokens",
-	1: "total_tokens",
-	2: "tool_usage",
+	1: "completion_tokens_details",
+	2: "total_tokens",
+	3: "tool_usage",
 }
 
 // Decode decodes TaskUsage from json.
@@ -3030,8 +3183,18 @@ func (s *TaskUsage) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"completion_tokens\"")
 			}
+		case "completion_tokens_details":
+			if err := func() error {
+				s.CompletionTokensDetails.Reset()
+				if err := s.CompletionTokensDetails.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"completion_tokens_details\"")
+			}
 		case "total_tokens":
-			requiredBitSet[0] |= 1 << 1
+			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
 				v, err := d.Int64()
 				s.TotalTokens = int64(v)
@@ -3062,7 +3225,7 @@ func (s *TaskUsage) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000011,
+		0b00000101,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
