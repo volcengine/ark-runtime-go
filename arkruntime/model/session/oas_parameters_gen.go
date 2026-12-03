@@ -137,8 +137,15 @@ type SessionsArchiveParams struct {
 	SessionId string
 }
 
+// SessionsForkParams is parameters of Sessions_fork operation.
+type SessionsForkParams struct {
+	SessionId string
+}
+
 // SessionsListParams is parameters of Sessions_list operation.
 type SessionsListParams struct {
+	// 按 Sandbox 绑定精确过滤；与创建和响应中的 sandbox.sandbox_id 同一语义。.
+	SandboxSandboxID OptString `json:",omitempty,omitzero" query:"sandbox.sandbox_id"`
 	// 是否包含已归档会话。省略或 false 时排除 archived_at 非空或 status=terminated
 	// 的会话；
 	// true 时包含这些会话，其他筛选条件仍生效。查询 terminated 会话需同时传
@@ -175,7 +182,8 @@ type SessionsRemoveParams struct {
 
 // SessionsRetrieveParams is parameters of Sessions_retrieve operation.
 type SessionsRetrieveParams struct {
-	SessionId string
+	SessionId        string
+	SandboxSandboxID OptString `json:",omitempty,omitzero" query:"sandbox.sandbox_id"`
 }
 
 // SessionsUpdateParams is parameters of Sessions_update operation.

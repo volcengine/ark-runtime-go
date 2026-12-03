@@ -357,6 +357,12 @@ func (c *Client) sendRequest(client *http.Client, req *http.Request, v model.Res
 		return c.handleErrorResp(res)
 	}
 
+	if res.StatusCode == http.StatusNoContent {
+		if empty, ok := v.(interface{ setNoContent() }); ok {
+			empty.setNoContent()
+			return nil
+		}
+	}
 	err = decodeResponse(res.Body, v)
 	if err != nil {
 		err = &model.RequestError{
