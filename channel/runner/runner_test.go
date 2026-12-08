@@ -168,6 +168,13 @@ func (p acceptingProvider) Start(ctx context.Context, accept func(context.Contex
 }
 func (acceptingProvider) Deliver(context.Context, core.Delivery) (string, error) { return "om", nil }
 
+func newLoopbackTestClient(t *testing.T) *http.Client {
+	t.Helper()
+	client := &http.Client{Transport: &http.Transport{}}
+	t.Cleanup(client.CloseIdleConnections)
+	return client
+}
+
 func TestRunServesAdminMetricsAndLogs(t *testing.T) {
 	listener, err := net.Listen("tcp", "127.0.0.1:0")
 	require.NoError(t, err)
@@ -193,9 +200,10 @@ func TestRunServesAdminMetricsAndLogs(t *testing.T) {
 	done := make(chan error, 1)
 	go func() { done <- runWith(ctx, config, deps) }()
 	<-started
+	client := newLoopbackTestClient(t)
 	var body string
 	require.Eventually(t, func() bool {
-		resp, err := http.Get("http://" + addr + "/metrics")
+		resp, err := client.Get("http://" + addr + "/metrics")
 		if err != nil {
 			return false
 		}
@@ -204,7 +212,7 @@ func TestRunServesAdminMetricsAndLogs(t *testing.T) {
 		body = string(raw)
 		return strings.Contains(body, `event="ingress",status="accepted"`) && strings.Contains(body, "channel_queue_queued_turns")
 	}, 3*time.Second, 20*time.Millisecond)
-	resp, err := http.Get("http://" + addr + "/readyz")
+	resp, err := client.Get("http://" + addr + "/readyz")
 	require.NoError(t, err)
 	_ = resp.Body.Close()
 	require.Equal(t, http.StatusOK, resp.StatusCode)

@@ -121,7 +121,9 @@ func main() {
 	if err != nil {
 		fmt.Printf("failed to list content generation tasks: %v\n", err)
 	} else {
-		fmt.Printf("ListContentGenerationTasks returned %d results\n", listResp.Total)
+		if total, ok := listResp.Total.Get(); ok {
+			fmt.Printf("ListContentGenerationTasks returned %d results\n", total)
+		}
 		for _, item := range listResp.Items {
 			if v, ok := item.ServiceTier.Get(); ok {
 				fmt.Printf("List Item ServiceTier: %s\n", v)

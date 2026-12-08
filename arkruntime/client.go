@@ -133,7 +133,16 @@ func newClientForCloud(cloud Cloud, setters ...ConfigOption) *Client {
 // NewClientWithConfig creates new API client for specified config.
 func newClientWithConfig(config clientConfig) *Client {
 	var arkClient *ark.ARK
+	// The Volcengine SDK configures its transport's proxy during initialization.
+	arkHTTPClient := *http.DefaultClient
+	if arkHTTPClient.Transport == nil {
+		arkHTTPClient.Transport = http.DefaultTransport
+	}
+	if transport, ok := arkHTTPClient.Transport.(*http.Transport); ok {
+		arkHTTPClient.Transport = transport.Clone()
+	}
 	arkConfig := volcengine.NewConfig().
+		WithHTTPClient(&arkHTTPClient).
 		WithCredentials(credentials.NewStaticCredentials(config.ak, config.sk, "")).
 		WithRegion(config.region)
 
@@ -357,6 +366,12 @@ func (c *Client) sendRequest(client *http.Client, req *http.Request, v model.Res
 		return c.handleErrorResp(res)
 	}
 
+	if res.StatusCode == http.StatusNoContent {
+		if empty, ok := v.(interface{ setNoContent() }); ok {
+			empty.setNoContent()
+			return nil
+		}
+	}
 	err = decodeResponse(res.Body, v)
 	if err != nil {
 		err = &model.RequestError{

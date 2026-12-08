@@ -5,6 +5,23 @@
 
 package environment
 
+// EnvironmentBuildsCreateParams is parameters of EnvironmentBuilds_create operation.
+type EnvironmentBuildsCreateParams struct {
+	// Environment ID 或基础模板 ID；模板使用当前最新已发布配置。.
+	EnvironmentId string
+	// 非空白幂等键，服务端按 UTF-8 编码限制为最多 128 字节。.
+	IdempotencyKey string
+}
+
+// EnvironmentBuildsListParams is parameters of EnvironmentBuilds_list operation.
+type EnvironmentBuildsListParams struct {
+	// Environment ID 或基础模板 ID；模板使用当前最新已发布配置。.
+	EnvironmentId string
+	// 上一页返回的游标，按原值传回。.
+	Before OptString `json:",omitempty,omitzero" query:"before"`
+	Limit  OptInt32  `json:",omitempty,omitzero" query:"limit"`
+}
+
 // EnvironmentWorkAckParams is parameters of EnvironmentWork_ack operation.
 type EnvironmentWorkAckParams struct {
 	EnvironmentId string
@@ -55,6 +72,8 @@ type EnvironmentsArchiveParams struct {
 
 // EnvironmentsListParams is parameters of Environments_list operation.
 type EnvironmentsListParams struct {
+	// 来源筛选，与响应 tag 一致；省略或空值时模板优先，统一分页。.
+	Tag OptListEnvironmentsQueryTag `json:",omitempty,omitzero" query:"tag"`
 	// 是否包含已归档资源。省略或 false 时排除已归档，true
 	// 时同时返回未归档与已归档资源。.
 	IncludeArchived OptBool `json:",omitempty,omitzero" query:"include_archived"`

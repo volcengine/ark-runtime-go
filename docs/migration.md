@@ -159,3 +159,15 @@ from these example defaults.
 
 Review every migrated request and event handler against the corresponding
 regional example before calling the migration complete.
+
+## Upgrading Managed Agents sessions to v0.27.0
+
+A sandbox-bound Session can omit `environment_id`. Upgrade consumers before
+enabling responses that omit the field: v0.15.0 through v0.26.0 require it
+when decoding a Session. In v0.27.0, use
+`id, present := s.EnvironmentID.Get()` to distinguish omission from a value.
+When constructing a Session, use `session.NewOptString(id)` for a known ID.
+
+`SessionUsage` and `OptNilSessionUsage` now contain per-video usage slices.
+Compare the fields your application uses and use a stable identifier as a map
+key if you previously keyed a map by the entire usage struct.

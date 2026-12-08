@@ -18,6 +18,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
+	"github.com/volcengine/ark-runtime-go/arkruntime/model/vault"
+
 	core "github.com/volcengine/ark-runtime-go/channel/internal/runtime"
 	"github.com/volcengine/ark-runtime-go/channel/ma"
 )
@@ -381,12 +383,22 @@ func TestUploadFileFailedStatusIsError(t *testing.T) {
 }
 
 func TestUpsertEnvCredentialCreatesThenUpdatesManagedOnly(t *testing.T) {
+	// The standalone channel pins v0.21. The workspace uses the current SDK schema.
+	listField := "credentials"
+	if _, current := any(&vault.ListCredentialsResponse{}).(interface{ GetData() []vault.Credential }); current {
+		listField = "data"
+	}
 	var created, updated map[string]any
 	existing := ""
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
 		case r.Method == http.MethodGet && r.URL.Path == "/api/v3/vaults/vlt_1/credentials":
-			_, _ = io.WriteString(w, `{"credentials":[`+existing+`]}`)
+			if r.URL.Query().Get("page") == "" {
+				_ = json.NewEncoder(w).Encode(map[string]any{listField: []any{}, "next_page": "page-2"})
+				return
+			}
+			require.Equal(t, "page-2", r.URL.Query().Get("page"))
+			_ = json.NewEncoder(w).Encode(map[string]any{listField: json.RawMessage("[" + existing + "]")})
 		case r.Method == http.MethodPost && r.URL.Path == "/api/v3/vaults/vlt_1/credentials":
 			require.NoError(t, json.NewDecoder(r.Body).Decode(&created))
 			_, _ = io.WriteString(w, `{"id":"cred_1","type":"vault_credential","vault_id":"vault","auth":{"type":"environment_variable"},"created_at":"2026-10-13T00:00:00Z","updated_at":"2026-10-13T00:00:00Z"}`)

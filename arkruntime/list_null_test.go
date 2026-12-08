@@ -83,7 +83,7 @@ func TestListSessionResourcesNullResponse(t *testing.T) {
 		if response == nil || response.Data == nil {
 			t.Fatal("expected non-nil response and list")
 		}
-		if len(response.Data) == 1 && response.Data[0].ID.Value != "resource-1" {
+		if len(response.Data) == 1 && response.Data[0].ID.Value != testSessionResourceID {
 			t.Fatal("resource lost")
 		}
 		return len(response.Data), nil

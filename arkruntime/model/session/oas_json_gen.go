@@ -1442,6 +1442,310 @@ func (s *AgentWithUpgradesType) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
+func (s *ArchiveSessionRequest) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ArchiveSessionRequest) encodeFields(e *jx.Encoder) {
+	{
+		if s.Sandbox.Set {
+			e.FieldStart("sandbox")
+			s.Sandbox.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfArchiveSessionRequest = [1]string{
+	0: "sandbox",
+}
+
+// Decode decodes ArchiveSessionRequest from json.
+func (s *ArchiveSessionRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ArchiveSessionRequest to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sandbox":
+			if err := func() error {
+				s.Sandbox.Reset()
+				if err := s.Sandbox.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sandbox\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ArchiveSessionRequest")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ArchiveSessionRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ArchiveSessionRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *ArkControlErrorsErrorDetail) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ArkControlErrorsErrorDetail) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("code")
+		e.Str(s.Code)
+	}
+	{
+		e.FieldStart("message")
+		e.Str(s.Message)
+	}
+	{
+		if s.Type.Set {
+			e.FieldStart("type")
+			s.Type.Encode(e)
+		}
+	}
+	{
+		if s.Param.Set {
+			e.FieldStart("param")
+			s.Param.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfArkControlErrorsErrorDetail = [4]string{
+	0: "code",
+	1: "message",
+	2: "type",
+	3: "param",
+}
+
+// Decode decodes ArkControlErrorsErrorDetail from json.
+func (s *ArkControlErrorsErrorDetail) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ArkControlErrorsErrorDetail to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "code":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Code = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"code\"")
+			}
+		case "message":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.Message = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"message\"")
+			}
+		case "type":
+			if err := func() error {
+				s.Type.Reset()
+				if err := s.Type.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"type\"")
+			}
+		case "param":
+			if err := func() error {
+				s.Param.Reset()
+				if err := s.Param.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"param\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ArkControlErrorsErrorDetail")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfArkControlErrorsErrorDetail) {
+					name = jsonFieldsNameOfArkControlErrorsErrorDetail[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ArkControlErrorsErrorDetail) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ArkControlErrorsErrorDetail) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *ArkControlErrorsErrorResponse) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ArkControlErrorsErrorResponse) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("error")
+		s.Error.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfArkControlErrorsErrorResponse = [1]string{
+	0: "error",
+}
+
+// Decode decodes ArkControlErrorsErrorResponse from json.
+func (s *ArkControlErrorsErrorResponse) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ArkControlErrorsErrorResponse to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "error":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Error.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"error\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ArkControlErrorsErrorResponse")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfArkControlErrorsErrorResponse) {
+					name = jsonFieldsNameOfArkControlErrorsErrorResponse[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ArkControlErrorsErrorResponse) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ArkControlErrorsErrorResponse) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
 func (s *Base64DocumentSource) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
@@ -2917,6 +3221,18 @@ func (s *CreateSessionRequest) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *CreateSessionRequest) encodeFields(e *jx.Encoder) {
 	{
+		if s.Sandbox.Set {
+			e.FieldStart("sandbox")
+			s.Sandbox.Encode(e)
+		}
+	}
+	{
+		if s.SandboxInstanceID.Set {
+			e.FieldStart("sandbox_instance_id")
+			s.SandboxInstanceID.Encode(e)
+		}
+	}
+	{
 		if s.Agent.Set {
 			e.FieldStart("agent")
 			s.Agent.Encode(e)
@@ -2926,6 +3242,12 @@ func (s *CreateSessionRequest) encodeFields(e *jx.Encoder) {
 		if s.EnvironmentID.Set {
 			e.FieldStart("environment_id")
 			s.EnvironmentID.Encode(e)
+		}
+	}
+	{
+		if s.InitialEvents != nil {
+			e.FieldStart("initial_events")
+			s.InitialEvents.Encode(e)
 		}
 	}
 	{
@@ -2984,16 +3306,19 @@ func (s *CreateSessionRequest) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfCreateSessionRequest = [9]string{
-	0: "agent",
-	1: "environment_id",
-	2: "environment",
-	3: "tags",
-	4: "resources",
-	5: "title",
-	6: "vault_ids",
-	7: "checkpoint_id",
-	8: "checkpoint_restore_config",
+var jsonFieldsNameOfCreateSessionRequest = [12]string{
+	0:  "sandbox",
+	1:  "sandbox_instance_id",
+	2:  "agent",
+	3:  "environment_id",
+	4:  "initial_events",
+	5:  "environment",
+	6:  "tags",
+	7:  "resources",
+	8:  "title",
+	9:  "vault_ids",
+	10: "checkpoint_id",
+	11: "checkpoint_restore_config",
 }
 
 // Decode decodes CreateSessionRequest from json.
@@ -3002,8 +3327,32 @@ func (s *CreateSessionRequest) Decode(d *jx.Decoder) error {
 		return errors.New("invalid: unable to decode CreateSessionRequest to nil")
 	}
 
+	// Only the historical top-level binding treats these JSON nulls as omissions.
+	var hasInstanceID, hasSandbox, nullEnvironmentID, nullEnvironment, nullResources bool
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
+		case "sandbox":
+			hasSandbox = true
+			if err := func() error {
+				s.Sandbox.Reset()
+				if err := s.Sandbox.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sandbox\"")
+			}
+		case "sandbox_instance_id":
+			hasInstanceID = true
+			if err := func() error {
+				s.SandboxInstanceID.Reset()
+				if err := s.SandboxInstanceID.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sandbox_instance_id\"")
+			}
 		case "agent":
 			if err := func() error {
 				s.Agent.Reset()
@@ -3015,6 +3364,11 @@ func (s *CreateSessionRequest) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"agent\"")
 			}
 		case "environment_id":
+			nullEnvironmentID = d.Next() == jx.Null
+			if nullEnvironmentID {
+				s.EnvironmentID.Reset()
+				return d.Null()
+			}
 			if err := func() error {
 				s.EnvironmentID.Reset()
 				if err := s.EnvironmentID.Decode(d); err != nil {
@@ -3024,7 +3378,21 @@ func (s *CreateSessionRequest) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"environment_id\"")
 			}
+		case "initial_events":
+			if err := func() error {
+				if err := s.InitialEvents.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"initial_events\"")
+			}
 		case "environment":
+			nullEnvironment = d.Next() == jx.Null
+			if nullEnvironment {
+				s.Environment.Reset()
+				return d.Null()
+			}
 			if err := func() error {
 				s.Environment.Reset()
 				if err := s.Environment.Decode(d); err != nil {
@@ -3052,6 +3420,11 @@ func (s *CreateSessionRequest) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"tags\"")
 			}
 		case "resources":
+			nullResources = d.Next() == jx.Null
+			if nullResources {
+				s.Resources = nil
+				return d.Null()
+			}
 			if err := func() error {
 				s.Resources = make([]SessionResource, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -3125,6 +3498,10 @@ func (s *CreateSessionRequest) Decode(d *jx.Decoder) error {
 		return errors.Wrap(err, "decode CreateSessionRequest")
 	}
 
+	if (nullEnvironmentID || nullEnvironment || nullResources) && (!hasInstanceID || hasSandbox) {
+		return errors.New("null environment, environment_id or resources requires the historical sandbox_instance_id binding")
+	}
+
 	return nil
 }
 
@@ -3158,11 +3535,18 @@ func (s *CreateSessionResourceRequest) encodeFields(e *jx.Encoder) {
 		e.FieldStart("file_id")
 		e.Str(s.FileID)
 	}
+	{
+		if s.MountPath.Set {
+			e.FieldStart("mount_path")
+			s.MountPath.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfCreateSessionResourceRequest = [2]string{
+var jsonFieldsNameOfCreateSessionResourceRequest = [3]string{
 	0: "type",
 	1: "file_id",
+	2: "mount_path",
 }
 
 // Decode decodes CreateSessionResourceRequest from json.
@@ -3195,6 +3579,16 @@ func (s *CreateSessionResourceRequest) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"file_id\"")
+			}
+		case "mount_path":
+			if err := func() error {
+				s.MountPath.Reset()
+				if err := s.MountPath.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"mount_path\"")
 			}
 		default:
 			return d.Skip()
@@ -3300,6 +3694,12 @@ func (s *CreateSessionUpgradeRequest) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *CreateSessionUpgradeRequest) encodeFields(e *jx.Encoder) {
 	{
+		if s.Sandbox.Set {
+			e.FieldStart("sandbox")
+			s.Sandbox.Encode(e)
+		}
+	}
+	{
 		if s.Agent.Set {
 			e.FieldStart("agent")
 			s.Agent.Encode(e)
@@ -3333,11 +3733,12 @@ func (s *CreateSessionUpgradeRequest) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfCreateSessionUpgradeRequest = [4]string{
-	0: "agent",
-	1: "environment",
-	2: "vault_ids",
-	3: "initial_events",
+var jsonFieldsNameOfCreateSessionUpgradeRequest = [5]string{
+	0: "sandbox",
+	1: "agent",
+	2: "environment",
+	3: "vault_ids",
+	4: "initial_events",
 }
 
 // Decode decodes CreateSessionUpgradeRequest from json.
@@ -3348,6 +3749,16 @@ func (s *CreateSessionUpgradeRequest) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
+		case "sandbox":
+			if err := func() error {
+				s.Sandbox.Reset()
+				if err := s.Sandbox.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sandbox\"")
+			}
 		case "agent":
 			if err := func() error {
 				s.Agent.Reset()
@@ -5401,6 +5812,528 @@ func (s *FileVideoSourceType) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
+func (s *ForkAgentOverrides) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ForkAgentOverrides) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("type")
+		s.Type.Encode(e)
+	}
+	{
+		if s.ID.Set {
+			e.FieldStart("id")
+			s.ID.Encode(e)
+		}
+	}
+	{
+		if s.Version.Set {
+			e.FieldStart("version")
+			s.Version.Encode(e)
+		}
+	}
+	{
+		if s.Model.Set {
+			e.FieldStart("model")
+			s.Model.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfForkAgentOverrides = [4]string{
+	0: "type",
+	1: "id",
+	2: "version",
+	3: "model",
+}
+
+// Decode decodes ForkAgentOverrides from json.
+func (s *ForkAgentOverrides) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ForkAgentOverrides to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "type":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Type.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"type\"")
+			}
+		case "id":
+			if err := func() error {
+				s.ID.Reset()
+				if err := s.ID.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "version":
+			if err := func() error {
+				s.Version.Reset()
+				if err := s.Version.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"version\"")
+			}
+		case "model":
+			if err := func() error {
+				s.Model.Reset()
+				if err := s.Model.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"model\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ForkAgentOverrides")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfForkAgentOverrides) {
+					name = jsonFieldsNameOfForkAgentOverrides[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ForkAgentOverrides) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ForkAgentOverrides) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ForkAgentOverridesType as json.
+func (s ForkAgentOverridesType) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes ForkAgentOverridesType from json.
+func (s *ForkAgentOverridesType) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ForkAgentOverridesType to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch ForkAgentOverridesType(v) {
+	case ForkAgentOverridesTypeAgentWithOverrides:
+		*s = ForkAgentOverridesTypeAgentWithOverrides
+	default:
+		*s = ForkAgentOverridesType(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s ForkAgentOverridesType) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ForkAgentOverridesType) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *ForkSessionRequest) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ForkSessionRequest) encodeFields(e *jx.Encoder) {
+	{
+		if s.AfterTurnID.Set {
+			e.FieldStart("after_turn_id")
+			s.AfterTurnID.Encode(e)
+		}
+	}
+	{
+		if s.BeforeTurnID.Set {
+			e.FieldStart("before_turn_id")
+			s.BeforeTurnID.Encode(e)
+		}
+	}
+	{
+		if s.Title.Set {
+			e.FieldStart("title")
+			s.Title.Encode(e)
+		}
+	}
+	{
+		if s.Tags != nil {
+			e.FieldStart("tags")
+			e.ArrStart()
+			for _, elem := range s.Tags {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
+		if s.Agent.Set {
+			e.FieldStart("agent")
+			s.Agent.Encode(e)
+		}
+	}
+	{
+		if s.InitialEvents != nil {
+			e.FieldStart("initial_events")
+			s.InitialEvents.Encode(e)
+		}
+	}
+	{
+		if s.Environment.Set {
+			e.FieldStart("environment")
+			s.Environment.Encode(e)
+		}
+	}
+	{
+		if s.EnvironmentID.Set {
+			e.FieldStart("environment_id")
+			s.EnvironmentID.Encode(e)
+		}
+	}
+	{
+		if s.Sandbox.Set {
+			e.FieldStart("sandbox")
+			s.Sandbox.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfForkSessionRequest = [9]string{
+	0: "after_turn_id",
+	1: "before_turn_id",
+	2: "title",
+	3: "tags",
+	4: "agent",
+	5: "initial_events",
+	6: "environment",
+	7: "environment_id",
+	8: "sandbox",
+}
+
+// Decode decodes ForkSessionRequest from json.
+func (s *ForkSessionRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ForkSessionRequest to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "after_turn_id":
+			if err := func() error {
+				s.AfterTurnID.Reset()
+				if err := s.AfterTurnID.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"after_turn_id\"")
+			}
+		case "before_turn_id":
+			if err := func() error {
+				s.BeforeTurnID.Reset()
+				if err := s.BeforeTurnID.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"before_turn_id\"")
+			}
+		case "title":
+			if err := func() error {
+				s.Title.Reset()
+				if err := s.Title.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"title\"")
+			}
+		case "tags":
+			if err := func() error {
+				s.Tags = make([]Tag, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem Tag
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.Tags = append(s.Tags, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"tags\"")
+			}
+		case "agent":
+			if err := func() error {
+				s.Agent.Reset()
+				if err := s.Agent.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"agent\"")
+			}
+		case "initial_events":
+			if err := func() error {
+				if err := s.InitialEvents.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"initial_events\"")
+			}
+		case "environment":
+			if err := func() error {
+				s.Environment.Reset()
+				if err := s.Environment.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"environment\"")
+			}
+		case "environment_id":
+			if err := func() error {
+				s.EnvironmentID.Reset()
+				if err := s.EnvironmentID.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"environment_id\"")
+			}
+		case "sandbox":
+			if err := func() error {
+				s.Sandbox.Reset()
+				if err := s.Sandbox.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sandbox\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ForkSessionRequest")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ForkSessionRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ForkSessionRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *ForkedFrom) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ForkedFrom) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("session_id")
+		e.Str(s.SessionID)
+	}
+	{
+		if s.AfterTurnID.Set {
+			e.FieldStart("after_turn_id")
+			s.AfterTurnID.Encode(e)
+		}
+	}
+	{
+		if s.BeforeTurnID.Set {
+			e.FieldStart("before_turn_id")
+			s.BeforeTurnID.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfForkedFrom = [3]string{
+	0: "session_id",
+	1: "after_turn_id",
+	2: "before_turn_id",
+}
+
+// Decode decodes ForkedFrom from json.
+func (s *ForkedFrom) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ForkedFrom to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "session_id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.SessionID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"session_id\"")
+			}
+		case "after_turn_id":
+			if err := func() error {
+				s.AfterTurnID.Reset()
+				if err := s.AfterTurnID.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"after_turn_id\"")
+			}
+		case "before_turn_id":
+			if err := func() error {
+				s.BeforeTurnID.Reset()
+				if err := s.BeforeTurnID.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"before_turn_id\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ForkedFrom")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfForkedFrom) {
+					name = jsonFieldsNameOfForkedFrom[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ForkedFrom) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ForkedFrom) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
 func (s *GetSessionCheckpointResponse) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
@@ -5663,6 +6596,308 @@ func (s ImageSourceSum) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *ImageSourceSum) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *InitialDefineOutcome) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *InitialDefineOutcome) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("description")
+		e.Str(s.Description)
+	}
+	{
+		if s.OutcomeID.Set {
+			e.FieldStart("outcome_id")
+			s.OutcomeID.Encode(e)
+		}
+	}
+	{
+		e.FieldStart("rubric")
+		s.Rubric.Encode(e)
+	}
+	{
+		if s.MaxIterations.Set {
+			e.FieldStart("max_iterations")
+			s.MaxIterations.Encode(e)
+		}
+	}
+	{
+		if s.SessionID.Set {
+			e.FieldStart("session_id")
+			s.SessionID.Encode(e)
+		}
+	}
+	{
+		if s.ID.Set {
+			e.FieldStart("id")
+			s.ID.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfInitialDefineOutcome = [6]string{
+	0: "description",
+	1: "outcome_id",
+	2: "rubric",
+	3: "max_iterations",
+	4: "session_id",
+	5: "id",
+}
+
+// Decode decodes InitialDefineOutcome from json.
+func (s *InitialDefineOutcome) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode InitialDefineOutcome to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "description":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Description = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"description\"")
+			}
+		case "outcome_id":
+			if err := func() error {
+				s.OutcomeID.Reset()
+				if err := s.OutcomeID.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"outcome_id\"")
+			}
+		case "rubric":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.Rubric.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"rubric\"")
+			}
+		case "max_iterations":
+			if err := func() error {
+				s.MaxIterations.Reset()
+				if err := s.MaxIterations.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"max_iterations\"")
+			}
+		case "session_id":
+			if err := func() error {
+				s.SessionID.Reset()
+				if err := s.SessionID.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"session_id\"")
+			}
+		case "id":
+			if err := func() error {
+				s.ID.Reset()
+				if err := s.ID.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode InitialDefineOutcome")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000101,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfInitialDefineOutcome) {
+					name = jsonFieldsNameOfInitialDefineOutcome[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *InitialDefineOutcome) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *InitialDefineOutcome) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *InitialUserMessage) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *InitialUserMessage) encodeFields(e *jx.Encoder) {
+	{
+		if s.ID.Set {
+			e.FieldStart("id")
+			s.ID.Encode(e)
+		}
+	}
+	{
+		e.FieldStart("content")
+		e.ArrStart()
+		for _, elem := range s.Content {
+			elem.Encode(e)
+		}
+		e.ArrEnd()
+	}
+}
+
+var jsonFieldsNameOfInitialUserMessage = [2]string{
+	0: "id",
+	1: "content",
+}
+
+// Decode decodes InitialUserMessage from json.
+func (s *InitialUserMessage) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode InitialUserMessage to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			if err := func() error {
+				s.ID.Reset()
+				if err := s.ID.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "content":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				s.Content = make([]ManagedAgentsMessageContentBlock, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem ManagedAgentsMessageContentBlock
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.Content = append(s.Content, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"content\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode InitialUserMessage")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000010,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfInitialUserMessage) {
+					name = jsonFieldsNameOfInitialUserMessage[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *InitialUserMessage) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *InitialUserMessage) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -5988,10 +7223,24 @@ func (s *ListSessionResourcesResponse) encodeFields(e *jx.Encoder) {
 		}
 		e.ArrEnd()
 	}
+	{
+		if s.HasMore.Set {
+			e.FieldStart("has_more")
+			s.HasMore.Encode(e)
+		}
+	}
+	{
+		if s.NextPage.Set {
+			e.FieldStart("next_page")
+			s.NextPage.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfListSessionResourcesResponse = [1]string{
+var jsonFieldsNameOfListSessionResourcesResponse = [3]string{
 	0: "data",
+	1: "has_more",
+	2: "next_page",
 }
 
 // Decode decodes ListSessionResourcesResponse from json.
@@ -6020,6 +7269,26 @@ func (s *ListSessionResourcesResponse) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"data\"")
+			}
+		case "has_more":
+			if err := func() error {
+				s.HasMore.Reset()
+				if err := s.HasMore.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"has_more\"")
+			}
+		case "next_page":
+			if err := func() error {
+				s.NextPage.Reset()
+				if err := s.NextPage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"next_page\"")
 			}
 		default:
 			return d.Skip()
@@ -10185,6 +11454,39 @@ func (s *OptAgentWithUpgradesMultiagent) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
+// Encode encodes ArchiveSessionRequest as json.
+func (o OptArchiveSessionRequest) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes ArchiveSessionRequest from json.
+func (o *OptArchiveSessionRequest) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptArchiveSessionRequest to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptArchiveSessionRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptArchiveSessionRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes bool as json.
 func (o OptBool) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -10683,6 +11985,72 @@ func (s OptFloat64) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptFloat64) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ForkAgentOverrides as json.
+func (o OptForkAgentOverrides) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes ForkAgentOverrides from json.
+func (o *OptForkAgentOverrides) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptForkAgentOverrides to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptForkAgentOverrides) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptForkAgentOverrides) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ForkedFrom as json.
+func (o OptForkedFrom) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes ForkedFrom from json.
+func (o *OptForkedFrom) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptForkedFrom to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptForkedFrom) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptForkedFrom) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -11455,6 +12823,72 @@ func (s *OptOverrideTokenLimits) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
+// Encode encodes SandboxBinding as json.
+func (o OptSandboxBinding) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes SandboxBinding from json.
+func (o *OptSandboxBinding) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptSandboxBinding to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptSandboxBinding) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptSandboxBinding) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ServerToolUse as json.
+func (o OptServerToolUse) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes ServerToolUse from json.
+func (o *OptServerToolUse) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptServerToolUse to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptServerToolUse) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptServerToolUse) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes SessionResourceAccess as json.
 func (o OptSessionResourceAccess) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -11484,6 +12918,39 @@ func (s OptSessionResourceAccess) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptSessionResourceAccess) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionStats as json.
+func (o OptSessionStats) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes SessionStats from json.
+func (o *OptSessionStats) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptSessionStats to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptSessionStats) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptSessionStats) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -11815,6 +13282,102 @@ func (s PlainTextDocumentSourceType) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *PlainTextDocumentSourceType) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *SandboxBinding) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *SandboxBinding) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("sandbox_id")
+		e.Str(s.SandboxID)
+	}
+}
+
+var jsonFieldsNameOfSandboxBinding = [1]string{
+	0: "sandbox_id",
+}
+
+// Decode decodes SandboxBinding from json.
+func (s *SandboxBinding) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SandboxBinding to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "sandbox_id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.SandboxID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sandbox_id\"")
+			}
+		default:
+			return errors.Errorf("unexpected field %q", k)
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode SandboxBinding")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfSandboxBinding) {
+					name = jsonFieldsNameOfSandboxBinding[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SandboxBinding) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SandboxBinding) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -12335,6 +13898,153 @@ func (s *SendSessionEventsResponseDataItem) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
+func (s *ServerToolUse) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ServerToolUse) encodeFields(e *jx.Encoder) {
+	{
+		if s.WebFetchRequests.Set {
+			e.FieldStart("web_fetch_requests")
+			s.WebFetchRequests.Encode(e)
+		}
+	}
+	{
+		if s.WebSearchRequests.Set {
+			e.FieldStart("web_search_requests")
+			s.WebSearchRequests.Encode(e)
+		}
+	}
+	{
+		if s.GeneralSearchRequests.Set {
+			e.FieldStart("general_search_requests")
+			s.GeneralSearchRequests.Encode(e)
+		}
+	}
+	{
+		if s.VisualSearchRequests.Set {
+			e.FieldStart("visual_search_requests")
+			s.VisualSearchRequests.Encode(e)
+		}
+	}
+	{
+		if s.VideoGenerate != nil {
+			e.FieldStart("video_generate")
+			e.ArrStart()
+			for _, elem := range s.VideoGenerate {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+}
+
+var jsonFieldsNameOfServerToolUse = [5]string{
+	0: "web_fetch_requests",
+	1: "web_search_requests",
+	2: "general_search_requests",
+	3: "visual_search_requests",
+	4: "video_generate",
+}
+
+// Decode decodes ServerToolUse from json.
+func (s *ServerToolUse) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ServerToolUse to nil")
+	}
+	s.VideoGenerate = nil
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "web_fetch_requests":
+			if err := func() error {
+				s.WebFetchRequests.Reset()
+				if err := s.WebFetchRequests.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"web_fetch_requests\"")
+			}
+		case "web_search_requests":
+			if err := func() error {
+				s.WebSearchRequests.Reset()
+				if err := s.WebSearchRequests.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"web_search_requests\"")
+			}
+		case "general_search_requests":
+			if err := func() error {
+				s.GeneralSearchRequests.Reset()
+				if err := s.GeneralSearchRequests.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"general_search_requests\"")
+			}
+		case "visual_search_requests":
+			if err := func() error {
+				s.VisualSearchRequests.Reset()
+				if err := s.VisualSearchRequests.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"visual_search_requests\"")
+			}
+		case "video_generate":
+			if d.Next() == jx.Null {
+				s.VideoGenerate = nil
+				return d.Null()
+			}
+			if err := func() error {
+				s.VideoGenerate = make([]VideoGenerateUsage, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem VideoGenerateUsage
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.VideoGenerate = append(s.VideoGenerate, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"video_generate\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ServerToolUse")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ServerToolUse) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ServerToolUse) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
 func (s *Session) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
@@ -12343,6 +14053,24 @@ func (s *Session) Encode(e *jx.Encoder) {
 
 // encodeFields encodes fields.
 func (s *Session) encodeFields(e *jx.Encoder) {
+	{
+		if s.ForkedFrom.Set {
+			e.FieldStart("forked_from")
+			s.ForkedFrom.Encode(e)
+		}
+	}
+	{
+		if s.Sandbox.Set {
+			e.FieldStart("sandbox")
+			s.Sandbox.Encode(e)
+		}
+	}
+	{
+		if s.SandboxInstanceID.Set {
+			e.FieldStart("sandbox_instance_id")
+			s.SandboxInstanceID.Encode(e)
+		}
+	}
 	{
 		e.FieldStart("id")
 		e.Str(s.ID)
@@ -12356,8 +14084,10 @@ func (s *Session) encodeFields(e *jx.Encoder) {
 		s.Status.Encode(e)
 	}
 	{
-		e.FieldStart("environment_id")
-		e.Str(s.EnvironmentID)
+		if s.EnvironmentID.Set {
+			e.FieldStart("environment_id")
+			s.EnvironmentID.Encode(e)
+		}
 	}
 	{
 		e.FieldStart("agent")
@@ -12402,6 +14132,12 @@ func (s *Session) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.Stats.Set {
+			e.FieldStart("stats")
+			s.Stats.Encode(e)
+		}
+	}
+	{
 		if s.Tags.Set {
 			e.FieldStart("tags")
 			s.Tags.Encode(e)
@@ -12415,21 +14151,25 @@ func (s *Session) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfSession = [14]string{
-	0:  "id",
-	1:  "type",
-	2:  "status",
-	3:  "environment_id",
-	4:  "agent",
-	5:  "created_at",
-	6:  "updated_at",
-	7:  "archived_at",
-	8:  "title",
-	9:  "resources",
-	10: "vault_ids",
-	11: "usage",
-	12: "tags",
-	13: "environment",
+var jsonFieldsNameOfSession = [18]string{
+	0:  "forked_from",
+	1:  "sandbox",
+	2:  "sandbox_instance_id",
+	3:  "id",
+	4:  "type",
+	5:  "status",
+	6:  "environment_id",
+	7:  "agent",
+	8:  "created_at",
+	9:  "updated_at",
+	10: "archived_at",
+	11: "title",
+	12: "resources",
+	13: "vault_ids",
+	14: "usage",
+	15: "stats",
+	16: "tags",
+	17: "environment",
 }
 
 // Decode decodes Session from json.
@@ -12437,12 +14177,42 @@ func (s *Session) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode Session to nil")
 	}
-	var requiredBitSet [2]uint8
+	var requiredBitSet [3]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
+		case "forked_from":
+			if err := func() error {
+				s.ForkedFrom.Reset()
+				if err := s.ForkedFrom.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"forked_from\"")
+			}
+		case "sandbox":
+			if err := func() error {
+				s.Sandbox.Reset()
+				if err := s.Sandbox.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sandbox\"")
+			}
+		case "sandbox_instance_id":
+			if err := func() error {
+				s.SandboxInstanceID.Reset()
+				if err := s.SandboxInstanceID.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sandbox_instance_id\"")
+			}
 		case "id":
-			requiredBitSet[0] |= 1 << 0
+			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
 				v, err := d.Str()
 				s.ID = string(v)
@@ -12454,7 +14224,7 @@ func (s *Session) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"id\"")
 			}
 		case "type":
-			requiredBitSet[0] |= 1 << 1
+			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
 				if err := s.Type.Decode(d); err != nil {
 					return err
@@ -12464,7 +14234,7 @@ func (s *Session) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"type\"")
 			}
 		case "status":
-			requiredBitSet[0] |= 1 << 2
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				if err := s.Status.Decode(d); err != nil {
 					return err
@@ -12474,11 +14244,9 @@ func (s *Session) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"status\"")
 			}
 		case "environment_id":
-			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
-				v, err := d.Str()
-				s.EnvironmentID = string(v)
-				if err != nil {
+				s.EnvironmentID.Reset()
+				if err := s.EnvironmentID.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -12486,7 +14254,7 @@ func (s *Session) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"environment_id\"")
 			}
 		case "agent":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
 				if err := s.Agent.Decode(d); err != nil {
 					return err
@@ -12496,7 +14264,7 @@ func (s *Session) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"agent\"")
 			}
 		case "created_at":
-			requiredBitSet[0] |= 1 << 5
+			requiredBitSet[1] |= 1 << 0
 			if err := func() error {
 				v, err := d.Str()
 				s.CreatedAt = string(v)
@@ -12508,7 +14276,7 @@ func (s *Session) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"created_at\"")
 			}
 		case "updated_at":
-			requiredBitSet[0] |= 1 << 6
+			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
 				v, err := d.Str()
 				s.UpdatedAt = string(v)
@@ -12569,6 +14337,16 @@ func (s *Session) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"usage\"")
 			}
+		case "stats":
+			if err := func() error {
+				s.Stats.Reset()
+				if err := s.Stats.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stats\"")
+			}
 		case "tags":
 			if err := func() error {
 				s.Tags.Reset()
@@ -12598,8 +14376,9 @@ func (s *Session) Decode(d *jx.Decoder) error {
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
-	for i, mask := range [2]uint8{
-		0b01111111,
+	for i, mask := range [3]uint8{
+		0b10111000,
+		0b00000011,
 		0b00000000,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
@@ -13056,6 +14835,251 @@ func (s *SessionEnvironment) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
+func (s *SessionInitialEvent) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *SessionInitialEvent) encodeFields(e *jx.Encoder) {
+	s.OneOf.encodeFields(e)
+}
+
+var jsonFieldsNameOfSessionInitialEvent = [0]string{}
+
+// Decode decodes SessionInitialEvent from json.
+func (s *SessionInitialEvent) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionInitialEvent to nil")
+	}
+	if err := d.Capture(func(d *jx.Decoder) error {
+		return s.OneOf.Decode(d)
+	}); err != nil {
+		return errors.Wrap(err, "decode field OneOf")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		default:
+			return d.Skip()
+		}
+	}); err != nil {
+		return errors.Wrap(err, "decode SessionInitialEvent")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionInitialEvent) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionInitialEvent) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionInitialEventSum as json.
+func (s SessionInitialEventSum) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+func (s SessionInitialEventSum) encodeFields(e *jx.Encoder) {
+	switch s.Type {
+	case InitialUserMessageSessionInitialEventSum:
+		e.FieldStart("type")
+		e.Str("user.message")
+		{
+			s := s.InitialUserMessage
+			{
+				if s.ID.Set {
+					e.FieldStart("id")
+					s.ID.Encode(e)
+				}
+			}
+			{
+				e.FieldStart("content")
+				e.ArrStart()
+				for _, elem := range s.Content {
+					elem.Encode(e)
+				}
+				e.ArrEnd()
+			}
+		}
+	case InitialDefineOutcomeSessionInitialEventSum:
+		e.FieldStart("type")
+		e.Str("user.define_outcome")
+		{
+			s := s.InitialDefineOutcome
+			{
+				e.FieldStart("description")
+				e.Str(s.Description)
+			}
+			{
+				if s.OutcomeID.Set {
+					e.FieldStart("outcome_id")
+					s.OutcomeID.Encode(e)
+				}
+			}
+			{
+				e.FieldStart("rubric")
+				s.Rubric.Encode(e)
+			}
+			{
+				if s.MaxIterations.Set {
+					e.FieldStart("max_iterations")
+					s.MaxIterations.Encode(e)
+				}
+			}
+			{
+				if s.SessionID.Set {
+					e.FieldStart("session_id")
+					s.SessionID.Encode(e)
+				}
+			}
+			{
+				if s.ID.Set {
+					e.FieldStart("id")
+					s.ID.Encode(e)
+				}
+			}
+		}
+	}
+}
+
+// Decode decodes SessionInitialEventSum from json.
+func (s *SessionInitialEventSum) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionInitialEventSum to nil")
+	}
+	// Sum type discriminator.
+	if typ := d.Next(); typ != jx.Object {
+		return errors.Errorf("unexpected json type %q", typ)
+	}
+
+	var found bool
+	if err := d.Capture(func(d *jx.Decoder) error {
+		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			if found {
+				return d.Skip()
+			}
+			switch string(key) {
+			case "type":
+				typ, err := d.Str()
+				if err != nil {
+					return err
+				}
+				switch typ {
+				case "user.message":
+					s.Type = InitialUserMessageSessionInitialEventSum
+					found = true
+				case "user.define_outcome":
+					s.Type = InitialDefineOutcomeSessionInitialEventSum
+					found = true
+				default:
+					return errors.Errorf("unknown type %s", typ)
+				}
+				return nil
+			}
+			return d.Skip()
+		})
+	}); err != nil {
+		return errors.Wrap(err, "capture")
+	}
+	if !found {
+		return errors.New("unable to detect sum type variant")
+	}
+	switch s.Type {
+	case InitialUserMessageSessionInitialEventSum:
+		if err := s.InitialUserMessage.Decode(d); err != nil {
+			return err
+		}
+	case InitialDefineOutcomeSessionInitialEventSum:
+		if err := s.InitialDefineOutcome.Decode(d); err != nil {
+			return err
+		}
+	default:
+		return errors.Errorf("inferred invalid type: %s", s.Type)
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s SessionInitialEventSum) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionInitialEventSum) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionInitialEvents as json.
+func (s SessionInitialEvents) Encode(e *jx.Encoder) {
+	unwrapped := []SessionInitialEvent(s)
+	if unwrapped == nil {
+		e.ArrEmpty()
+		return
+	}
+	if unwrapped != nil {
+		e.ArrStart()
+		for _, elem := range unwrapped {
+			elem.Encode(e)
+		}
+		e.ArrEnd()
+	}
+}
+
+// Decode decodes SessionInitialEvents from json.
+func (s *SessionInitialEvents) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionInitialEvents to nil")
+	}
+	var unwrapped []SessionInitialEvent
+	if err := func() error {
+		unwrapped = make([]SessionInitialEvent, 0)
+		if err := d.Arr(func(d *jx.Decoder) error {
+			var elem SessionInitialEvent
+			if err := elem.Decode(d); err != nil {
+				return err
+			}
+			unwrapped = append(unwrapped, elem)
+			return nil
+		}); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionInitialEvents(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s SessionInitialEvents) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionInitialEvents) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
 func (s *SessionResource) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
@@ -13415,6 +15439,347 @@ func (s SessionResourceType) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *SessionResourceType) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionResourcesGetSessionResourceBadRequest as json.
+func (s *SessionResourcesGetSessionResourceBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionResourcesGetSessionResourceBadRequest from json.
+func (s *SessionResourcesGetSessionResourceBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionResourcesGetSessionResourceBadRequest to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionResourcesGetSessionResourceBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionResourcesGetSessionResourceBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionResourcesGetSessionResourceBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionResourcesGetSessionResourceForbidden as json.
+func (s *SessionResourcesGetSessionResourceForbidden) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionResourcesGetSessionResourceForbidden from json.
+func (s *SessionResourcesGetSessionResourceForbidden) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionResourcesGetSessionResourceForbidden to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionResourcesGetSessionResourceForbidden(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionResourcesGetSessionResourceForbidden) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionResourcesGetSessionResourceForbidden) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionResourcesGetSessionResourceInternalServerError as json.
+func (s *SessionResourcesGetSessionResourceInternalServerError) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionResourcesGetSessionResourceInternalServerError from json.
+func (s *SessionResourcesGetSessionResourceInternalServerError) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionResourcesGetSessionResourceInternalServerError to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionResourcesGetSessionResourceInternalServerError(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionResourcesGetSessionResourceInternalServerError) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionResourcesGetSessionResourceInternalServerError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionResourcesGetSessionResourceNotFound as json.
+func (s *SessionResourcesGetSessionResourceNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionResourcesGetSessionResourceNotFound from json.
+func (s *SessionResourcesGetSessionResourceNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionResourcesGetSessionResourceNotFound to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionResourcesGetSessionResourceNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionResourcesGetSessionResourceNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionResourcesGetSessionResourceNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionResourcesGetSessionResourceTooManyRequests as json.
+func (s *SessionResourcesGetSessionResourceTooManyRequests) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionResourcesGetSessionResourceTooManyRequests from json.
+func (s *SessionResourcesGetSessionResourceTooManyRequests) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionResourcesGetSessionResourceTooManyRequests to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionResourcesGetSessionResourceTooManyRequests(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionResourcesGetSessionResourceTooManyRequests) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionResourcesGetSessionResourceTooManyRequests) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionResourcesGetSessionResourceUnauthorized as json.
+func (s *SessionResourcesGetSessionResourceUnauthorized) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionResourcesGetSessionResourceUnauthorized from json.
+func (s *SessionResourcesGetSessionResourceUnauthorized) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionResourcesGetSessionResourceUnauthorized to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionResourcesGetSessionResourceUnauthorized(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionResourcesGetSessionResourceUnauthorized) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionResourcesGetSessionResourceUnauthorized) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *SessionStats) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *SessionStats) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("active_seconds")
+		e.Float64(s.ActiveSeconds)
+	}
+	{
+		e.FieldStart("duration_seconds")
+		e.Float64(s.DurationSeconds)
+	}
+}
+
+var jsonFieldsNameOfSessionStats = [2]string{
+	0: "active_seconds",
+	1: "duration_seconds",
+}
+
+// Decode decodes SessionStats from json.
+func (s *SessionStats) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionStats to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "active_seconds":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Float64()
+				s.ActiveSeconds = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"active_seconds\"")
+			}
+		case "duration_seconds":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Float64()
+				s.DurationSeconds = float64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"duration_seconds\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode SessionStats")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000011,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfSessionStats) {
+					name = jsonFieldsNameOfSessionStats[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionStats) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionStats) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -13800,6 +16165,272 @@ func (s *SessionType) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
+// Encode encodes SessionUpgradesCreateBadRequest as json.
+func (s *SessionUpgradesCreateBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionUpgradesCreateBadRequest from json.
+func (s *SessionUpgradesCreateBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionUpgradesCreateBadRequest to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionUpgradesCreateBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionUpgradesCreateBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionUpgradesCreateBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionUpgradesCreateConflict as json.
+func (s *SessionUpgradesCreateConflict) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionUpgradesCreateConflict from json.
+func (s *SessionUpgradesCreateConflict) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionUpgradesCreateConflict to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionUpgradesCreateConflict(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionUpgradesCreateConflict) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionUpgradesCreateConflict) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionUpgradesCreateForbidden as json.
+func (s *SessionUpgradesCreateForbidden) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionUpgradesCreateForbidden from json.
+func (s *SessionUpgradesCreateForbidden) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionUpgradesCreateForbidden to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionUpgradesCreateForbidden(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionUpgradesCreateForbidden) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionUpgradesCreateForbidden) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionUpgradesCreateInternalServerError as json.
+func (s *SessionUpgradesCreateInternalServerError) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionUpgradesCreateInternalServerError from json.
+func (s *SessionUpgradesCreateInternalServerError) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionUpgradesCreateInternalServerError to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionUpgradesCreateInternalServerError(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionUpgradesCreateInternalServerError) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionUpgradesCreateInternalServerError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionUpgradesCreateNotFound as json.
+func (s *SessionUpgradesCreateNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionUpgradesCreateNotFound from json.
+func (s *SessionUpgradesCreateNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionUpgradesCreateNotFound to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionUpgradesCreateNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionUpgradesCreateNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionUpgradesCreateNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionUpgradesCreateTooManyRequests as json.
+func (s *SessionUpgradesCreateTooManyRequests) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionUpgradesCreateTooManyRequests from json.
+func (s *SessionUpgradesCreateTooManyRequests) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionUpgradesCreateTooManyRequests to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionUpgradesCreateTooManyRequests(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionUpgradesCreateTooManyRequests) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionUpgradesCreateTooManyRequests) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionUpgradesCreateUnauthorized as json.
+func (s *SessionUpgradesCreateUnauthorized) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionUpgradesCreateUnauthorized from json.
+func (s *SessionUpgradesCreateUnauthorized) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionUpgradesCreateUnauthorized to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionUpgradesCreateUnauthorized(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionUpgradesCreateUnauthorized) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionUpgradesCreateUnauthorized) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode implements json.Marshaler.
 func (s *SessionUsage) Encode(e *jx.Encoder) {
 	e.ObjStart()
@@ -13827,13 +16458,27 @@ func (s *SessionUsage) encodeFields(e *jx.Encoder) {
 			s.CacheCreation.Encode(e)
 		}
 	}
+	{
+		if s.ActiveSeconds.Set {
+			e.FieldStart("active_seconds")
+			s.ActiveSeconds.Encode(e)
+		}
+	}
+	{
+		if s.ServerToolUse.Set {
+			e.FieldStart("server_tool_use")
+			s.ServerToolUse.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfSessionUsage = [4]string{
+var jsonFieldsNameOfSessionUsage = [6]string{
 	0: "input_tokens",
 	1: "output_tokens",
 	2: "cache_read_input_tokens",
 	3: "cache_creation",
+	4: "active_seconds",
+	5: "server_tool_use",
 }
 
 // Decode decodes SessionUsage from json.
@@ -13891,6 +16536,26 @@ func (s *SessionUsage) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"cache_creation\"")
 			}
+		case "active_seconds":
+			if err := func() error {
+				s.ActiveSeconds.Reset()
+				if err := s.ActiveSeconds.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"active_seconds\"")
+			}
+		case "server_tool_use":
+			if err := func() error {
+				s.ServerToolUse.Reset()
+				if err := s.ServerToolUse.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"server_tool_use\"")
+			}
 		default:
 			return d.Skip()
 		}
@@ -13943,6 +16608,1754 @@ func (s *SessionUsage) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *SessionUsage) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsArchiveBadRequest as json.
+func (s *SessionsArchiveBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsArchiveBadRequest from json.
+func (s *SessionsArchiveBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsArchiveBadRequest to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsArchiveBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsArchiveBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsArchiveBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsArchiveConflict as json.
+func (s *SessionsArchiveConflict) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsArchiveConflict from json.
+func (s *SessionsArchiveConflict) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsArchiveConflict to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsArchiveConflict(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsArchiveConflict) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsArchiveConflict) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsArchiveForbidden as json.
+func (s *SessionsArchiveForbidden) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsArchiveForbidden from json.
+func (s *SessionsArchiveForbidden) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsArchiveForbidden to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsArchiveForbidden(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsArchiveForbidden) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsArchiveForbidden) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsArchiveInternalServerError as json.
+func (s *SessionsArchiveInternalServerError) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsArchiveInternalServerError from json.
+func (s *SessionsArchiveInternalServerError) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsArchiveInternalServerError to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsArchiveInternalServerError(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsArchiveInternalServerError) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsArchiveInternalServerError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsArchiveNotFound as json.
+func (s *SessionsArchiveNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsArchiveNotFound from json.
+func (s *SessionsArchiveNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsArchiveNotFound to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsArchiveNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsArchiveNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsArchiveNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsArchiveTooManyRequests as json.
+func (s *SessionsArchiveTooManyRequests) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsArchiveTooManyRequests from json.
+func (s *SessionsArchiveTooManyRequests) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsArchiveTooManyRequests to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsArchiveTooManyRequests(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsArchiveTooManyRequests) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsArchiveTooManyRequests) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsArchiveUnauthorized as json.
+func (s *SessionsArchiveUnauthorized) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsArchiveUnauthorized from json.
+func (s *SessionsArchiveUnauthorized) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsArchiveUnauthorized to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsArchiveUnauthorized(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsArchiveUnauthorized) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsArchiveUnauthorized) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsCreateBadRequest as json.
+func (s *SessionsCreateBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsCreateBadRequest from json.
+func (s *SessionsCreateBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsCreateBadRequest to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsCreateBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsCreateBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsCreateBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsCreateConflict as json.
+func (s *SessionsCreateConflict) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsCreateConflict from json.
+func (s *SessionsCreateConflict) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsCreateConflict to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsCreateConflict(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsCreateConflict) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsCreateConflict) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsCreateForbidden as json.
+func (s *SessionsCreateForbidden) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsCreateForbidden from json.
+func (s *SessionsCreateForbidden) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsCreateForbidden to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsCreateForbidden(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsCreateForbidden) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsCreateForbidden) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsCreateInternalServerError as json.
+func (s *SessionsCreateInternalServerError) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsCreateInternalServerError from json.
+func (s *SessionsCreateInternalServerError) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsCreateInternalServerError to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsCreateInternalServerError(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsCreateInternalServerError) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsCreateInternalServerError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsCreateNotFound as json.
+func (s *SessionsCreateNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsCreateNotFound from json.
+func (s *SessionsCreateNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsCreateNotFound to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsCreateNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsCreateNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsCreateNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsCreateTooManyRequests as json.
+func (s *SessionsCreateTooManyRequests) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsCreateTooManyRequests from json.
+func (s *SessionsCreateTooManyRequests) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsCreateTooManyRequests to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsCreateTooManyRequests(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsCreateTooManyRequests) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsCreateTooManyRequests) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsCreateUnauthorized as json.
+func (s *SessionsCreateUnauthorized) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsCreateUnauthorized from json.
+func (s *SessionsCreateUnauthorized) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsCreateUnauthorized to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsCreateUnauthorized(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsCreateUnauthorized) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsCreateUnauthorized) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsForkBadRequest as json.
+func (s *SessionsForkBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsForkBadRequest from json.
+func (s *SessionsForkBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsForkBadRequest to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsForkBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsForkBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsForkBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsForkConflict as json.
+func (s *SessionsForkConflict) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsForkConflict from json.
+func (s *SessionsForkConflict) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsForkConflict to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsForkConflict(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsForkConflict) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsForkConflict) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsForkForbidden as json.
+func (s *SessionsForkForbidden) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsForkForbidden from json.
+func (s *SessionsForkForbidden) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsForkForbidden to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsForkForbidden(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsForkForbidden) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsForkForbidden) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsForkInternalServerError as json.
+func (s *SessionsForkInternalServerError) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsForkInternalServerError from json.
+func (s *SessionsForkInternalServerError) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsForkInternalServerError to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsForkInternalServerError(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsForkInternalServerError) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsForkInternalServerError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsForkNotFound as json.
+func (s *SessionsForkNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsForkNotFound from json.
+func (s *SessionsForkNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsForkNotFound to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsForkNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsForkNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsForkNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsForkTooManyRequests as json.
+func (s *SessionsForkTooManyRequests) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsForkTooManyRequests from json.
+func (s *SessionsForkTooManyRequests) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsForkTooManyRequests to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsForkTooManyRequests(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsForkTooManyRequests) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsForkTooManyRequests) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsForkUnauthorized as json.
+func (s *SessionsForkUnauthorized) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsForkUnauthorized from json.
+func (s *SessionsForkUnauthorized) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsForkUnauthorized to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsForkUnauthorized(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsForkUnauthorized) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsForkUnauthorized) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsListBadRequest as json.
+func (s *SessionsListBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsListBadRequest from json.
+func (s *SessionsListBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsListBadRequest to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsListBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsListBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsListBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsListForbidden as json.
+func (s *SessionsListForbidden) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsListForbidden from json.
+func (s *SessionsListForbidden) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsListForbidden to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsListForbidden(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsListForbidden) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsListForbidden) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsListInternalServerError as json.
+func (s *SessionsListInternalServerError) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsListInternalServerError from json.
+func (s *SessionsListInternalServerError) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsListInternalServerError to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsListInternalServerError(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsListInternalServerError) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsListInternalServerError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsListTooManyRequests as json.
+func (s *SessionsListTooManyRequests) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsListTooManyRequests from json.
+func (s *SessionsListTooManyRequests) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsListTooManyRequests to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsListTooManyRequests(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsListTooManyRequests) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsListTooManyRequests) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsListUnauthorized as json.
+func (s *SessionsListUnauthorized) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsListUnauthorized from json.
+func (s *SessionsListUnauthorized) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsListUnauthorized to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsListUnauthorized(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsListUnauthorized) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsListUnauthorized) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsRemoveBadRequest as json.
+func (s *SessionsRemoveBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsRemoveBadRequest from json.
+func (s *SessionsRemoveBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsRemoveBadRequest to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsRemoveBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsRemoveBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsRemoveBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsRemoveConflict as json.
+func (s *SessionsRemoveConflict) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsRemoveConflict from json.
+func (s *SessionsRemoveConflict) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsRemoveConflict to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsRemoveConflict(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsRemoveConflict) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsRemoveConflict) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsRemoveForbidden as json.
+func (s *SessionsRemoveForbidden) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsRemoveForbidden from json.
+func (s *SessionsRemoveForbidden) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsRemoveForbidden to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsRemoveForbidden(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsRemoveForbidden) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsRemoveForbidden) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsRemoveInternalServerError as json.
+func (s *SessionsRemoveInternalServerError) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsRemoveInternalServerError from json.
+func (s *SessionsRemoveInternalServerError) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsRemoveInternalServerError to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsRemoveInternalServerError(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsRemoveInternalServerError) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsRemoveInternalServerError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsRemoveNotFound as json.
+func (s *SessionsRemoveNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsRemoveNotFound from json.
+func (s *SessionsRemoveNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsRemoveNotFound to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsRemoveNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsRemoveNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsRemoveNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsRemoveTooManyRequests as json.
+func (s *SessionsRemoveTooManyRequests) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsRemoveTooManyRequests from json.
+func (s *SessionsRemoveTooManyRequests) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsRemoveTooManyRequests to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsRemoveTooManyRequests(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsRemoveTooManyRequests) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsRemoveTooManyRequests) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsRemoveUnauthorized as json.
+func (s *SessionsRemoveUnauthorized) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsRemoveUnauthorized from json.
+func (s *SessionsRemoveUnauthorized) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsRemoveUnauthorized to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsRemoveUnauthorized(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsRemoveUnauthorized) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsRemoveUnauthorized) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsRetrieveBadRequest as json.
+func (s *SessionsRetrieveBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsRetrieveBadRequest from json.
+func (s *SessionsRetrieveBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsRetrieveBadRequest to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsRetrieveBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsRetrieveBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsRetrieveBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsRetrieveForbidden as json.
+func (s *SessionsRetrieveForbidden) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsRetrieveForbidden from json.
+func (s *SessionsRetrieveForbidden) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsRetrieveForbidden to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsRetrieveForbidden(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsRetrieveForbidden) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsRetrieveForbidden) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsRetrieveInternalServerError as json.
+func (s *SessionsRetrieveInternalServerError) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsRetrieveInternalServerError from json.
+func (s *SessionsRetrieveInternalServerError) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsRetrieveInternalServerError to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsRetrieveInternalServerError(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsRetrieveInternalServerError) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsRetrieveInternalServerError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsRetrieveNotFound as json.
+func (s *SessionsRetrieveNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsRetrieveNotFound from json.
+func (s *SessionsRetrieveNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsRetrieveNotFound to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsRetrieveNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsRetrieveNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsRetrieveNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsRetrieveTooManyRequests as json.
+func (s *SessionsRetrieveTooManyRequests) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsRetrieveTooManyRequests from json.
+func (s *SessionsRetrieveTooManyRequests) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsRetrieveTooManyRequests to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsRetrieveTooManyRequests(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsRetrieveTooManyRequests) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsRetrieveTooManyRequests) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsRetrieveUnauthorized as json.
+func (s *SessionsRetrieveUnauthorized) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsRetrieveUnauthorized from json.
+func (s *SessionsRetrieveUnauthorized) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsRetrieveUnauthorized to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsRetrieveUnauthorized(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsRetrieveUnauthorized) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsRetrieveUnauthorized) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsUpdateBadRequest as json.
+func (s *SessionsUpdateBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsUpdateBadRequest from json.
+func (s *SessionsUpdateBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsUpdateBadRequest to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsUpdateBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsUpdateBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsUpdateBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsUpdateConflict as json.
+func (s *SessionsUpdateConflict) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsUpdateConflict from json.
+func (s *SessionsUpdateConflict) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsUpdateConflict to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsUpdateConflict(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsUpdateConflict) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsUpdateConflict) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsUpdateForbidden as json.
+func (s *SessionsUpdateForbidden) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsUpdateForbidden from json.
+func (s *SessionsUpdateForbidden) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsUpdateForbidden to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsUpdateForbidden(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsUpdateForbidden) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsUpdateForbidden) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsUpdateInternalServerError as json.
+func (s *SessionsUpdateInternalServerError) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsUpdateInternalServerError from json.
+func (s *SessionsUpdateInternalServerError) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsUpdateInternalServerError to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsUpdateInternalServerError(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsUpdateInternalServerError) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsUpdateInternalServerError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsUpdateNotFound as json.
+func (s *SessionsUpdateNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsUpdateNotFound from json.
+func (s *SessionsUpdateNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsUpdateNotFound to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsUpdateNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsUpdateNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsUpdateNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsUpdateTooManyRequests as json.
+func (s *SessionsUpdateTooManyRequests) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsUpdateTooManyRequests from json.
+func (s *SessionsUpdateTooManyRequests) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsUpdateTooManyRequests to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsUpdateTooManyRequests(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsUpdateTooManyRequests) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsUpdateTooManyRequests) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes SessionsUpdateUnauthorized as json.
+func (s *SessionsUpdateUnauthorized) Encode(e *jx.Encoder) {
+	unwrapped := (*ArkControlErrorsErrorResponse)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes SessionsUpdateUnauthorized from json.
+func (s *SessionsUpdateUnauthorized) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode SessionsUpdateUnauthorized to nil")
+	}
+	var unwrapped ArkControlErrorsErrorResponse
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = SessionsUpdateUnauthorized(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *SessionsUpdateUnauthorized) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *SessionsUpdateUnauthorized) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -14110,6 +18523,12 @@ func (s *UpdateSessionRequest) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *UpdateSessionRequest) encodeFields(e *jx.Encoder) {
 	{
+		if s.Sandbox.Set {
+			e.FieldStart("sandbox")
+			s.Sandbox.Encode(e)
+		}
+	}
+	{
 		if s.Tags != nil {
 			e.FieldStart("tags")
 			e.ArrStart()
@@ -14127,9 +18546,10 @@ func (s *UpdateSessionRequest) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfUpdateSessionRequest = [2]string{
-	0: "tags",
-	1: "title",
+var jsonFieldsNameOfUpdateSessionRequest = [3]string{
+	0: "sandbox",
+	1: "tags",
+	2: "title",
 }
 
 // Decode decodes UpdateSessionRequest from json.
@@ -14140,6 +18560,16 @@ func (s *UpdateSessionRequest) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
+		case "sandbox":
+			if err := func() error {
+				s.Sandbox.Reset()
+				if err := s.Sandbox.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sandbox\"")
+			}
 		case "tags":
 			if err := func() error {
 				s.Tags = make([]Tag, 0)
@@ -14651,6 +19081,153 @@ func (s UrlVideoSourceType) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *UrlVideoSourceType) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *VideoGenerateUsage) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *VideoGenerateUsage) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		e.Str(s.Name)
+	}
+	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
+		e.FieldStart("requests")
+		e.Int64(s.Requests)
+	}
+	{
+		e.FieldStart("tokens")
+		e.Int64(s.Tokens)
+	}
+}
+
+var jsonFieldsNameOfVideoGenerateUsage = [4]string{
+	0: "name",
+	1: "id",
+	2: "requests",
+	3: "tokens",
+}
+
+// Decode decodes VideoGenerateUsage from json.
+func (s *VideoGenerateUsage) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode VideoGenerateUsage to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Name = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "id":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "requests":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Int64()
+				s.Requests = int64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"requests\"")
+			}
+		case "tokens":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				v, err := d.Int64()
+				s.Tokens = int64(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"tokens\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode VideoGenerateUsage")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00001111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfVideoGenerateUsage) {
+					name = jsonFieldsNameOfVideoGenerateUsage[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *VideoGenerateUsage) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *VideoGenerateUsage) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }

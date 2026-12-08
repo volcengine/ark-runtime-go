@@ -88,8 +88,9 @@ func (c *Client) findCredential(ctx context.Context, vaultID, secretName string)
 			query.Set("page", page)
 		}
 		var wire struct {
-			Data     []wireCredential `json:"data"`
-			NextPage string           `json:"next_page"`
+			Data        []wireCredential `json:"data"`
+			Credentials []wireCredential `json:"credentials"` // SDK v0.21
+			NextPage    string           `json:"next_page"`
 		}
 		result, err := requestSDK(c, ctx, http.MethodGet, base, sdkCallOptions{}, func(ctx context.Context, sdk *arkruntime.Client, options []arkruntime.RequestOption) (*vault.ListCredentialsResponse, error) {
 			params := &vault.CredentialsListParams{}
@@ -102,9 +103,14 @@ func (c *Client) findCredential(ctx context.Context, vaultID, secretName string)
 		if err != nil {
 			return nil, err
 		}
-		wire.NextPage, _ = result.NextPage.Get()
-		if err := sdkProjection(result.Credentials, &wire.Data); err != nil {
+		if err := sdkProjection(result, &wire); err != nil {
 			return nil, err
+		}
+		if wire.Data == nil {
+			wire.Data = wire.Credentials
+		}
+		if wire.Data == nil {
+			return nil, errors.New("ma credential response missing list")
 		}
 		for i := range wire.Data {
 			if wire.Data[i].Auth.SecretName == secretName {
