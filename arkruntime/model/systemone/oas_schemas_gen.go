@@ -648,6 +648,62 @@ func (s *ForbiddenResponseHeaders) SetResponse(val ForbiddenResponse) {
 
 func (*ForbiddenResponseHeaders) systemOneEvaluateRes() {}
 
+// Input-token breakdown. text_tokens, image_tokens and audio_tokens are the engine's split of
+// input_tokens as reported. cached_tokens is a subset of input_tokens and is not added to the
+// modality counts. Clients must tolerate additional fields in future versions.
+// Ref: #/components/schemas/InputTokensDetails
+type InputTokensDetails struct {
+	// Cached input tokens, already included in input_tokens. Zero when no cache is used, caching is
+	// unsupported or ineligible, or the model does not supply cache usage.
+	CachedTokens TokenCount `json:"cached_tokens"`
+	// Input tokens produced by text, including the prompt template and questions.
+	TextTokens TokenCount `json:"text_tokens"`
+	// Input tokens produced by images, including sampled video frames.
+	ImageTokens TokenCount `json:"image_tokens"`
+	// Input tokens produced by audio, including video audio tracks.
+	AudioTokens TokenCount `json:"audio_tokens"`
+}
+
+// GetCachedTokens returns the value of CachedTokens.
+func (s *InputTokensDetails) GetCachedTokens() TokenCount {
+	return s.CachedTokens
+}
+
+// GetTextTokens returns the value of TextTokens.
+func (s *InputTokensDetails) GetTextTokens() TokenCount {
+	return s.TextTokens
+}
+
+// GetImageTokens returns the value of ImageTokens.
+func (s *InputTokensDetails) GetImageTokens() TokenCount {
+	return s.ImageTokens
+}
+
+// GetAudioTokens returns the value of AudioTokens.
+func (s *InputTokensDetails) GetAudioTokens() TokenCount {
+	return s.AudioTokens
+}
+
+// SetCachedTokens sets the value of CachedTokens.
+func (s *InputTokensDetails) SetCachedTokens(val TokenCount) {
+	s.CachedTokens = val
+}
+
+// SetTextTokens sets the value of TextTokens.
+func (s *InputTokensDetails) SetTextTokens(val TokenCount) {
+	s.TextTokens = val
+}
+
+// SetImageTokens sets the value of ImageTokens.
+func (s *InputTokensDetails) SetImageTokens(val TokenCount) {
+	s.ImageTokens = val
+}
+
+// SetAudioTokens sets the value of AudioTokens.
+func (s *InputTokensDetails) SetAudioTokens(val TokenCount) {
+	s.AudioTokens = val
+}
+
 // One instruction or score-level description: a string, JSON object or array. Nested JSON is
 // retained. Top-level null, numbers and booleans are rejected.
 // Ref: #/components/schemas/Instructions
@@ -1924,6 +1980,9 @@ func (s *SystemOneRequest) SetQuestions(val Questions) {
 // Complete synchronous evaluation result. No partial-success answer envelope is returned.
 // Ref: #/components/schemas/SystemOneResponse
 type SystemOneResponse struct {
+	// Request identifier, identical to the X-Request-Id response header. Save this value when reporting
+	// a problem.
+	ID string `json:"id"`
 	// Public identifier of the model that performed the evaluation, including its version. This can
 	// differ from the requested model alias or Endpoint ID; it is not an echo of an ep- identifier.
 	Model ModelID `json:"model"`
@@ -1931,6 +1990,11 @@ type SystemOneResponse struct {
 	Answers SystemOneResponseAnswers `json:"answers"`
 	// Token usage for this evaluation.
 	Usage Usage `json:"usage"`
+}
+
+// GetID returns the value of ID.
+func (s *SystemOneResponse) GetID() string {
+	return s.ID
 }
 
 // GetModel returns the value of Model.
@@ -1946,6 +2010,11 @@ func (s *SystemOneResponse) GetAnswers() SystemOneResponseAnswers {
 // GetUsage returns the value of Usage.
 func (s *SystemOneResponse) GetUsage() Usage {
 	return s.Usage
+}
+
+// SetID sets the value of ID.
+func (s *SystemOneResponse) SetID(val string) {
+	s.ID = val
 }
 
 // SetModel sets the value of Model.
@@ -2014,6 +2083,9 @@ type Usage struct {
 	// Total input tokens reported for this evaluation, including cached input tokens when measured. This
 	// is not a character count; shared context may contribute to multiple question evaluations.
 	InputTokens TokenCount `json:"input_tokens"`
+	// Input-token breakdown. Do not add cached_tokens to input_tokens. Uncached input tokens equal
+	// input_tokens minus cached_tokens; consult model pricing for their respective rates.
+	InputTokensDetails InputTokensDetails `json:"input_tokens_details"`
 	// Output tokens reported for the complete evaluation. Not the number of bytes in the JSON response.
 	OutputTokens TokenCount `json:"output_tokens"`
 }
@@ -2021,6 +2093,11 @@ type Usage struct {
 // GetInputTokens returns the value of InputTokens.
 func (s *Usage) GetInputTokens() TokenCount {
 	return s.InputTokens
+}
+
+// GetInputTokensDetails returns the value of InputTokensDetails.
+func (s *Usage) GetInputTokensDetails() InputTokensDetails {
+	return s.InputTokensDetails
 }
 
 // GetOutputTokens returns the value of OutputTokens.
@@ -2031,6 +2108,11 @@ func (s *Usage) GetOutputTokens() TokenCount {
 // SetInputTokens sets the value of InputTokens.
 func (s *Usage) SetInputTokens(val TokenCount) {
 	s.InputTokens = val
+}
+
+// SetInputTokensDetails sets the value of InputTokensDetails.
+func (s *Usage) SetInputTokensDetails(val InputTokensDetails) {
+	s.InputTokensDetails = val
 }
 
 // SetOutputTokens sets the value of OutputTokens.

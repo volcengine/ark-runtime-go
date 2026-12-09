@@ -234,6 +234,62 @@ func (s ChoiceQuestionType) Validate() error {
 	}
 }
 
+func (s *InputTokensDetails) Validate() error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+
+	var failures []validate.FieldError
+	if err := func() error {
+		if err := s.CachedTokens.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "cached_tokens",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.TextTokens.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "text_tokens",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.ImageTokens.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "image_tokens",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.AudioTokens.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "audio_tokens",
+			Error: err,
+		})
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+	return nil
+}
+
 func (s Instructions) Validate() error {
 	switch s.Type {
 	case StringInstructions:
@@ -967,6 +1023,17 @@ func (s *Usage) Validate() error {
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
 			Name:  "input_tokens",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if err := s.InputTokensDetails.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "input_tokens_details",
 			Error: err,
 		})
 	}

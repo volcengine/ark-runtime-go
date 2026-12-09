@@ -1196,8 +1196,15 @@ func (s *ChatCompletionResponseChoice) Validate() error {
 		})
 	}
 	if err := func() error {
-		if err := s.FinishReason.Validate(); err != nil {
-			return err
+		if value, ok := s.FinishReason.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
 		}
 		return nil
 	}(); err != nil {
