@@ -45,3 +45,8 @@ for other outputs. Each command makes an API request. To use BytePlus, change th
 client factory to `NewByteplusClientWithApiKey` and use a model available there.
 
 Compile all cloud examples without making API calls with `cd examples && go build ./...`. The structured-output Chat examples marshal the JSON Schema into the generated `Schema` field.
+
+[`volc/systemone/`](./volc/systemone) evaluates questions against shared state with
+`EvaluateSystemOne`. Set `ARK_MODEL` to a model supporting System One. The example
+passes the temporary `ark-beta-systemone-api: true` header explicitly; the client
+does not inject it. Run `go run ./volc/systemone` from `examples/`.
