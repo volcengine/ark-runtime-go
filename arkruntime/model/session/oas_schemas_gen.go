@@ -560,6 +560,89 @@ func (s *AgentWithUpgradesType) UnmarshalText(data []byte) error {
 	}
 }
 
+// Ref: #/components/schemas/ArchiveSessionRequest
+type ArchiveSessionRequest struct {
+	Sandbox OptSandboxBinding `json:"sandbox"`
+}
+
+// GetSandbox returns the value of Sandbox.
+func (s *ArchiveSessionRequest) GetSandbox() OptSandboxBinding {
+	return s.Sandbox
+}
+
+// SetSandbox sets the value of Sandbox.
+func (s *ArchiveSessionRequest) SetSandbox(val OptSandboxBinding) {
+	s.Sandbox = val
+}
+
+// 请求失败时返回的公开错误信息。.
+// Ref: #/components/schemas/Ark.ControlErrors.ErrorDetail
+type ArkControlErrorsErrorDetail struct {
+	// 稳定的错误码，用于区分参数、权限和资源状态错误。.
+	Code string `json:"code"`
+	// 此次失败的原因。.
+	Message string `json:"message"`
+	// 错误类别。.
+	Type OptString `json:"type"`
+	// 与错误关联的请求参数。.
+	Param OptString `json:"param"`
+}
+
+// GetCode returns the value of Code.
+func (s *ArkControlErrorsErrorDetail) GetCode() string {
+	return s.Code
+}
+
+// GetMessage returns the value of Message.
+func (s *ArkControlErrorsErrorDetail) GetMessage() string {
+	return s.Message
+}
+
+// GetType returns the value of Type.
+func (s *ArkControlErrorsErrorDetail) GetType() OptString {
+	return s.Type
+}
+
+// GetParam returns the value of Param.
+func (s *ArkControlErrorsErrorDetail) GetParam() OptString {
+	return s.Param
+}
+
+// SetCode sets the value of Code.
+func (s *ArkControlErrorsErrorDetail) SetCode(val string) {
+	s.Code = val
+}
+
+// SetMessage sets the value of Message.
+func (s *ArkControlErrorsErrorDetail) SetMessage(val string) {
+	s.Message = val
+}
+
+// SetType sets the value of Type.
+func (s *ArkControlErrorsErrorDetail) SetType(val OptString) {
+	s.Type = val
+}
+
+// SetParam sets the value of Param.
+func (s *ArkControlErrorsErrorDetail) SetParam(val OptString) {
+	s.Param = val
+}
+
+// Ref: #/components/schemas/Ark.ControlErrors.ErrorResponse
+type ArkControlErrorsErrorResponse struct {
+	Error ArkControlErrorsErrorDetail `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *ArkControlErrorsErrorResponse) GetError() ArkControlErrorsErrorDetail {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *ArkControlErrorsErrorResponse) SetError(val ArkControlErrorsErrorDetail) {
+	s.Error = val
+}
+
 // 直接以 base64 携带的文档数据。.
 // Ref: #/components/schemas/Base64DocumentSource
 type Base64DocumentSource struct {
@@ -792,6 +875,31 @@ func (s *Base64VideoSourceType) UnmarshalText(data []byte) error {
 	default:
 		return errors.Errorf("invalid value: %q", data)
 	}
+}
+
+type BearerAuth struct {
+	Token string
+	Roles []string
+}
+
+// GetToken returns the value of Token.
+func (s *BearerAuth) GetToken() string {
+	return s.Token
+}
+
+// GetRoles returns the value of Roles.
+func (s *BearerAuth) GetRoles() []string {
+	return s.Roles
+}
+
+// SetToken sets the value of Token.
+func (s *BearerAuth) SetToken(val string) {
+	s.Token = val
+}
+
+// SetRoles sets the value of Roles.
+func (s *BearerAuth) SetRoles(val []string) {
+	s.Roles = val
 }
 
 // Token-usage 子段：每种缓存口径的输入 token 数。.
@@ -1207,6 +1315,17 @@ func (s *CreateSessionCheckpointResponse) SetCheckpoint(val SessionCheckpoint) {
 // - AgentRef 对象：`{"type":"agent","id":"agent_...","version":1}`.
 // Ref: #/components/schemas/CreateSessionRequest
 type CreateSessionRequest struct {
+	// 创建时绑定，与 environment/environment_id
+	// 互斥。普通沙箱支持共享文件和会话私有记忆库。旧共享 Codex
+	// 沙箱仅支持文件。.
+	Sandbox OptSandboxBinding `json:"sandbox"`
+	// 已开白业务创建共享会话时使用的旧 REST 字段，与 environment/environment_id
+	// 互斥。仅传旧绑定时，environment、environment_id 和 resources 显式 null
+	// 均按省略处理。resources 仅支持已注册文件。两种绑定都传时，服务端要求
+	// ID 一致。.
+	//
+	// Deprecated: schema marks this property as deprecated.
+	SandboxInstanceID OptString `json:"sandbox_instance_id"`
 	// Agent 标识。普通创建必填；携带 `checkpoint_id` 恢复时可省略。
 	// 注意两种恢复基线的区别：
 	// - **省略 `agent`**：完整继承 Checkpoint 冻结的 Agent 快照（含其
@@ -1218,11 +1337,17 @@ type CreateSessionRequest struct {
 	Agent OptAgentIdentifier `json:"agent"`
 	// 关联的 Environment ID。与 `environment` 二选一；恢复时省略则继承快照。.
 	EnvironmentID OptString `json:"environment_id"`
+	// 创建后投递到新会话的初始事件。.
+	InitialEvents SessionInitialEvents `json:"initial_events"`
 	// 关联 Environment 的覆写引用。与 `environment_id` 二选一。.
 	Environment OptEnvironmentWithOverrides `json:"environment"`
 	// 资源标签。.
 	Tags []Tag `json:"tags"`
-	// 挂载资源列表。普通创建可指定；基于 Checkpoint 恢复时**必须省略**
+	// 挂载资源列表。绑定沙箱时，file 通过 file_id 引用并共享至
+	// /mnt/session/uploads/。普通沙箱还支持通过 memory_store_id
+	// 绑定的会话私有记忆库，旧共享 Codex 仅支持文件。TOS
+	// 挂载在创建沙箱时配置。普通创建可指定；基于 Checkpoint
+	// 恢复时**必须省略**
 	// （同账号 / 跨账号都完整继承 Checkpoint 资源，显式传空数组也返回 400）。.
 	Resources []SessionResource `json:"resources"`
 	// 会话人类可读标题。.
@@ -1241,6 +1366,16 @@ type CreateSessionRequest struct {
 	CheckpointRestoreConfig OptCheckpointRestoreConfig `json:"checkpoint_restore_config"`
 }
 
+// GetSandbox returns the value of Sandbox.
+func (s *CreateSessionRequest) GetSandbox() OptSandboxBinding {
+	return s.Sandbox
+}
+
+// GetSandboxInstanceID returns the value of SandboxInstanceID.
+func (s *CreateSessionRequest) GetSandboxInstanceID() OptString {
+	return s.SandboxInstanceID
+}
+
 // GetAgent returns the value of Agent.
 func (s *CreateSessionRequest) GetAgent() OptAgentIdentifier {
 	return s.Agent
@@ -1249,6 +1384,11 @@ func (s *CreateSessionRequest) GetAgent() OptAgentIdentifier {
 // GetEnvironmentID returns the value of EnvironmentID.
 func (s *CreateSessionRequest) GetEnvironmentID() OptString {
 	return s.EnvironmentID
+}
+
+// GetInitialEvents returns the value of InitialEvents.
+func (s *CreateSessionRequest) GetInitialEvents() SessionInitialEvents {
+	return s.InitialEvents
 }
 
 // GetEnvironment returns the value of Environment.
@@ -1286,6 +1426,16 @@ func (s *CreateSessionRequest) GetCheckpointRestoreConfig() OptCheckpointRestore
 	return s.CheckpointRestoreConfig
 }
 
+// SetSandbox sets the value of Sandbox.
+func (s *CreateSessionRequest) SetSandbox(val OptSandboxBinding) {
+	s.Sandbox = val
+}
+
+// SetSandboxInstanceID sets the value of SandboxInstanceID.
+func (s *CreateSessionRequest) SetSandboxInstanceID(val OptString) {
+	s.SandboxInstanceID = val
+}
+
 // SetAgent sets the value of Agent.
 func (s *CreateSessionRequest) SetAgent(val OptAgentIdentifier) {
 	s.Agent = val
@@ -1294,6 +1444,11 @@ func (s *CreateSessionRequest) SetAgent(val OptAgentIdentifier) {
 // SetEnvironmentID sets the value of EnvironmentID.
 func (s *CreateSessionRequest) SetEnvironmentID(val OptString) {
 	s.EnvironmentID = val
+}
+
+// SetInitialEvents sets the value of InitialEvents.
+func (s *CreateSessionRequest) SetInitialEvents(val SessionInitialEvents) {
+	s.InitialEvents = val
 }
 
 // SetEnvironment sets the value of Environment.
@@ -1340,6 +1495,8 @@ type CreateSessionResourceRequest struct {
 	Type CreateSessionResourceRequestType `json:"type"`
 	// 已注册到 file-server 的 file_id。.
 	FileID string `json:"file_id"`
+	// 相对 uploads 目录的文件挂载路径。省略时沿用服务端的默认路径。.
+	MountPath OptString `json:"mount_path"`
 }
 
 // GetType returns the value of Type.
@@ -1352,6 +1509,11 @@ func (s *CreateSessionResourceRequest) GetFileID() string {
 	return s.FileID
 }
 
+// GetMountPath returns the value of MountPath.
+func (s *CreateSessionResourceRequest) GetMountPath() OptString {
+	return s.MountPath
+}
+
 // SetType sets the value of Type.
 func (s *CreateSessionResourceRequest) SetType(val CreateSessionResourceRequestType) {
 	s.Type = val
@@ -1360,6 +1522,11 @@ func (s *CreateSessionResourceRequest) SetType(val CreateSessionResourceRequestT
 // SetFileID sets the value of FileID.
 func (s *CreateSessionResourceRequest) SetFileID(val string) {
 	s.FileID = val
+}
+
+// SetMountPath sets the value of MountPath.
+func (s *CreateSessionResourceRequest) SetMountPath(val OptString) {
+	s.MountPath = val
 }
 
 // 资源类型；当前仅 `file`。.
@@ -1398,13 +1565,24 @@ func (s *CreateSessionResourceRequestType) UnmarshalText(data []byte) error {
 }
 
 // 发起一次已有 Session 的运行配置升级。
-// `agent` / `environment` / `vault_ids` 至少提供一个作为升级目标，全部省略
+// `agent` / `environment` / `vault_ids` / `sandbox`
+// 至少提供一个作为升级目标，全部省略
 // 返回 400 `MissingUpgradeTarget`（只传 `initial_events` 不算升级目标）。
-// Session 必须处于 `idle` 且上一轮 turn 以 `end_turn` 收尾，否则返回 403
-// `SessionNotIdle` / `SessionNotEndTurn`；同一 Session 上一次升级尚未收敛时
-// 返回 403 `UpgradeInProgress`。.
+// Session 须处于 `idle`。普通 Loop Session 换绑时，上一轮须已
+// `end_turn`，或尚未运行首轮。
+// 未满足升级就绪条件时返回 403 `SessionNotIdle` /
+// `SessionNotEndTurn`，上次升级仍在进行时返回 403 `UpgradeInProgress`。.
 // Ref: #/components/schemas/CreateSessionUpgradeRequest
 type CreateSessionUpgradeRequest struct {
+	// 已绑定独立沙箱的 Session 单独传当前 ID 时返回当前视图；传当前 ID
+	// 也可同时提交该 Session 支持的配置升级。
+	// 普通 Loop Session 可传不同 ID
+	// 换绑。源和目标须为同账号、同项目、同泳道的 ready Loop
+	// 沙箱，目标物理状态须为 running。
+	// 换绑须单独提交，不能同时传 agent、vault_ids（即使为空列表）或非空
+	// initial_events。
+	// 沙箱绑定不能与 environment、environment_id 或 resources 同传。.
+	Sandbox OptSandboxBinding `json:"sandbox"`
 	// 目标 Agent 运行配置。.
 	Agent OptAgentWithUpgrades `json:"agent"`
 	// 目标 Environment 运行配置。.
@@ -1421,6 +1599,11 @@ type CreateSessionUpgradeRequest struct {
 	// 返回 400 `InvalidInitialEvents` / `InvalidCompactCommand`。省略或传 `[]`
 	// 表示本次不投递事件。.
 	InitialEvents []ManagedAgentsEventParams `json:"initial_events"`
+}
+
+// GetSandbox returns the value of Sandbox.
+func (s *CreateSessionUpgradeRequest) GetSandbox() OptSandboxBinding {
+	return s.Sandbox
 }
 
 // GetAgent returns the value of Agent.
@@ -1441,6 +1624,11 @@ func (s *CreateSessionUpgradeRequest) GetVaultIds() []string {
 // GetInitialEvents returns the value of InitialEvents.
 func (s *CreateSessionUpgradeRequest) GetInitialEvents() []ManagedAgentsEventParams {
 	return s.InitialEvents
+}
+
+// SetSandbox sets the value of Sandbox.
+func (s *CreateSessionUpgradeRequest) SetSandbox(val OptSandboxBinding) {
+	s.Sandbox = val
 }
 
 // SetAgent sets the value of Agent.
@@ -1520,6 +1708,8 @@ func (s *DeleteSessionResponse) SetID(val string) {
 func (s *DeleteSessionResponse) SetType(val string) {
 	s.Type = val
 }
+
+func (*DeleteSessionResponse) sessionsRemoveRes() {}
 
 // 文档来源 tagged union：`base64` / `text` / `url` / `file`。
 // 用于 ManagedAgentsDocumentBlock.source。.
@@ -2316,6 +2506,240 @@ func (s *FileVideoSourceType) UnmarshalText(data []byte) error {
 	}
 }
 
+// 分叉可覆写源 Agent 的模型参数。id 和 version 若提供，必须匹配源会话。.
+// Ref: #/components/schemas/ForkAgentOverrides
+type ForkAgentOverrides struct {
+	Type    ForkAgentOverridesType `json:"type"`
+	ID      OptString              `json:"id"`
+	Version OptInt32               `json:"version"`
+	Model   OptModelOverrides      `json:"model"`
+}
+
+// GetType returns the value of Type.
+func (s *ForkAgentOverrides) GetType() ForkAgentOverridesType {
+	return s.Type
+}
+
+// GetID returns the value of ID.
+func (s *ForkAgentOverrides) GetID() OptString {
+	return s.ID
+}
+
+// GetVersion returns the value of Version.
+func (s *ForkAgentOverrides) GetVersion() OptInt32 {
+	return s.Version
+}
+
+// GetModel returns the value of Model.
+func (s *ForkAgentOverrides) GetModel() OptModelOverrides {
+	return s.Model
+}
+
+// SetType sets the value of Type.
+func (s *ForkAgentOverrides) SetType(val ForkAgentOverridesType) {
+	s.Type = val
+}
+
+// SetID sets the value of ID.
+func (s *ForkAgentOverrides) SetID(val OptString) {
+	s.ID = val
+}
+
+// SetVersion sets the value of Version.
+func (s *ForkAgentOverrides) SetVersion(val OptInt32) {
+	s.Version = val
+}
+
+// SetModel sets the value of Model.
+func (s *ForkAgentOverrides) SetModel(val OptModelOverrides) {
+	s.Model = val
+}
+
+type ForkAgentOverridesType string
+
+const (
+	ForkAgentOverridesTypeAgentWithOverrides ForkAgentOverridesType = "agent_with_overrides"
+)
+
+// AllValues returns all ForkAgentOverridesType values.
+func (ForkAgentOverridesType) AllValues() []ForkAgentOverridesType {
+	return []ForkAgentOverridesType{
+		ForkAgentOverridesTypeAgentWithOverrides,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s ForkAgentOverridesType) MarshalText() ([]byte, error) {
+	switch s {
+	case ForkAgentOverridesTypeAgentWithOverrides:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *ForkAgentOverridesType) UnmarshalText(data []byte) error {
+	switch ForkAgentOverridesType(data) {
+	case ForkAgentOverridesTypeAgentWithOverrides:
+		*s = ForkAgentOverridesTypeAgentWithOverrides
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// 从源 Session 的已完成主线程轮次创建新 Session，源 Session 不变。.
+// Ref: #/components/schemas/ForkSessionRequest
+type ForkSessionRequest struct {
+	// 指定轮次之后的历史，与 before_turn_id 互斥；两者省略使用最近完成轮次。.
+	AfterTurnID OptString `json:"after_turn_id"`
+	// 指定轮次之前的历史，与 after_turn_id 互斥。.
+	BeforeTurnID OptString `json:"before_turn_id"`
+	Title        OptString `json:"title"`
+	Tags         []Tag     `json:"tags"`
+	// 省略时继承源会话生效的 Agent 快照。.
+	Agent OptForkAgentOverrides `json:"agent"`
+	// 历史恢复完成后投递至子会话；显式事件 ID 在本批次须唯一。.
+	InitialEvents SessionInitialEvents `json:"initial_events"`
+	// 普通会话可覆盖运行环境；独立实例会话不可使用此字段。.
+	Environment OptEnvironmentWithOverrides `json:"environment"`
+	// 普通会话可指定运行环境；独立实例会话不可使用此字段。.
+	EnvironmentID OptString `json:"environment_id"`
+	// 独立沙箱 Session
+	// 仅支持在当前沙箱内分叉。省略时继承源会话绑定；显式提供 sandbox_id
+	// 时须等于源会话的沙箱 ID，服务端拒绝跨沙箱分叉。.
+	Sandbox OptSandboxBinding `json:"sandbox"`
+}
+
+// GetAfterTurnID returns the value of AfterTurnID.
+func (s *ForkSessionRequest) GetAfterTurnID() OptString {
+	return s.AfterTurnID
+}
+
+// GetBeforeTurnID returns the value of BeforeTurnID.
+func (s *ForkSessionRequest) GetBeforeTurnID() OptString {
+	return s.BeforeTurnID
+}
+
+// GetTitle returns the value of Title.
+func (s *ForkSessionRequest) GetTitle() OptString {
+	return s.Title
+}
+
+// GetTags returns the value of Tags.
+func (s *ForkSessionRequest) GetTags() []Tag {
+	return s.Tags
+}
+
+// GetAgent returns the value of Agent.
+func (s *ForkSessionRequest) GetAgent() OptForkAgentOverrides {
+	return s.Agent
+}
+
+// GetInitialEvents returns the value of InitialEvents.
+func (s *ForkSessionRequest) GetInitialEvents() SessionInitialEvents {
+	return s.InitialEvents
+}
+
+// GetEnvironment returns the value of Environment.
+func (s *ForkSessionRequest) GetEnvironment() OptEnvironmentWithOverrides {
+	return s.Environment
+}
+
+// GetEnvironmentID returns the value of EnvironmentID.
+func (s *ForkSessionRequest) GetEnvironmentID() OptString {
+	return s.EnvironmentID
+}
+
+// GetSandbox returns the value of Sandbox.
+func (s *ForkSessionRequest) GetSandbox() OptSandboxBinding {
+	return s.Sandbox
+}
+
+// SetAfterTurnID sets the value of AfterTurnID.
+func (s *ForkSessionRequest) SetAfterTurnID(val OptString) {
+	s.AfterTurnID = val
+}
+
+// SetBeforeTurnID sets the value of BeforeTurnID.
+func (s *ForkSessionRequest) SetBeforeTurnID(val OptString) {
+	s.BeforeTurnID = val
+}
+
+// SetTitle sets the value of Title.
+func (s *ForkSessionRequest) SetTitle(val OptString) {
+	s.Title = val
+}
+
+// SetTags sets the value of Tags.
+func (s *ForkSessionRequest) SetTags(val []Tag) {
+	s.Tags = val
+}
+
+// SetAgent sets the value of Agent.
+func (s *ForkSessionRequest) SetAgent(val OptForkAgentOverrides) {
+	s.Agent = val
+}
+
+// SetInitialEvents sets the value of InitialEvents.
+func (s *ForkSessionRequest) SetInitialEvents(val SessionInitialEvents) {
+	s.InitialEvents = val
+}
+
+// SetEnvironment sets the value of Environment.
+func (s *ForkSessionRequest) SetEnvironment(val OptEnvironmentWithOverrides) {
+	s.Environment = val
+}
+
+// SetEnvironmentID sets the value of EnvironmentID.
+func (s *ForkSessionRequest) SetEnvironmentID(val OptString) {
+	s.EnvironmentID = val
+}
+
+// SetSandbox sets the value of Sandbox.
+func (s *ForkSessionRequest) SetSandbox(val OptSandboxBinding) {
+	s.Sandbox = val
+}
+
+// 消息历史的来源；两个位置字段至多一个，省略位置时使用最新完成轮次。.
+// Ref: #/components/schemas/ForkedFrom
+type ForkedFrom struct {
+	SessionID    string    `json:"session_id"`
+	AfterTurnID  OptString `json:"after_turn_id"`
+	BeforeTurnID OptString `json:"before_turn_id"`
+}
+
+// GetSessionID returns the value of SessionID.
+func (s *ForkedFrom) GetSessionID() string {
+	return s.SessionID
+}
+
+// GetAfterTurnID returns the value of AfterTurnID.
+func (s *ForkedFrom) GetAfterTurnID() OptString {
+	return s.AfterTurnID
+}
+
+// GetBeforeTurnID returns the value of BeforeTurnID.
+func (s *ForkedFrom) GetBeforeTurnID() OptString {
+	return s.BeforeTurnID
+}
+
+// SetSessionID sets the value of SessionID.
+func (s *ForkedFrom) SetSessionID(val string) {
+	s.SessionID = val
+}
+
+// SetAfterTurnID sets the value of AfterTurnID.
+func (s *ForkedFrom) SetAfterTurnID(val OptString) {
+	s.AfterTurnID = val
+}
+
+// SetBeforeTurnID sets the value of BeforeTurnID.
+func (s *ForkedFrom) SetBeforeTurnID(val OptString) {
+	s.BeforeTurnID = val
+}
+
 // `GET /checkpoints/{checkpoint_id}` 响应体。.
 // Ref: #/components/schemas/GetSessionCheckpointResponse
 type GetSessionCheckpointResponse struct {
@@ -2440,6 +2864,110 @@ func NewFileImageSourceImageSourceSum(v FileImageSource) ImageSourceSum {
 	return s
 }
 
+// 初始目标事件必须单独提交。.
+// Ref: #/components/schemas/InitialDefineOutcome
+type InitialDefineOutcome struct {
+	// 目标描述。.
+	Description string `json:"description"`
+	// Outcome id（客户端自定义 unique key）；缺省时由服务端在事件入库前 stamp
+	// 一个 `outc-...` 形态的 id，因此 wire 上此字段是 optional，不是 required。.
+	OutcomeID OptString `json:"outcome_id"`
+	// 评测 rubric。.
+	Rubric ManagedAgentsRubric `json:"rubric"`
+	// 最大迭代次数，1–20；缺省 server 解析为 3。.
+	MaxIterations OptInt32 `json:"max_iterations"`
+	// 目标 session id。.
+	SessionID OptString `json:"session_id"`
+	ID        OptString `json:"id"`
+}
+
+// GetDescription returns the value of Description.
+func (s *InitialDefineOutcome) GetDescription() string {
+	return s.Description
+}
+
+// GetOutcomeID returns the value of OutcomeID.
+func (s *InitialDefineOutcome) GetOutcomeID() OptString {
+	return s.OutcomeID
+}
+
+// GetRubric returns the value of Rubric.
+func (s *InitialDefineOutcome) GetRubric() ManagedAgentsRubric {
+	return s.Rubric
+}
+
+// GetMaxIterations returns the value of MaxIterations.
+func (s *InitialDefineOutcome) GetMaxIterations() OptInt32 {
+	return s.MaxIterations
+}
+
+// GetSessionID returns the value of SessionID.
+func (s *InitialDefineOutcome) GetSessionID() OptString {
+	return s.SessionID
+}
+
+// GetID returns the value of ID.
+func (s *InitialDefineOutcome) GetID() OptString {
+	return s.ID
+}
+
+// SetDescription sets the value of Description.
+func (s *InitialDefineOutcome) SetDescription(val string) {
+	s.Description = val
+}
+
+// SetOutcomeID sets the value of OutcomeID.
+func (s *InitialDefineOutcome) SetOutcomeID(val OptString) {
+	s.OutcomeID = val
+}
+
+// SetRubric sets the value of Rubric.
+func (s *InitialDefineOutcome) SetRubric(val ManagedAgentsRubric) {
+	s.Rubric = val
+}
+
+// SetMaxIterations sets the value of MaxIterations.
+func (s *InitialDefineOutcome) SetMaxIterations(val OptInt32) {
+	s.MaxIterations = val
+}
+
+// SetSessionID sets the value of SessionID.
+func (s *InitialDefineOutcome) SetSessionID(val OptString) {
+	s.SessionID = val
+}
+
+// SetID sets the value of ID.
+func (s *InitialDefineOutcome) SetID(val OptString) {
+	s.ID = val
+}
+
+// 初始消息必须带非空 content，可提供事件 ID。.
+// Ref: #/components/schemas/InitialUserMessage
+type InitialUserMessage struct {
+	ID      OptString                          `json:"id"`
+	Content []ManagedAgentsMessageContentBlock `json:"content"`
+}
+
+// GetID returns the value of ID.
+func (s *InitialUserMessage) GetID() OptString {
+	return s.ID
+}
+
+// GetContent returns the value of Content.
+func (s *InitialUserMessage) GetContent() []ManagedAgentsMessageContentBlock {
+	return s.Content
+}
+
+// SetID sets the value of ID.
+func (s *InitialUserMessage) SetID(val OptString) {
+	s.ID = val
+}
+
+// SetContent sets the value of Content.
+func (s *InitialUserMessage) SetContent(val []ManagedAgentsMessageContentBlock) {
+	s.Content = val
+}
+
 // `GET /checkpoints` 响应体。.
 // Ref: #/components/schemas/ListSessionCheckpointsResponse
 type ListSessionCheckpointsResponse struct {
@@ -2518,7 +3046,9 @@ func (s *ListSessionEventsResponseWireDataItem) init() ListSessionEventsResponse
 // Ref: #/components/schemas/ListSessionResourcesResponse
 type ListSessionResourcesResponse struct {
 	// 已挂载的 SessionResource 列表。.
-	Data []SessionResource `json:"data"`
+	Data     []SessionResource `json:"data"`
+	HasMore  OptBool           `json:"has_more"`
+	NextPage OptString         `json:"next_page"`
 }
 
 // GetData returns the value of Data.
@@ -2526,9 +3056,29 @@ func (s *ListSessionResourcesResponse) GetData() []SessionResource {
 	return s.Data
 }
 
+// GetHasMore returns the value of HasMore.
+func (s *ListSessionResourcesResponse) GetHasMore() OptBool {
+	return s.HasMore
+}
+
+// GetNextPage returns the value of NextPage.
+func (s *ListSessionResourcesResponse) GetNextPage() OptString {
+	return s.NextPage
+}
+
 // SetData sets the value of Data.
 func (s *ListSessionResourcesResponse) SetData(val []SessionResource) {
 	s.Data = val
+}
+
+// SetHasMore sets the value of HasMore.
+func (s *ListSessionResourcesResponse) SetHasMore(val OptBool) {
+	s.HasMore = val
+}
+
+// SetNextPage sets the value of NextPage.
+func (s *ListSessionResourcesResponse) SetNextPage(val OptString) {
+	s.NextPage = val
 }
 
 // ListSessionThreads 响应体。.
@@ -2631,6 +3181,8 @@ func (s *ListSessionsResponse) SetData(val []Session) {
 func (s *ListSessionsResponse) SetNextPage(val OptString) {
 	s.NextPage = val
 }
+
+func (*ListSessionsResponse) sessionsListRes() {}
 
 // 文档块。.
 // Ref: #/components/schemas/ManagedAgentsDocumentBlock
@@ -4643,6 +5195,52 @@ func (o OptAgentWithUpgradesMultiagent) Or(d AgentWithUpgradesMultiagent) AgentW
 	return d
 }
 
+// NewOptArchiveSessionRequest returns new OptArchiveSessionRequest with value set to v.
+func NewOptArchiveSessionRequest(v ArchiveSessionRequest) OptArchiveSessionRequest {
+	return OptArchiveSessionRequest{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptArchiveSessionRequest is optional ArchiveSessionRequest.
+type OptArchiveSessionRequest struct {
+	Value ArchiveSessionRequest
+	Set   bool
+}
+
+// IsSet returns true if OptArchiveSessionRequest was set.
+func (o OptArchiveSessionRequest) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptArchiveSessionRequest) Reset() {
+	var v ArchiveSessionRequest
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptArchiveSessionRequest) SetTo(v ArchiveSessionRequest) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptArchiveSessionRequest) Get() (v ArchiveSessionRequest, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptArchiveSessionRequest) Or(d ArchiveSessionRequest) ArchiveSessionRequest {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptBool returns new OptBool with value set to v.
 func NewOptBool(v bool) OptBool {
 	return OptBool{
@@ -5327,6 +5925,98 @@ func (o OptFloat64) Get() (v float64, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptFloat64) Or(d float64) float64 {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptForkAgentOverrides returns new OptForkAgentOverrides with value set to v.
+func NewOptForkAgentOverrides(v ForkAgentOverrides) OptForkAgentOverrides {
+	return OptForkAgentOverrides{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptForkAgentOverrides is optional ForkAgentOverrides.
+type OptForkAgentOverrides struct {
+	Value ForkAgentOverrides
+	Set   bool
+}
+
+// IsSet returns true if OptForkAgentOverrides was set.
+func (o OptForkAgentOverrides) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptForkAgentOverrides) Reset() {
+	var v ForkAgentOverrides
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptForkAgentOverrides) SetTo(v ForkAgentOverrides) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptForkAgentOverrides) Get() (v ForkAgentOverrides, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptForkAgentOverrides) Or(d ForkAgentOverrides) ForkAgentOverrides {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptForkedFrom returns new OptForkedFrom with value set to v.
+func NewOptForkedFrom(v ForkedFrom) OptForkedFrom {
+	return OptForkedFrom{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptForkedFrom is optional ForkedFrom.
+type OptForkedFrom struct {
+	Value ForkedFrom
+	Set   bool
+}
+
+// IsSet returns true if OptForkedFrom was set.
+func (o OptForkedFrom) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptForkedFrom) Reset() {
+	var v ForkedFrom
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptForkedFrom) SetTo(v ForkedFrom) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptForkedFrom) Get() (v ForkedFrom, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptForkedFrom) Or(d ForkedFrom) ForkedFrom {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -6331,6 +7021,98 @@ func (o OptOverrideTokenLimits) Or(d OverrideTokenLimits) OverrideTokenLimits {
 	return d
 }
 
+// NewOptSandboxBinding returns new OptSandboxBinding with value set to v.
+func NewOptSandboxBinding(v SandboxBinding) OptSandboxBinding {
+	return OptSandboxBinding{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptSandboxBinding is optional SandboxBinding.
+type OptSandboxBinding struct {
+	Value SandboxBinding
+	Set   bool
+}
+
+// IsSet returns true if OptSandboxBinding was set.
+func (o OptSandboxBinding) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptSandboxBinding) Reset() {
+	var v SandboxBinding
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptSandboxBinding) SetTo(v SandboxBinding) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptSandboxBinding) Get() (v SandboxBinding, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptSandboxBinding) Or(d SandboxBinding) SandboxBinding {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptServerToolUse returns new OptServerToolUse with value set to v.
+func NewOptServerToolUse(v ServerToolUse) OptServerToolUse {
+	return OptServerToolUse{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptServerToolUse is optional ServerToolUse.
+type OptServerToolUse struct {
+	Value ServerToolUse
+	Set   bool
+}
+
+// IsSet returns true if OptServerToolUse was set.
+func (o OptServerToolUse) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptServerToolUse) Reset() {
+	var v ServerToolUse
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptServerToolUse) SetTo(v ServerToolUse) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptServerToolUse) Get() (v ServerToolUse, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptServerToolUse) Or(d ServerToolUse) ServerToolUse {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptSessionResourceAccess returns new OptSessionResourceAccess with value set to v.
 func NewOptSessionResourceAccess(v SessionResourceAccess) OptSessionResourceAccess {
 	return OptSessionResourceAccess{
@@ -6371,6 +7153,52 @@ func (o OptSessionResourceAccess) Get() (v SessionResourceAccess, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptSessionResourceAccess) Or(d SessionResourceAccess) SessionResourceAccess {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptSessionStats returns new OptSessionStats with value set to v.
+func NewOptSessionStats(v SessionStats) OptSessionStats {
+	return OptSessionStats{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptSessionStats is optional SessionStats.
+type OptSessionStats struct {
+	Value SessionStats
+	Set   bool
+}
+
+// IsSet returns true if OptSessionStats was set.
+func (o OptSessionStats) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptSessionStats) Reset() {
+	var v SessionStats
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptSessionStats) SetTo(v SessionStats) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptSessionStats) Get() (v SessionStats, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptSessionStats) Or(d SessionStats) SessionStats {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -6542,6 +7370,22 @@ func (s *PlainTextDocumentSourceType) UnmarshalText(data []byte) error {
 	}
 }
 
+// 独立沙箱绑定不拥有 Session 私有挂载或生命周期。.
+// Ref: #/components/schemas/SandboxBinding
+type SandboxBinding struct {
+	SandboxID string `json:"sandbox_id"`
+}
+
+// GetSandboxID returns the value of SandboxID.
+func (s *SandboxBinding) GetSandboxID() string {
+	return s.SandboxID
+}
+
+// SetSandboxID sets the value of SandboxID.
+func (s *SandboxBinding) SetSandboxID(val string) {
+	s.SandboxID = val
+}
+
 // 搜索结果 citation 控制——是否在最终回答中显式标注引用。.
 // Ref: #/components/schemas/SearchResultCitations
 type SearchResultCitations struct {
@@ -6666,12 +7510,80 @@ func (s *SendSessionEventsResponseDataItem) init() SendSessionEventsResponseData
 	return m
 }
 
+// Ref: #/components/schemas/ServerToolUse
+type ServerToolUse struct {
+	WebFetchRequests      OptInt64             `json:"web_fetch_requests"`
+	WebSearchRequests     OptInt64             `json:"web_search_requests"`
+	GeneralSearchRequests OptInt64             `json:"general_search_requests"`
+	VisualSearchRequests  OptInt64             `json:"visual_search_requests"`
+	VideoGenerate         []VideoGenerateUsage `json:"video_generate"`
+}
+
+// GetWebFetchRequests returns the value of WebFetchRequests.
+func (s *ServerToolUse) GetWebFetchRequests() OptInt64 {
+	return s.WebFetchRequests
+}
+
+// GetWebSearchRequests returns the value of WebSearchRequests.
+func (s *ServerToolUse) GetWebSearchRequests() OptInt64 {
+	return s.WebSearchRequests
+}
+
+// GetGeneralSearchRequests returns the value of GeneralSearchRequests.
+func (s *ServerToolUse) GetGeneralSearchRequests() OptInt64 {
+	return s.GeneralSearchRequests
+}
+
+// GetVisualSearchRequests returns the value of VisualSearchRequests.
+func (s *ServerToolUse) GetVisualSearchRequests() OptInt64 {
+	return s.VisualSearchRequests
+}
+
+// GetVideoGenerate returns the value of VideoGenerate.
+func (s *ServerToolUse) GetVideoGenerate() []VideoGenerateUsage {
+	return s.VideoGenerate
+}
+
+// SetWebFetchRequests sets the value of WebFetchRequests.
+func (s *ServerToolUse) SetWebFetchRequests(val OptInt64) {
+	s.WebFetchRequests = val
+}
+
+// SetWebSearchRequests sets the value of WebSearchRequests.
+func (s *ServerToolUse) SetWebSearchRequests(val OptInt64) {
+	s.WebSearchRequests = val
+}
+
+// SetGeneralSearchRequests sets the value of GeneralSearchRequests.
+func (s *ServerToolUse) SetGeneralSearchRequests(val OptInt64) {
+	s.GeneralSearchRequests = val
+}
+
+// SetVisualSearchRequests sets the value of VisualSearchRequests.
+func (s *ServerToolUse) SetVisualSearchRequests(val OptInt64) {
+	s.VisualSearchRequests = val
+}
+
+// SetVideoGenerate sets the value of VideoGenerate.
+func (s *ServerToolUse) SetVideoGenerate(val []VideoGenerateUsage) {
+	s.VideoGenerate = val
+}
+
 // 一次 Agent 会话。
 // `agent` 字段是创建时刻的 Agent 快照（同 `Ark.Agent` 命名空间下 Agent 的
 // wire shape）。为保持本模块自足，此处用 `Record<unknown>` 承载；SDK 侧
 // 需要强类型时可自行反序列化到 agent 包的 `Agent`。.
 // Ref: #/components/schemas/Session
 type Session struct {
+	// 分叉来源和实际历史边界。只有 Fork 创建的会话返回。.
+	ForkedFrom OptForkedFrom `json:"forked_from"`
+	// 独立沙箱绑定；查询响应同时返回实际环境视图，互斥校验仅用于写请求。.
+	Sandbox OptSandboxBinding `json:"sandbox"`
+	// 已开白的共享 Codex 会话在旧 REST
+	// 响应中使用此字段回显绑定。读取绑定时也需识别 sandbox.sandbox_id。.
+	//
+	// Deprecated: schema marks this property as deprecated.
+	SandboxInstanceID OptString `json:"sandbox_instance_id"`
 	// Session ID，形如 `sesn-...`。.
 	ID string `json:"id"`
 	// 固定 `"session"`。.
@@ -6679,7 +7591,7 @@ type Session struct {
 	// 会话运行状态。.
 	Status SessionStatus `json:"status"`
 	// 关联的 Environment ID。.
-	EnvironmentID string `json:"environment_id"`
+	EnvironmentID OptString `json:"environment_id"`
 	// Agent 快照。反映创建瞬间的 Agent wire 形态；shape 与 Ark.Agent 的
 	// Agent 一致。.
 	Agent SessionAgent `json:"agent"`
@@ -6697,10 +7609,26 @@ type Session struct {
 	VaultIds OptNilStringArray `json:"vault_ids"`
 	// 累计 token / 缓存用量。.
 	Usage OptNilSessionUsage `json:"usage"`
+	Stats OptSessionStats    `json:"stats"`
 	// 资源标签。.
 	Tags OptNilTagArray `json:"tags"`
 	// Session 创建时冻结的 Environment 快照。.
 	Environment OptNilSessionEnvironment `json:"environment"`
+}
+
+// GetForkedFrom returns the value of ForkedFrom.
+func (s *Session) GetForkedFrom() OptForkedFrom {
+	return s.ForkedFrom
+}
+
+// GetSandbox returns the value of Sandbox.
+func (s *Session) GetSandbox() OptSandboxBinding {
+	return s.Sandbox
+}
+
+// GetSandboxInstanceID returns the value of SandboxInstanceID.
+func (s *Session) GetSandboxInstanceID() OptString {
+	return s.SandboxInstanceID
 }
 
 // GetID returns the value of ID.
@@ -6719,7 +7647,7 @@ func (s *Session) GetStatus() SessionStatus {
 }
 
 // GetEnvironmentID returns the value of EnvironmentID.
-func (s *Session) GetEnvironmentID() string {
+func (s *Session) GetEnvironmentID() OptString {
 	return s.EnvironmentID
 }
 
@@ -6763,6 +7691,11 @@ func (s *Session) GetUsage() OptNilSessionUsage {
 	return s.Usage
 }
 
+// GetStats returns the value of Stats.
+func (s *Session) GetStats() OptSessionStats {
+	return s.Stats
+}
+
 // GetTags returns the value of Tags.
 func (s *Session) GetTags() OptNilTagArray {
 	return s.Tags
@@ -6771,6 +7704,21 @@ func (s *Session) GetTags() OptNilTagArray {
 // GetEnvironment returns the value of Environment.
 func (s *Session) GetEnvironment() OptNilSessionEnvironment {
 	return s.Environment
+}
+
+// SetForkedFrom sets the value of ForkedFrom.
+func (s *Session) SetForkedFrom(val OptForkedFrom) {
+	s.ForkedFrom = val
+}
+
+// SetSandbox sets the value of Sandbox.
+func (s *Session) SetSandbox(val OptSandboxBinding) {
+	s.Sandbox = val
+}
+
+// SetSandboxInstanceID sets the value of SandboxInstanceID.
+func (s *Session) SetSandboxInstanceID(val OptString) {
+	s.SandboxInstanceID = val
 }
 
 // SetID sets the value of ID.
@@ -6789,7 +7737,7 @@ func (s *Session) SetStatus(val SessionStatus) {
 }
 
 // SetEnvironmentID sets the value of EnvironmentID.
-func (s *Session) SetEnvironmentID(val string) {
+func (s *Session) SetEnvironmentID(val OptString) {
 	s.EnvironmentID = val
 }
 
@@ -6833,6 +7781,11 @@ func (s *Session) SetUsage(val OptNilSessionUsage) {
 	s.Usage = val
 }
 
+// SetStats sets the value of Stats.
+func (s *Session) SetStats(val OptSessionStats) {
+	s.Stats = val
+}
+
 // SetTags sets the value of Tags.
 func (s *Session) SetTags(val OptNilTagArray) {
 	s.Tags = val
@@ -6842,6 +7795,13 @@ func (s *Session) SetTags(val OptNilTagArray) {
 func (s *Session) SetEnvironment(val OptNilSessionEnvironment) {
 	s.Environment = val
 }
+
+func (*Session) sessionUpgradesCreateRes() {}
+func (*Session) sessionsArchiveRes()       {}
+func (*Session) sessionsCreateRes()        {}
+func (*Session) sessionsForkRes()          {}
+func (*Session) sessionsRetrieveRes()      {}
+func (*Session) sessionsUpdateRes()        {}
 
 // Agent 快照。反映创建瞬间的 Agent wire 形态；shape 与 Ark.Agent 的
 // Agent 一致。.
@@ -7019,6 +7979,91 @@ func (s *SessionEnvironment) init() SessionEnvironment {
 	return m
 }
 
+// Ref: #/components/schemas/SessionInitialEvent
+type SessionInitialEvent struct {
+	OneOf SessionInitialEventSum
+}
+
+// GetOneOf returns the value of OneOf.
+func (s *SessionInitialEvent) GetOneOf() SessionInitialEventSum {
+	return s.OneOf
+}
+
+// SetOneOf sets the value of OneOf.
+func (s *SessionInitialEvent) SetOneOf(val SessionInitialEventSum) {
+	s.OneOf = val
+}
+
+// SessionInitialEventSum represents sum type.
+type SessionInitialEventSum struct {
+	Type                 SessionInitialEventSumType // switch on this field
+	InitialUserMessage   InitialUserMessage
+	InitialDefineOutcome InitialDefineOutcome
+}
+
+// SessionInitialEventSumType is oneOf type of SessionInitialEventSum.
+type SessionInitialEventSumType string
+
+// Possible values for SessionInitialEventSumType.
+const (
+	InitialUserMessageSessionInitialEventSum   SessionInitialEventSumType = "user.message"
+	InitialDefineOutcomeSessionInitialEventSum SessionInitialEventSumType = "user.define_outcome"
+)
+
+// IsInitialUserMessage reports whether SessionInitialEventSum is InitialUserMessage.
+func (s SessionInitialEventSum) IsInitialUserMessage() bool {
+	return s.Type == InitialUserMessageSessionInitialEventSum
+}
+
+// IsInitialDefineOutcome reports whether SessionInitialEventSum is InitialDefineOutcome.
+func (s SessionInitialEventSum) IsInitialDefineOutcome() bool {
+	return s.Type == InitialDefineOutcomeSessionInitialEventSum
+}
+
+// SetInitialUserMessage sets SessionInitialEventSum to InitialUserMessage.
+func (s *SessionInitialEventSum) SetInitialUserMessage(v InitialUserMessage) {
+	s.Type = InitialUserMessageSessionInitialEventSum
+	s.InitialUserMessage = v
+}
+
+// GetInitialUserMessage returns InitialUserMessage and true boolean if SessionInitialEventSum is InitialUserMessage.
+func (s SessionInitialEventSum) GetInitialUserMessage() (v InitialUserMessage, ok bool) {
+	if !s.IsInitialUserMessage() {
+		return v, false
+	}
+	return s.InitialUserMessage, true
+}
+
+// NewInitialUserMessageSessionInitialEventSum returns new SessionInitialEventSum from InitialUserMessage.
+func NewInitialUserMessageSessionInitialEventSum(v InitialUserMessage) SessionInitialEventSum {
+	var s SessionInitialEventSum
+	s.SetInitialUserMessage(v)
+	return s
+}
+
+// SetInitialDefineOutcome sets SessionInitialEventSum to InitialDefineOutcome.
+func (s *SessionInitialEventSum) SetInitialDefineOutcome(v InitialDefineOutcome) {
+	s.Type = InitialDefineOutcomeSessionInitialEventSum
+	s.InitialDefineOutcome = v
+}
+
+// GetInitialDefineOutcome returns InitialDefineOutcome and true boolean if SessionInitialEventSum is InitialDefineOutcome.
+func (s SessionInitialEventSum) GetInitialDefineOutcome() (v InitialDefineOutcome, ok bool) {
+	if !s.IsInitialDefineOutcome() {
+		return v, false
+	}
+	return s.InitialDefineOutcome, true
+}
+
+// NewInitialDefineOutcomeSessionInitialEventSum returns new SessionInitialEventSum from InitialDefineOutcome.
+func NewInitialDefineOutcomeSessionInitialEventSum(v InitialDefineOutcome) SessionInitialEventSum {
+	var s SessionInitialEventSum
+	s.SetInitialDefineOutcome(v)
+	return s
+}
+
+type SessionInitialEvents []SessionInitialEvent
+
 // 会话挂载的资源。按 `type` 决定字段：
 // - `file` → `file_id`
 // - `memory_store` → `memory_store_id` + `access`
@@ -7176,6 +8221,8 @@ func (s *SessionResource) SetTosRegion(val OptString) {
 	s.TosRegion = val
 }
 
+func (*SessionResource) sessionResourcesGetSessionResourceRes() {}
+
 // MemoryStore 挂载访问权限。.
 // Ref: #/components/schemas/SessionResourceAccess
 type SessionResourceAccess string
@@ -7267,6 +8314,57 @@ func (s *SessionResourceType) UnmarshalText(data []byte) error {
 	default:
 		return errors.Errorf("invalid value: %q", data)
 	}
+}
+
+type SessionResourcesGetSessionResourceBadRequest ArkControlErrorsErrorResponse
+
+func (*SessionResourcesGetSessionResourceBadRequest) sessionResourcesGetSessionResourceRes() {}
+
+type SessionResourcesGetSessionResourceForbidden ArkControlErrorsErrorResponse
+
+func (*SessionResourcesGetSessionResourceForbidden) sessionResourcesGetSessionResourceRes() {}
+
+type SessionResourcesGetSessionResourceInternalServerError ArkControlErrorsErrorResponse
+
+func (*SessionResourcesGetSessionResourceInternalServerError) sessionResourcesGetSessionResourceRes() {
+}
+
+type SessionResourcesGetSessionResourceNotFound ArkControlErrorsErrorResponse
+
+func (*SessionResourcesGetSessionResourceNotFound) sessionResourcesGetSessionResourceRes() {}
+
+type SessionResourcesGetSessionResourceTooManyRequests ArkControlErrorsErrorResponse
+
+func (*SessionResourcesGetSessionResourceTooManyRequests) sessionResourcesGetSessionResourceRes() {}
+
+type SessionResourcesGetSessionResourceUnauthorized ArkControlErrorsErrorResponse
+
+func (*SessionResourcesGetSessionResourceUnauthorized) sessionResourcesGetSessionResourceRes() {}
+
+// Ref: #/components/schemas/SessionStats
+type SessionStats struct {
+	ActiveSeconds   float64 `json:"active_seconds"`
+	DurationSeconds float64 `json:"duration_seconds"`
+}
+
+// GetActiveSeconds returns the value of ActiveSeconds.
+func (s *SessionStats) GetActiveSeconds() float64 {
+	return s.ActiveSeconds
+}
+
+// GetDurationSeconds returns the value of DurationSeconds.
+func (s *SessionStats) GetDurationSeconds() float64 {
+	return s.DurationSeconds
+}
+
+// SetActiveSeconds sets the value of ActiveSeconds.
+func (s *SessionStats) SetActiveSeconds(val float64) {
+	s.ActiveSeconds = val
+}
+
+// SetDurationSeconds sets the value of DurationSeconds.
+func (s *SessionStats) SetDurationSeconds(val float64) {
+	s.DurationSeconds = val
 }
 
 // Session runtime 状态。.
@@ -7578,7 +8676,35 @@ func (s *SessionType) UnmarshalText(data []byte) error {
 	}
 }
 
-// 会话 token / 缓存用量。.
+type SessionUpgradesCreateBadRequest ArkControlErrorsErrorResponse
+
+func (*SessionUpgradesCreateBadRequest) sessionUpgradesCreateRes() {}
+
+type SessionUpgradesCreateConflict ArkControlErrorsErrorResponse
+
+func (*SessionUpgradesCreateConflict) sessionUpgradesCreateRes() {}
+
+type SessionUpgradesCreateForbidden ArkControlErrorsErrorResponse
+
+func (*SessionUpgradesCreateForbidden) sessionUpgradesCreateRes() {}
+
+type SessionUpgradesCreateInternalServerError ArkControlErrorsErrorResponse
+
+func (*SessionUpgradesCreateInternalServerError) sessionUpgradesCreateRes() {}
+
+type SessionUpgradesCreateNotFound ArkControlErrorsErrorResponse
+
+func (*SessionUpgradesCreateNotFound) sessionUpgradesCreateRes() {}
+
+type SessionUpgradesCreateTooManyRequests ArkControlErrorsErrorResponse
+
+func (*SessionUpgradesCreateTooManyRequests) sessionUpgradesCreateRes() {}
+
+type SessionUpgradesCreateUnauthorized ArkControlErrorsErrorResponse
+
+func (*SessionUpgradesCreateUnauthorized) sessionUpgradesCreateRes() {}
+
+// 会话累计用量；历史响应可省略运行时长和工具明细。.
 // Ref: #/components/schemas/SessionUsage
 type SessionUsage struct {
 	// 累计输入 token。.
@@ -7589,6 +8715,8 @@ type SessionUsage struct {
 	CacheReadInputTokens int64 `json:"cache_read_input_tokens"`
 	// 缓存创建 token 明细。.
 	CacheCreation OptCacheCreation `json:"cache_creation"`
+	ActiveSeconds OptFloat64       `json:"active_seconds"`
+	ServerToolUse OptServerToolUse `json:"server_tool_use"`
 }
 
 // GetInputTokens returns the value of InputTokens.
@@ -7611,6 +8739,16 @@ func (s *SessionUsage) GetCacheCreation() OptCacheCreation {
 	return s.CacheCreation
 }
 
+// GetActiveSeconds returns the value of ActiveSeconds.
+func (s *SessionUsage) GetActiveSeconds() OptFloat64 {
+	return s.ActiveSeconds
+}
+
+// GetServerToolUse returns the value of ServerToolUse.
+func (s *SessionUsage) GetServerToolUse() OptServerToolUse {
+	return s.ServerToolUse
+}
+
 // SetInputTokens sets the value of InputTokens.
 func (s *SessionUsage) SetInputTokens(val int64) {
 	s.InputTokens = val
@@ -7630,6 +8768,200 @@ func (s *SessionUsage) SetCacheReadInputTokens(val int64) {
 func (s *SessionUsage) SetCacheCreation(val OptCacheCreation) {
 	s.CacheCreation = val
 }
+
+// SetActiveSeconds sets the value of ActiveSeconds.
+func (s *SessionUsage) SetActiveSeconds(val OptFloat64) {
+	s.ActiveSeconds = val
+}
+
+// SetServerToolUse sets the value of ServerToolUse.
+func (s *SessionUsage) SetServerToolUse(val OptServerToolUse) {
+	s.ServerToolUse = val
+}
+
+type SessionsArchiveBadRequest ArkControlErrorsErrorResponse
+
+func (*SessionsArchiveBadRequest) sessionsArchiveRes() {}
+
+type SessionsArchiveConflict ArkControlErrorsErrorResponse
+
+func (*SessionsArchiveConflict) sessionsArchiveRes() {}
+
+type SessionsArchiveForbidden ArkControlErrorsErrorResponse
+
+func (*SessionsArchiveForbidden) sessionsArchiveRes() {}
+
+type SessionsArchiveInternalServerError ArkControlErrorsErrorResponse
+
+func (*SessionsArchiveInternalServerError) sessionsArchiveRes() {}
+
+type SessionsArchiveNotFound ArkControlErrorsErrorResponse
+
+func (*SessionsArchiveNotFound) sessionsArchiveRes() {}
+
+type SessionsArchiveTooManyRequests ArkControlErrorsErrorResponse
+
+func (*SessionsArchiveTooManyRequests) sessionsArchiveRes() {}
+
+type SessionsArchiveUnauthorized ArkControlErrorsErrorResponse
+
+func (*SessionsArchiveUnauthorized) sessionsArchiveRes() {}
+
+type SessionsCreateBadRequest ArkControlErrorsErrorResponse
+
+func (*SessionsCreateBadRequest) sessionsCreateRes() {}
+
+type SessionsCreateConflict ArkControlErrorsErrorResponse
+
+func (*SessionsCreateConflict) sessionsCreateRes() {}
+
+type SessionsCreateForbidden ArkControlErrorsErrorResponse
+
+func (*SessionsCreateForbidden) sessionsCreateRes() {}
+
+type SessionsCreateInternalServerError ArkControlErrorsErrorResponse
+
+func (*SessionsCreateInternalServerError) sessionsCreateRes() {}
+
+type SessionsCreateNotFound ArkControlErrorsErrorResponse
+
+func (*SessionsCreateNotFound) sessionsCreateRes() {}
+
+type SessionsCreateTooManyRequests ArkControlErrorsErrorResponse
+
+func (*SessionsCreateTooManyRequests) sessionsCreateRes() {}
+
+type SessionsCreateUnauthorized ArkControlErrorsErrorResponse
+
+func (*SessionsCreateUnauthorized) sessionsCreateRes() {}
+
+type SessionsForkBadRequest ArkControlErrorsErrorResponse
+
+func (*SessionsForkBadRequest) sessionsForkRes() {}
+
+type SessionsForkConflict ArkControlErrorsErrorResponse
+
+func (*SessionsForkConflict) sessionsForkRes() {}
+
+type SessionsForkForbidden ArkControlErrorsErrorResponse
+
+func (*SessionsForkForbidden) sessionsForkRes() {}
+
+type SessionsForkInternalServerError ArkControlErrorsErrorResponse
+
+func (*SessionsForkInternalServerError) sessionsForkRes() {}
+
+type SessionsForkNotFound ArkControlErrorsErrorResponse
+
+func (*SessionsForkNotFound) sessionsForkRes() {}
+
+type SessionsForkTooManyRequests ArkControlErrorsErrorResponse
+
+func (*SessionsForkTooManyRequests) sessionsForkRes() {}
+
+type SessionsForkUnauthorized ArkControlErrorsErrorResponse
+
+func (*SessionsForkUnauthorized) sessionsForkRes() {}
+
+type SessionsListBadRequest ArkControlErrorsErrorResponse
+
+func (*SessionsListBadRequest) sessionsListRes() {}
+
+type SessionsListForbidden ArkControlErrorsErrorResponse
+
+func (*SessionsListForbidden) sessionsListRes() {}
+
+type SessionsListInternalServerError ArkControlErrorsErrorResponse
+
+func (*SessionsListInternalServerError) sessionsListRes() {}
+
+type SessionsListTooManyRequests ArkControlErrorsErrorResponse
+
+func (*SessionsListTooManyRequests) sessionsListRes() {}
+
+type SessionsListUnauthorized ArkControlErrorsErrorResponse
+
+func (*SessionsListUnauthorized) sessionsListRes() {}
+
+type SessionsRemoveBadRequest ArkControlErrorsErrorResponse
+
+func (*SessionsRemoveBadRequest) sessionsRemoveRes() {}
+
+type SessionsRemoveConflict ArkControlErrorsErrorResponse
+
+func (*SessionsRemoveConflict) sessionsRemoveRes() {}
+
+type SessionsRemoveForbidden ArkControlErrorsErrorResponse
+
+func (*SessionsRemoveForbidden) sessionsRemoveRes() {}
+
+type SessionsRemoveInternalServerError ArkControlErrorsErrorResponse
+
+func (*SessionsRemoveInternalServerError) sessionsRemoveRes() {}
+
+type SessionsRemoveNotFound ArkControlErrorsErrorResponse
+
+func (*SessionsRemoveNotFound) sessionsRemoveRes() {}
+
+type SessionsRemoveTooManyRequests ArkControlErrorsErrorResponse
+
+func (*SessionsRemoveTooManyRequests) sessionsRemoveRes() {}
+
+type SessionsRemoveUnauthorized ArkControlErrorsErrorResponse
+
+func (*SessionsRemoveUnauthorized) sessionsRemoveRes() {}
+
+type SessionsRetrieveBadRequest ArkControlErrorsErrorResponse
+
+func (*SessionsRetrieveBadRequest) sessionsRetrieveRes() {}
+
+type SessionsRetrieveForbidden ArkControlErrorsErrorResponse
+
+func (*SessionsRetrieveForbidden) sessionsRetrieveRes() {}
+
+type SessionsRetrieveInternalServerError ArkControlErrorsErrorResponse
+
+func (*SessionsRetrieveInternalServerError) sessionsRetrieveRes() {}
+
+type SessionsRetrieveNotFound ArkControlErrorsErrorResponse
+
+func (*SessionsRetrieveNotFound) sessionsRetrieveRes() {}
+
+type SessionsRetrieveTooManyRequests ArkControlErrorsErrorResponse
+
+func (*SessionsRetrieveTooManyRequests) sessionsRetrieveRes() {}
+
+type SessionsRetrieveUnauthorized ArkControlErrorsErrorResponse
+
+func (*SessionsRetrieveUnauthorized) sessionsRetrieveRes() {}
+
+type SessionsUpdateBadRequest ArkControlErrorsErrorResponse
+
+func (*SessionsUpdateBadRequest) sessionsUpdateRes() {}
+
+type SessionsUpdateConflict ArkControlErrorsErrorResponse
+
+func (*SessionsUpdateConflict) sessionsUpdateRes() {}
+
+type SessionsUpdateForbidden ArkControlErrorsErrorResponse
+
+func (*SessionsUpdateForbidden) sessionsUpdateRes() {}
+
+type SessionsUpdateInternalServerError ArkControlErrorsErrorResponse
+
+func (*SessionsUpdateInternalServerError) sessionsUpdateRes() {}
+
+type SessionsUpdateNotFound ArkControlErrorsErrorResponse
+
+func (*SessionsUpdateNotFound) sessionsUpdateRes() {}
+
+type SessionsUpdateTooManyRequests ArkControlErrorsErrorResponse
+
+func (*SessionsUpdateTooManyRequests) sessionsUpdateRes() {}
+
+type SessionsUpdateUnauthorized ArkControlErrorsErrorResponse
+
+func (*SessionsUpdateUnauthorized) sessionsUpdateRes() {}
 
 // 资源标签。key 必填，value 可空。.
 // Ref: #/components/schemas/Tag
@@ -7706,10 +9038,18 @@ func (s *ToolConfirmationResult) UnmarshalText(data []byte) error {
 // 局部更新会话；所有字段均 optional，omit 表示保留。.
 // Ref: #/components/schemas/UpdateSessionRequest
 type UpdateSessionRequest struct {
+	// 更新会话时仅校验当前沙箱 ID，不能与 environment/environment_id/resources
+	// 同传。换绑使用 Session 升级接口。.
+	Sandbox OptSandboxBinding `json:"sandbox"`
 	// 资源标签（整体替换）。.
 	Tags []Tag `json:"tags"`
 	// 会话人类可读标题。.
 	Title OptString `json:"title"`
+}
+
+// GetSandbox returns the value of Sandbox.
+func (s *UpdateSessionRequest) GetSandbox() OptSandboxBinding {
+	return s.Sandbox
 }
 
 // GetTags returns the value of Tags.
@@ -7720,6 +9060,11 @@ func (s *UpdateSessionRequest) GetTags() []Tag {
 // GetTitle returns the value of Title.
 func (s *UpdateSessionRequest) GetTitle() OptString {
 	return s.Title
+}
+
+// SetSandbox sets the value of Sandbox.
+func (s *UpdateSessionRequest) SetSandbox(val OptSandboxBinding) {
+	s.Sandbox = val
 }
 
 // SetTags sets the value of Tags.
@@ -7928,6 +9273,55 @@ func (s *UrlVideoSourceType) UnmarshalText(data []byte) error {
 	default:
 		return errors.Errorf("invalid value: %q", data)
 	}
+}
+
+// 按模型累计的视频生成用量。.
+// Ref: #/components/schemas/VideoGenerateUsage
+type VideoGenerateUsage struct {
+	Name     string `json:"name"`
+	ID       string `json:"id"`
+	Requests int64  `json:"requests"`
+	Tokens   int64  `json:"tokens"`
+}
+
+// GetName returns the value of Name.
+func (s *VideoGenerateUsage) GetName() string {
+	return s.Name
+}
+
+// GetID returns the value of ID.
+func (s *VideoGenerateUsage) GetID() string {
+	return s.ID
+}
+
+// GetRequests returns the value of Requests.
+func (s *VideoGenerateUsage) GetRequests() int64 {
+	return s.Requests
+}
+
+// GetTokens returns the value of Tokens.
+func (s *VideoGenerateUsage) GetTokens() int64 {
+	return s.Tokens
+}
+
+// SetName sets the value of Name.
+func (s *VideoGenerateUsage) SetName(val string) {
+	s.Name = val
+}
+
+// SetID sets the value of ID.
+func (s *VideoGenerateUsage) SetID(val string) {
+	s.ID = val
+}
+
+// SetRequests sets the value of Requests.
+func (s *VideoGenerateUsage) SetRequests(val int64) {
+	s.Requests = val
+}
+
+// SetTokens sets the value of Tokens.
+func (s *VideoGenerateUsage) SetTokens(val int64) {
+	s.Tokens = val
 }
 
 // 视频来源 tagged union：`base64` / `url` / `file`。.

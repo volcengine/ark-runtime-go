@@ -25,7 +25,7 @@ func TestMultiagentClientGateAgainstSTG(t *testing.T) {
 	}
 	modelID := os.Getenv("ARK_E2E_MODEL_ID")
 	if modelID == "" {
-		modelID = "doubao-seed-1-6-250615"
+		modelID = "doubao-seed-2-1-pro-260628"
 	}
 
 	ctx := context.Background()
@@ -58,7 +58,7 @@ func TestMultiagentClientGateAgainstSTG(t *testing.T) {
 	}
 	updated, err := client.UpdateAgent(ctx, created.ID, &agent.UpdateAgentRequest{
 		Version: created.Version,
-		Multiagent: agent.NewOptMultiagentPatch(agent.MultiagentPatch{
+		Multiagent: agent.NewOptNilMultiagentPatch(agent.MultiagentPatch{
 			Type: agent.MultiagentTypeMultiagent20261001,
 			Subagents: agent.NewOptNilMultiagentSubagentsConfig(agent.MultiagentSubagentsConfig{
 				Type:             agent.MultiagentFeatureTypeEnabled,

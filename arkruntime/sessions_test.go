@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"time"
 
 	"github.com/volcengine/ark-runtime-go/arkruntime/model/session"
 )
@@ -117,5 +118,43 @@ func TestListSessionsAcceptsNullArchivedAt(t *testing.T) {
 	}
 	if next, ok := got.NextPage.Get(); !ok || next != "next" {
 		t.Fatalf("next_page = %q, set=%v", next, ok)
+	}
+}
+
+func writeSessionTestResponse(t *testing.T, w http.ResponseWriter, id string, status session.SessionStatus) {
+	t.Helper()
+	at := time.Unix(0, 0).UTC().Format(time.RFC3339)
+	w.Header().Set("Content-Type", "application/json")
+	err := json.NewEncoder(w).Encode(&session.Session{
+		ID: id, Type: session.SessionTypeSession, Status: status, CreatedAt: at, UpdatedAt: at,
+	})
+	if err != nil {
+		t.Errorf("encode test session: %v", err)
+	}
+}
+
+func TestGetSessionWithParams(t *testing.T) {
+	for _, tc := range []struct {
+		name      string
+		binding   session.OptString
+		wantQuery string
+	}{
+		{"omitted", session.OptString{}, ""},
+		{"binding", session.NewOptString("sbi-a+b"), "sandbox.sandbox_id=sbi-a%2Bb"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				if r.Method != http.MethodGet || r.URL.EscapedPath() != "/sessions/s%2F1" || r.URL.RawQuery != tc.wantQuery {
+					t.Errorf("unexpected request: %s %s", r.Method, r.URL)
+				}
+				writeSessionTestResponse(t, w, "s/1", "idle")
+			}))
+			defer server.Close()
+			c := NewClientWithApiKey(t.Name(), WithBaseUrl(server.URL))
+			got, err := c.GetSessionWithParams(context.Background(), &session.SessionsRetrieveParams{SessionId: "s/1", SandboxSandboxID: tc.binding})
+			if err != nil || got == nil || got.ID != "s/1" || got.EnvironmentID.IsSet() {
+				t.Fatalf("unexpected session: %+v, err=%v", got, err)
+			}
+		})
 	}
 }

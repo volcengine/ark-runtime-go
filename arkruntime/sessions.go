@@ -52,12 +52,35 @@ func (c *Client) GetSession(
 	return &wrap.Session, nil
 }
 
+// GetSessionWithParams retrieves a Session, optionally checking its sandbox binding.
+func (c *Client) GetSessionWithParams(
+	ctx context.Context,
+	params *session.SessionsRetrieveParams,
+	setters ...requestOption,
+) (*session.Session, error) {
+	if params == nil {
+		return nil, errors.New("missing required session parameters")
+	}
+	if id, ok := params.SandboxSandboxID.Get(); ok {
+		setters = append([]requestOption{WithQuery("sandbox.sandbox_id", id)}, setters...)
+	}
+	return c.GetSession(ctx, params.SessionId, setters...)
+}
+
 func (c *Client) ArchiveSession(ctx context.Context, sessionID string, setters ...requestOption) (*session.Session, error) {
+	return c.ArchiveSessionWithRequest(ctx, sessionID, nil, setters...)
+}
+
+func (c *Client) ArchiveSessionWithRequest(ctx context.Context, sessionID string, request *session.ArchiveSessionRequest, setters ...requestOption) (*session.Session, error) {
 	if sessionID == "" {
 		return nil, errors.New("missing required session_id")
 	}
 	u := c.fullURL(fmt.Sprintf("%s/%s/archive", sessionsPrefix, session.PathEscape(sessionID)))
-	opts := append(setters, withBody(nil))
+	var body interface{}
+	if request != nil {
+		body = request
+	}
+	opts := append(setters, withBody(body))
 	wrap := &session.SessionResponse{}
 	if err := c.Do(ctx, http.MethodPost, u, "", "", wrap, opts...); err != nil {
 		return nil, err

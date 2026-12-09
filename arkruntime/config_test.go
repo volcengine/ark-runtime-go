@@ -3,7 +3,27 @@
 
 package arkruntime
 
-import "testing"
+import (
+	"net/http"
+	"testing"
+)
+
+func TestNewClientKeepsDefaultHTTPTransport(t *testing.T) {
+	t.Setenv("HTTPS_PROXY", "http://proxy.invalid:8080")
+	previous := http.DefaultClient
+	t.Cleanup(func() { http.DefaultClient = previous })
+
+	for _, transport := range []http.RoundTripper{nil, &http.Transport{}} {
+		http.DefaultClient = &http.Client{Transport: transport}
+		NewClientWithApiKey("test-api-key")
+		if http.DefaultClient.Transport != transport {
+			t.Fatal("SDK replaced the process default HTTP transport")
+		}
+		if tr, ok := transport.(*http.Transport); ok && tr.Proxy != nil {
+			t.Fatal("SDK changed the proxy on the process default HTTP transport")
+		}
+	}
+}
 
 func TestNewClientConfigBaseURL(t *testing.T) {
 	tests := []struct {

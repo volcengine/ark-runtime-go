@@ -9,6 +9,101 @@ import (
 	"github.com/go-faster/errors"
 )
 
+// 请求失败时返回的公开错误信息。.
+// Ref: #/components/schemas/Ark.ControlErrors.ErrorDetail
+type ArkControlErrorsErrorDetail struct {
+	// 稳定的错误码，用于区分参数、权限和资源状态错误。.
+	Code string `json:"code"`
+	// 此次失败的原因。.
+	Message string `json:"message"`
+	// 错误类别。.
+	Type OptString `json:"type"`
+	// 与错误关联的请求参数。.
+	Param OptString `json:"param"`
+}
+
+// GetCode returns the value of Code.
+func (s *ArkControlErrorsErrorDetail) GetCode() string {
+	return s.Code
+}
+
+// GetMessage returns the value of Message.
+func (s *ArkControlErrorsErrorDetail) GetMessage() string {
+	return s.Message
+}
+
+// GetType returns the value of Type.
+func (s *ArkControlErrorsErrorDetail) GetType() OptString {
+	return s.Type
+}
+
+// GetParam returns the value of Param.
+func (s *ArkControlErrorsErrorDetail) GetParam() OptString {
+	return s.Param
+}
+
+// SetCode sets the value of Code.
+func (s *ArkControlErrorsErrorDetail) SetCode(val string) {
+	s.Code = val
+}
+
+// SetMessage sets the value of Message.
+func (s *ArkControlErrorsErrorDetail) SetMessage(val string) {
+	s.Message = val
+}
+
+// SetType sets the value of Type.
+func (s *ArkControlErrorsErrorDetail) SetType(val OptString) {
+	s.Type = val
+}
+
+// SetParam sets the value of Param.
+func (s *ArkControlErrorsErrorDetail) SetParam(val OptString) {
+	s.Param = val
+}
+
+// Ref: #/components/schemas/Ark.ControlErrors.ErrorResponse
+type ArkControlErrorsErrorResponse struct {
+	Error ArkControlErrorsErrorDetail `json:"error"`
+}
+
+// GetError returns the value of Error.
+func (s *ArkControlErrorsErrorResponse) GetError() ArkControlErrorsErrorDetail {
+	return s.Error
+}
+
+// SetError sets the value of Error.
+func (s *ArkControlErrorsErrorResponse) SetError(val ArkControlErrorsErrorDetail) {
+	s.Error = val
+}
+
+func (*ArkControlErrorsErrorResponse) environmentsCreateRes() {}
+
+type BearerAuth struct {
+	Token string
+	Roles []string
+}
+
+// GetToken returns the value of Token.
+func (s *BearerAuth) GetToken() string {
+	return s.Token
+}
+
+// GetRoles returns the value of Roles.
+func (s *BearerAuth) GetRoles() []string {
+	return s.Roles
+}
+
+// SetToken sets the value of Token.
+func (s *BearerAuth) SetToken(val string) {
+	s.Token = val
+}
+
+// SetRoles sets the value of Roles.
+func (s *BearerAuth) SetRoles(val []string) {
+	s.Roles = val
+}
+
 // 创建 Environment 的请求体。.
 // Ref: #/components/schemas/CreateEnvironmentRequest
 type CreateEnvironmentRequest struct {
@@ -124,12 +219,20 @@ type EnvConfig struct {
 	Networking OptNetworkingConfig `json:"networking"`
 	// 启动时预装的依赖包。.
 	Packages OptPackagesConfig `json:"packages"`
+	// 逻辑基础镜像模板，支持 base 和 browser。.
+	TemplateID OptEnvConfigTemplateID `json:"template_id"`
+	// 安装依赖后执行的构建脚本。.
+	BuildScript OptString `json:"build_script"`
+	// 创建时支持 1x、2x、4x、8x，缺省使用 1x。存量环境可返回较大规格。.
+	Spec OptString `json:"spec"`
 	// 容器启动时注入的环境变量。.
 	Env OptEnvConfigEnv `json:"env"`
 	// 沙箱启动阶段执行的初始化脚本。.
 	SetupScript OptString `json:"setup_script"`
 	// Environment outputs 的 TOS 存储配置。.
 	Tos OptTosConfig `json:"tos"`
+	// Cloud Environment 的客户 TOS 挂载；最多一项，更新时省略保留、[] 清空。.
+	Mounts []TosMount `json:"mounts"`
 }
 
 // GetType returns the value of Type.
@@ -147,6 +250,21 @@ func (s *EnvConfig) GetPackages() OptPackagesConfig {
 	return s.Packages
 }
 
+// GetTemplateID returns the value of TemplateID.
+func (s *EnvConfig) GetTemplateID() OptEnvConfigTemplateID {
+	return s.TemplateID
+}
+
+// GetBuildScript returns the value of BuildScript.
+func (s *EnvConfig) GetBuildScript() OptString {
+	return s.BuildScript
+}
+
+// GetSpec returns the value of Spec.
+func (s *EnvConfig) GetSpec() OptString {
+	return s.Spec
+}
+
 // GetEnv returns the value of Env.
 func (s *EnvConfig) GetEnv() OptEnvConfigEnv {
 	return s.Env
@@ -160,6 +278,11 @@ func (s *EnvConfig) GetSetupScript() OptString {
 // GetTos returns the value of Tos.
 func (s *EnvConfig) GetTos() OptTosConfig {
 	return s.Tos
+}
+
+// GetMounts returns the value of Mounts.
+func (s *EnvConfig) GetMounts() []TosMount {
+	return s.Mounts
 }
 
 // SetType sets the value of Type.
@@ -177,6 +300,21 @@ func (s *EnvConfig) SetPackages(val OptPackagesConfig) {
 	s.Packages = val
 }
 
+// SetTemplateID sets the value of TemplateID.
+func (s *EnvConfig) SetTemplateID(val OptEnvConfigTemplateID) {
+	s.TemplateID = val
+}
+
+// SetBuildScript sets the value of BuildScript.
+func (s *EnvConfig) SetBuildScript(val OptString) {
+	s.BuildScript = val
+}
+
+// SetSpec sets the value of Spec.
+func (s *EnvConfig) SetSpec(val OptString) {
+	s.Spec = val
+}
+
 // SetEnv sets the value of Env.
 func (s *EnvConfig) SetEnv(val OptEnvConfigEnv) {
 	s.Env = val
@@ -192,6 +330,11 @@ func (s *EnvConfig) SetTos(val OptTosConfig) {
 	s.Tos = val
 }
 
+// SetMounts sets the value of Mounts.
+func (s *EnvConfig) SetMounts(val []TosMount) {
+	s.Mounts = val
+}
+
 // 容器启动时注入的环境变量。.
 type EnvConfigEnv map[string]string
 
@@ -202,6 +345,48 @@ func (s *EnvConfigEnv) init() EnvConfigEnv {
 		*s = m
 	}
 	return m
+}
+
+// 逻辑基础镜像模板，支持 base 和 browser。.
+type EnvConfigTemplateID string
+
+const (
+	EnvConfigTemplateIDBase    EnvConfigTemplateID = "base"
+	EnvConfigTemplateIDBrowser EnvConfigTemplateID = "browser"
+)
+
+// AllValues returns all EnvConfigTemplateID values.
+func (EnvConfigTemplateID) AllValues() []EnvConfigTemplateID {
+	return []EnvConfigTemplateID{
+		EnvConfigTemplateIDBase,
+		EnvConfigTemplateIDBrowser,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s EnvConfigTemplateID) MarshalText() ([]byte, error) {
+	switch s {
+	case EnvConfigTemplateIDBase:
+		return []byte(s), nil
+	case EnvConfigTemplateIDBrowser:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *EnvConfigTemplateID) UnmarshalText(data []byte) error {
+	switch EnvConfigTemplateID(data) {
+	case EnvConfigTemplateIDBase:
+		*s = EnvConfigTemplateIDBase
+		return nil
+	case EnvConfigTemplateIDBrowser:
+		*s = EnvConfigTemplateIDBrowser
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 // Environment 运行环境类型。.
@@ -250,7 +435,13 @@ func (s *EnvConfigType) UnmarshalText(data []byte) error {
 // ARK Managed Agents 控制面 Environment 资源。.
 // Ref: #/components/schemas/Environment
 type Environment struct {
-	// Environment ID，形如 `env-...`。.
+	// 资源来源：template 为平台只读场景模板，environment
+	// 为用户环境。旧服务可省略。.
+	Tag OptEnvironmentTag `json:"tag"`
+	// 仅模板项返回最新业务版本（如 1.10）；创建实例时连同 id 传
+	// template_id/template_version。.
+	TemplateVersion OptString `json:"template_version"`
+	// 资源 ID；tag=template 时是场景 template_id，否则形如 `env-...`。.
 	ID string `json:"id"`
 	// 固定 `"environment"`。.
 	Type EnvironmentType `json:"type"`
@@ -272,6 +463,16 @@ type Environment struct {
 	UpdatedAt string `json:"updated_at"`
 	// Session 使用 EnvironmentWithOverrides 时，本次被覆写的 config 子字段。.
 	OverriddenFields []string `json:"overridden_fields"`
+}
+
+// GetTag returns the value of Tag.
+func (s *Environment) GetTag() OptEnvironmentTag {
+	return s.Tag
+}
+
+// GetTemplateVersion returns the value of TemplateVersion.
+func (s *Environment) GetTemplateVersion() OptString {
+	return s.TemplateVersion
 }
 
 // GetID returns the value of ID.
@@ -329,6 +530,16 @@ func (s *Environment) GetOverriddenFields() []string {
 	return s.OverriddenFields
 }
 
+// SetTag sets the value of Tag.
+func (s *Environment) SetTag(val OptEnvironmentTag) {
+	s.Tag = val
+}
+
+// SetTemplateVersion sets the value of TemplateVersion.
+func (s *Environment) SetTemplateVersion(val OptString) {
+	s.TemplateVersion = val
+}
+
 // SetID sets the value of ID.
 func (s *Environment) SetID(val string) {
 	s.ID = val
@@ -383,6 +594,235 @@ func (s *Environment) SetUpdatedAt(val string) {
 func (s *Environment) SetOverriddenFields(val []string) {
 	s.OverriddenFields = val
 }
+
+func (*Environment) environmentsCreateRes() {}
+
+// 独立构建记录；物理快照回收后保留，不包含完整构建日志。.
+// Ref: #/components/schemas/EnvironmentBuild
+type EnvironmentBuild struct {
+	ID string `json:"id"`
+	// 原样返回构建来源 ID，可为 Environment ID 或基础模板 ID。.
+	EnvironmentID string                 `json:"environment_id"`
+	Status        EnvironmentBuildStatus `json:"status"`
+	ConfigHash    string                 `json:"config_hash"`
+	CreatedAt     string                 `json:"created_at"`
+	CompletedAt   OptString              `json:"completed_at"`
+	ErrorCode     OptString              `json:"error_code"`
+	// 可展示的构建失败原因；旧记录或无详情时缺省。.
+	ErrorMessage OptString `json:"error_message"`
+	// 按当前策略预计的快照失效时间（UTC RFC
+	// 3339）。静态快照命中后顺延；尚未就绪、已回收或缺少时间时省略。.
+	ExpiresAt OptString `json:"expires_at"`
+}
+
+// GetID returns the value of ID.
+func (s *EnvironmentBuild) GetID() string {
+	return s.ID
+}
+
+// GetEnvironmentID returns the value of EnvironmentID.
+func (s *EnvironmentBuild) GetEnvironmentID() string {
+	return s.EnvironmentID
+}
+
+// GetStatus returns the value of Status.
+func (s *EnvironmentBuild) GetStatus() EnvironmentBuildStatus {
+	return s.Status
+}
+
+// GetConfigHash returns the value of ConfigHash.
+func (s *EnvironmentBuild) GetConfigHash() string {
+	return s.ConfigHash
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *EnvironmentBuild) GetCreatedAt() string {
+	return s.CreatedAt
+}
+
+// GetCompletedAt returns the value of CompletedAt.
+func (s *EnvironmentBuild) GetCompletedAt() OptString {
+	return s.CompletedAt
+}
+
+// GetErrorCode returns the value of ErrorCode.
+func (s *EnvironmentBuild) GetErrorCode() OptString {
+	return s.ErrorCode
+}
+
+// GetErrorMessage returns the value of ErrorMessage.
+func (s *EnvironmentBuild) GetErrorMessage() OptString {
+	return s.ErrorMessage
+}
+
+// GetExpiresAt returns the value of ExpiresAt.
+func (s *EnvironmentBuild) GetExpiresAt() OptString {
+	return s.ExpiresAt
+}
+
+// SetID sets the value of ID.
+func (s *EnvironmentBuild) SetID(val string) {
+	s.ID = val
+}
+
+// SetEnvironmentID sets the value of EnvironmentID.
+func (s *EnvironmentBuild) SetEnvironmentID(val string) {
+	s.EnvironmentID = val
+}
+
+// SetStatus sets the value of Status.
+func (s *EnvironmentBuild) SetStatus(val EnvironmentBuildStatus) {
+	s.Status = val
+}
+
+// SetConfigHash sets the value of ConfigHash.
+func (s *EnvironmentBuild) SetConfigHash(val string) {
+	s.ConfigHash = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *EnvironmentBuild) SetCreatedAt(val string) {
+	s.CreatedAt = val
+}
+
+// SetCompletedAt sets the value of CompletedAt.
+func (s *EnvironmentBuild) SetCompletedAt(val OptString) {
+	s.CompletedAt = val
+}
+
+// SetErrorCode sets the value of ErrorCode.
+func (s *EnvironmentBuild) SetErrorCode(val OptString) {
+	s.ErrorCode = val
+}
+
+// SetErrorMessage sets the value of ErrorMessage.
+func (s *EnvironmentBuild) SetErrorMessage(val OptString) {
+	s.ErrorMessage = val
+}
+
+// SetExpiresAt sets the value of ExpiresAt.
+func (s *EnvironmentBuild) SetExpiresAt(val OptString) {
+	s.ExpiresAt = val
+}
+
+func (*EnvironmentBuild) environmentBuildsCreateRes() {}
+
+// Environment 预热快照构建状态。.
+// Ref: #/components/schemas/EnvironmentBuildStatus
+type EnvironmentBuildStatus string
+
+const (
+	EnvironmentBuildStatusBuilding  EnvironmentBuildStatus = "building"
+	EnvironmentBuildStatusSucceeded EnvironmentBuildStatus = "succeeded"
+	EnvironmentBuildStatusFailed    EnvironmentBuildStatus = "failed"
+	EnvironmentBuildStatusExpired   EnvironmentBuildStatus = "expired"
+)
+
+// AllValues returns all EnvironmentBuildStatus values.
+func (EnvironmentBuildStatus) AllValues() []EnvironmentBuildStatus {
+	return []EnvironmentBuildStatus{
+		EnvironmentBuildStatusBuilding,
+		EnvironmentBuildStatusSucceeded,
+		EnvironmentBuildStatusFailed,
+		EnvironmentBuildStatusExpired,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s EnvironmentBuildStatus) MarshalText() ([]byte, error) {
+	switch s {
+	case EnvironmentBuildStatusBuilding:
+		return []byte(s), nil
+	case EnvironmentBuildStatusSucceeded:
+		return []byte(s), nil
+	case EnvironmentBuildStatusFailed:
+		return []byte(s), nil
+	case EnvironmentBuildStatusExpired:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *EnvironmentBuildStatus) UnmarshalText(data []byte) error {
+	switch EnvironmentBuildStatus(data) {
+	case EnvironmentBuildStatusBuilding:
+		*s = EnvironmentBuildStatusBuilding
+		return nil
+	case EnvironmentBuildStatusSucceeded:
+		*s = EnvironmentBuildStatusSucceeded
+		return nil
+	case EnvironmentBuildStatusFailed:
+		*s = EnvironmentBuildStatusFailed
+		return nil
+	case EnvironmentBuildStatusExpired:
+		*s = EnvironmentBuildStatusExpired
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type EnvironmentBuildsCreateBadRequest ArkControlErrorsErrorResponse
+
+func (*EnvironmentBuildsCreateBadRequest) environmentBuildsCreateRes() {}
+
+type EnvironmentBuildsCreateConflict ArkControlErrorsErrorResponse
+
+func (*EnvironmentBuildsCreateConflict) environmentBuildsCreateRes() {}
+
+type EnvironmentBuildsCreateFailedDependency ArkControlErrorsErrorResponse
+
+func (*EnvironmentBuildsCreateFailedDependency) environmentBuildsCreateRes() {}
+
+type EnvironmentBuildsCreateForbidden ArkControlErrorsErrorResponse
+
+func (*EnvironmentBuildsCreateForbidden) environmentBuildsCreateRes() {}
+
+type EnvironmentBuildsCreateInternalServerError ArkControlErrorsErrorResponse
+
+func (*EnvironmentBuildsCreateInternalServerError) environmentBuildsCreateRes() {}
+
+type EnvironmentBuildsCreateNotFound ArkControlErrorsErrorResponse
+
+func (*EnvironmentBuildsCreateNotFound) environmentBuildsCreateRes() {}
+
+type EnvironmentBuildsCreateTooManyRequests ArkControlErrorsErrorResponse
+
+func (*EnvironmentBuildsCreateTooManyRequests) environmentBuildsCreateRes() {}
+
+type EnvironmentBuildsCreateUnauthorized ArkControlErrorsErrorResponse
+
+func (*EnvironmentBuildsCreateUnauthorized) environmentBuildsCreateRes() {}
+
+type EnvironmentBuildsListBadRequest ArkControlErrorsErrorResponse
+
+func (*EnvironmentBuildsListBadRequest) environmentBuildsListRes() {}
+
+type EnvironmentBuildsListFailedDependency ArkControlErrorsErrorResponse
+
+func (*EnvironmentBuildsListFailedDependency) environmentBuildsListRes() {}
+
+type EnvironmentBuildsListForbidden ArkControlErrorsErrorResponse
+
+func (*EnvironmentBuildsListForbidden) environmentBuildsListRes() {}
+
+type EnvironmentBuildsListInternalServerError ArkControlErrorsErrorResponse
+
+func (*EnvironmentBuildsListInternalServerError) environmentBuildsListRes() {}
+
+type EnvironmentBuildsListNotFound ArkControlErrorsErrorResponse
+
+func (*EnvironmentBuildsListNotFound) environmentBuildsListRes() {}
+
+type EnvironmentBuildsListTooManyRequests ArkControlErrorsErrorResponse
+
+func (*EnvironmentBuildsListTooManyRequests) environmentBuildsListRes() {}
+
+type EnvironmentBuildsListUnauthorized ArkControlErrorsErrorResponse
+
+func (*EnvironmentBuildsListUnauthorized) environmentBuildsListRes() {}
 
 // 用户自定义键值对元数据。.
 type EnvironmentMetadata map[string]string
@@ -439,6 +879,49 @@ func (s *EnvironmentScope) UnmarshalText(data []byte) error {
 	}
 }
 
+// 资源来源：template 为平台只读场景模板，environment
+// 为用户环境。旧服务可省略。.
+type EnvironmentTag string
+
+const (
+	EnvironmentTagTemplate    EnvironmentTag = "template"
+	EnvironmentTagEnvironment EnvironmentTag = "environment"
+)
+
+// AllValues returns all EnvironmentTag values.
+func (EnvironmentTag) AllValues() []EnvironmentTag {
+	return []EnvironmentTag{
+		EnvironmentTagTemplate,
+		EnvironmentTagEnvironment,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s EnvironmentTag) MarshalText() ([]byte, error) {
+	switch s {
+	case EnvironmentTagTemplate:
+		return []byte(s), nil
+	case EnvironmentTagEnvironment:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *EnvironmentTag) UnmarshalText(data []byte) error {
+	switch EnvironmentTag(data) {
+	case EnvironmentTagTemplate:
+		*s = EnvironmentTagTemplate
+		return nil
+	case EnvironmentTagEnvironment:
+		*s = EnvironmentTagEnvironment
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // 固定 `"environment"`。.
 type EnvironmentType string
 
@@ -473,6 +956,26 @@ func (s *EnvironmentType) UnmarshalText(data []byte) error {
 		return errors.Errorf("invalid value: %q", data)
 	}
 }
+
+type EnvironmentsListBadRequest ArkControlErrorsErrorResponse
+
+func (*EnvironmentsListBadRequest) environmentsListRes() {}
+
+type EnvironmentsListForbidden ArkControlErrorsErrorResponse
+
+func (*EnvironmentsListForbidden) environmentsListRes() {}
+
+type EnvironmentsListInternalServerError ArkControlErrorsErrorResponse
+
+func (*EnvironmentsListInternalServerError) environmentsListRes() {}
+
+type EnvironmentsListTooManyRequests ArkControlErrorsErrorResponse
+
+func (*EnvironmentsListTooManyRequests) environmentsListRes() {}
+
+type EnvironmentsListUnauthorized ArkControlErrorsErrorResponse
+
+func (*EnvironmentsListUnauthorized) environmentsListRes() {}
 
 // Heartbeat work 的响应体。.
 // Ref: #/components/schemas/HeartbeatWorkResponse
@@ -574,6 +1077,84 @@ func (s *HeartbeatWorkResponseType) UnmarshalText(data []byte) error {
 	}
 }
 
+// 按最新记录优先排列的构建历史。.
+// Ref: #/components/schemas/ListEnvironmentBuildsResponse
+type ListEnvironmentBuildsResponse struct {
+	Items []EnvironmentBuild `json:"items"`
+	// 下一页作为 before 原样传回；无后续记录时省略。.
+	NextCursor OptString `json:"next_cursor"`
+}
+
+// GetItems returns the value of Items.
+func (s *ListEnvironmentBuildsResponse) GetItems() []EnvironmentBuild {
+	return s.Items
+}
+
+// GetNextCursor returns the value of NextCursor.
+func (s *ListEnvironmentBuildsResponse) GetNextCursor() OptString {
+	return s.NextCursor
+}
+
+// SetItems sets the value of Items.
+func (s *ListEnvironmentBuildsResponse) SetItems(val []EnvironmentBuild) {
+	s.Items = val
+}
+
+// SetNextCursor sets the value of NextCursor.
+func (s *ListEnvironmentBuildsResponse) SetNextCursor(val OptString) {
+	s.NextCursor = val
+}
+
+func (*ListEnvironmentBuildsResponse) environmentBuildsListRes() {}
+
+type ListEnvironmentsQueryTag string
+
+const (
+	ListEnvironmentsQueryTagTemplate    ListEnvironmentsQueryTag = "template"
+	ListEnvironmentsQueryTagEnvironment ListEnvironmentsQueryTag = "environment"
+	ListEnvironmentsQueryTagEmpty       ListEnvironmentsQueryTag = ""
+)
+
+// AllValues returns all ListEnvironmentsQueryTag values.
+func (ListEnvironmentsQueryTag) AllValues() []ListEnvironmentsQueryTag {
+	return []ListEnvironmentsQueryTag{
+		ListEnvironmentsQueryTagTemplate,
+		ListEnvironmentsQueryTagEnvironment,
+		ListEnvironmentsQueryTagEmpty,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s ListEnvironmentsQueryTag) MarshalText() ([]byte, error) {
+	switch s {
+	case ListEnvironmentsQueryTagTemplate:
+		return []byte(s), nil
+	case ListEnvironmentsQueryTagEnvironment:
+		return []byte(s), nil
+	case ListEnvironmentsQueryTagEmpty:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *ListEnvironmentsQueryTag) UnmarshalText(data []byte) error {
+	switch ListEnvironmentsQueryTag(data) {
+	case ListEnvironmentsQueryTagTemplate:
+		*s = ListEnvironmentsQueryTagTemplate
+		return nil
+	case ListEnvironmentsQueryTagEnvironment:
+		*s = ListEnvironmentsQueryTagEnvironment
+		return nil
+	case ListEnvironmentsQueryTagEmpty:
+		*s = ListEnvironmentsQueryTagEmpty
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // List Environments 响应体。.
 // Ref: #/components/schemas/ListEnvironmentsResponse
 type ListEnvironmentsResponse struct {
@@ -604,6 +1185,8 @@ func (s *ListEnvironmentsResponse) SetData(val []Environment) {
 func (s *ListEnvironmentsResponse) SetNextPage(val OptString) {
 	s.NextPage = val
 }
+
+func (*ListEnvironmentsResponse) environmentsListRes() {}
 
 // 容器出网策略。.
 // Ref: #/components/schemas/NetworkingConfig
@@ -886,6 +1469,52 @@ func (o OptEnvConfigEnv) Or(d EnvConfigEnv) EnvConfigEnv {
 	return d
 }
 
+// NewOptEnvConfigTemplateID returns new OptEnvConfigTemplateID with value set to v.
+func NewOptEnvConfigTemplateID(v EnvConfigTemplateID) OptEnvConfigTemplateID {
+	return OptEnvConfigTemplateID{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptEnvConfigTemplateID is optional EnvConfigTemplateID.
+type OptEnvConfigTemplateID struct {
+	Value EnvConfigTemplateID
+	Set   bool
+}
+
+// IsSet returns true if OptEnvConfigTemplateID was set.
+func (o OptEnvConfigTemplateID) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptEnvConfigTemplateID) Reset() {
+	var v EnvConfigTemplateID
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptEnvConfigTemplateID) SetTo(v EnvConfigTemplateID) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptEnvConfigTemplateID) Get() (v EnvConfigTemplateID, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptEnvConfigTemplateID) Or(d EnvConfigTemplateID) EnvConfigTemplateID {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptEnvironmentMetadata returns new OptEnvironmentMetadata with value set to v.
 func NewOptEnvironmentMetadata(v EnvironmentMetadata) OptEnvironmentMetadata {
 	return OptEnvironmentMetadata{
@@ -978,6 +1607,52 @@ func (o OptEnvironmentScope) Or(d EnvironmentScope) EnvironmentScope {
 	return d
 }
 
+// NewOptEnvironmentTag returns new OptEnvironmentTag with value set to v.
+func NewOptEnvironmentTag(v EnvironmentTag) OptEnvironmentTag {
+	return OptEnvironmentTag{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptEnvironmentTag is optional EnvironmentTag.
+type OptEnvironmentTag struct {
+	Value EnvironmentTag
+	Set   bool
+}
+
+// IsSet returns true if OptEnvironmentTag was set.
+func (o OptEnvironmentTag) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptEnvironmentTag) Reset() {
+	var v EnvironmentTag
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptEnvironmentTag) SetTo(v EnvironmentTag) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptEnvironmentTag) Get() (v EnvironmentTag, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptEnvironmentTag) Or(d EnvironmentTag) EnvironmentTag {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptInt32 returns new OptInt32 with value set to v.
 func NewOptInt32(v int32) OptInt32 {
 	return OptInt32{
@@ -1064,6 +1739,52 @@ func (o OptInt64) Get() (v int64, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptInt64) Or(d int64) int64 {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptListEnvironmentsQueryTag returns new OptListEnvironmentsQueryTag with value set to v.
+func NewOptListEnvironmentsQueryTag(v ListEnvironmentsQueryTag) OptListEnvironmentsQueryTag {
+	return OptListEnvironmentsQueryTag{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptListEnvironmentsQueryTag is optional ListEnvironmentsQueryTag.
+type OptListEnvironmentsQueryTag struct {
+	Value ListEnvironmentsQueryTag
+	Set   bool
+}
+
+// IsSet returns true if OptListEnvironmentsQueryTag was set.
+func (o OptListEnvironmentsQueryTag) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptListEnvironmentsQueryTag) Reset() {
+	var v ListEnvironmentsQueryTag
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptListEnvironmentsQueryTag) SetTo(v ListEnvironmentsQueryTag) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptListEnvironmentsQueryTag) Get() (v ListEnvironmentsQueryTag, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptListEnvironmentsQueryTag) Or(d ListEnvironmentsQueryTag) ListEnvironmentsQueryTag {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -1340,6 +2061,52 @@ func (o OptTosConfig) Get() (v TosConfig, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptTosConfig) Or(d TosConfig) TosConfig {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptTosMountAccess returns new OptTosMountAccess with value set to v.
+func NewOptTosMountAccess(v TosMountAccess) OptTosMountAccess {
+	return OptTosMountAccess{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptTosMountAccess is optional TosMountAccess.
+type OptTosMountAccess struct {
+	Value TosMountAccess
+	Set   bool
+}
+
+// IsSet returns true if OptTosMountAccess was set.
+func (o OptTosMountAccess) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptTosMountAccess) Reset() {
+	var v TosMountAccess
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptTosMountAccess) SetTo(v TosMountAccess) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptTosMountAccess) Get() (v TosMountAccess, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptTosMountAccess) Or(d TosMountAccess) TosMountAccess {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -1628,10 +2395,148 @@ func (s *TosConfig) SetPrefix(val OptString) {
 	s.Prefix = val
 }
 
+// 旧共享沙箱的 Environment TOS 挂载。实例创建时冻结到 /mnt/session/storage。.
+// Ref: #/components/schemas/TosMount
+type TosMount struct {
+	Type   TosMountType `json:"type"`
+	Bucket string       `json:"bucket"`
+	Prefix string       `json:"prefix"`
+	// 省略时使用当前区域。.
+	Region OptString `json:"region"`
+	// 省略时只读。.
+	Access OptTosMountAccess `json:"access"`
+}
+
+// GetType returns the value of Type.
+func (s *TosMount) GetType() TosMountType {
+	return s.Type
+}
+
+// GetBucket returns the value of Bucket.
+func (s *TosMount) GetBucket() string {
+	return s.Bucket
+}
+
+// GetPrefix returns the value of Prefix.
+func (s *TosMount) GetPrefix() string {
+	return s.Prefix
+}
+
+// GetRegion returns the value of Region.
+func (s *TosMount) GetRegion() OptString {
+	return s.Region
+}
+
+// GetAccess returns the value of Access.
+func (s *TosMount) GetAccess() OptTosMountAccess {
+	return s.Access
+}
+
+// SetType sets the value of Type.
+func (s *TosMount) SetType(val TosMountType) {
+	s.Type = val
+}
+
+// SetBucket sets the value of Bucket.
+func (s *TosMount) SetBucket(val string) {
+	s.Bucket = val
+}
+
+// SetPrefix sets the value of Prefix.
+func (s *TosMount) SetPrefix(val string) {
+	s.Prefix = val
+}
+
+// SetRegion sets the value of Region.
+func (s *TosMount) SetRegion(val OptString) {
+	s.Region = val
+}
+
+// SetAccess sets the value of Access.
+func (s *TosMount) SetAccess(val OptTosMountAccess) {
+	s.Access = val
+}
+
+// 省略时只读。.
+type TosMountAccess string
+
+const (
+	TosMountAccessReadOnly  TosMountAccess = "read_only"
+	TosMountAccessReadWrite TosMountAccess = "read_write"
+)
+
+// AllValues returns all TosMountAccess values.
+func (TosMountAccess) AllValues() []TosMountAccess {
+	return []TosMountAccess{
+		TosMountAccessReadOnly,
+		TosMountAccessReadWrite,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s TosMountAccess) MarshalText() ([]byte, error) {
+	switch s {
+	case TosMountAccessReadOnly:
+		return []byte(s), nil
+	case TosMountAccessReadWrite:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *TosMountAccess) UnmarshalText(data []byte) error {
+	switch TosMountAccess(data) {
+	case TosMountAccessReadOnly:
+		*s = TosMountAccessReadOnly
+		return nil
+	case TosMountAccessReadWrite:
+		*s = TosMountAccessReadWrite
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type TosMountType string
+
+const (
+	TosMountTypeTos TosMountType = "tos"
+)
+
+// AllValues returns all TosMountType values.
+func (TosMountType) AllValues() []TosMountType {
+	return []TosMountType{
+		TosMountTypeTos,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s TosMountType) MarshalText() ([]byte, error) {
+	switch s {
+	case TosMountTypeTos:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *TosMountType) UnmarshalText(data []byte) error {
+	switch TosMountType(data) {
+	case TosMountTypeTos:
+		*s = TosMountTypeTos
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // 更新 Environment 的请求体。语义：
 // - 省略字段 = 保留原值
 // - `description` 显式空字符串或 null = 清空
-// - `config` 嵌套字段按 patch 处理
+// - `config` 嵌套字段按 patch 处理；更新为 16x / 32x 需要账号已获对应规格权限
 // - `metadata` 走 patch.
 // Ref: #/components/schemas/UpdateEnvironmentRequest
 type UpdateEnvironmentRequest struct {

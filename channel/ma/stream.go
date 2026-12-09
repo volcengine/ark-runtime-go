@@ -66,8 +66,12 @@ func (c *Client) openStream(ctx context.Context, path string, query url.Values, 
 	return &eventStream{reader: decoder, ctx: streamCtx, cancel: func() { requestCancel(); cancel() }, threadID: threadID}, nil
 }
 
-func (s *eventStream) project(data session.ManagedAgentsSessionEvent) (core.Event, error) {
-	event, err := projectSDKEvent(data)
+func (s *eventStream) project(frame session.StreamEvent) (core.Event, error) {
+	if typ := frame.Data.Type(); typ != "event_start" && typ != "event_delta" {
+		return projectSDKEvent(frame.Data)
+	}
+	// Preview models in some SDK versions omit the wire thread ID.
+	event, err := projectEvent(frame.RawPayload)
 	if err != nil || s.threadID == "" || event.Preview == nil {
 		return event, err
 	}
@@ -110,5 +114,5 @@ func (s *eventStream) Recv(ctx context.Context) (core.Event, error) {
 		}
 		return core.Event{}, io.EOF
 	}
-	return s.project(s.reader.Event().Data)
+	return s.project(s.reader.Event())
 }

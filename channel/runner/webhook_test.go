@@ -61,9 +61,10 @@ func TestRunMountsWebhookPerConnection(t *testing.T) {
 	done := make(chan error, 1)
 	go func() { done <- runWith(ctx, config, deps) }()
 	<-started
+	client := newLoopbackTestClient(t)
 	var body string
 	require.Eventually(t, func() bool {
-		resp, err := http.Post("http://"+addr+"/feishu/primary/events", "application/json", bytes.NewReader([]byte(`{}`)))
+		resp, err := client.Post("http://"+addr+"/feishu/primary/events", "application/json", bytes.NewReader([]byte(`{}`)))
 		if err != nil {
 			return false
 		}
@@ -73,7 +74,7 @@ func TestRunMountsWebhookPerConnection(t *testing.T) {
 		return resp.StatusCode == http.StatusOK
 	}, 3*time.Second, 20*time.Millisecond)
 	require.JSONEq(t, `{"challenge":"ok"}`, body)
-	resp, err := http.Post("http://"+addr+"/feishu/other/events", "application/json", nil)
+	resp, err := client.Post("http://"+addr+"/feishu/other/events", "application/json", nil)
 	require.NoError(t, err)
 	_ = resp.Body.Close()
 	require.Equal(t, http.StatusNotFound, resp.StatusCode, "only configured connections are mounted")

@@ -22,6 +22,7 @@ import (
 type deadlineHTTPAuthorizer struct {
 	*userAuthFixture
 	url, mode string
+	client    *http.Client
 }
 
 func (a *deadlineHTTPAuthorizer) read(ctx context.Context, out any) error {
@@ -29,7 +30,7 @@ func (a *deadlineHTTPAuthorizer) read(ctx context.Context, out any) error {
 	if e != nil {
 		return e
 	}
-	resp, e := http.DefaultClient.Do(req)
+	resp, e := a.client.Do(req)
 	if e != nil {
 		return e
 	}
@@ -119,7 +120,7 @@ func TestRuntimeUserHTTPReadyCannotCrossOriginalDeadline(t *testing.T) {
 				}
 			}))
 			defer server.Close()
-			authorizer := &deadlineHTTPAuthorizer{userAuthFixture: fixture, url: server.URL, mode: tc.mode}
+			authorizer := &deadlineHTTPAuthorizer{userAuthFixture: fixture, url: server.URL, mode: tc.mode, client: server.Client()}
 			f := &conformance.MAServer{}
 			options := testRuntimeOptions()
 			options.Clock = clock.Now
