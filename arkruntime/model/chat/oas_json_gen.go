@@ -4490,8 +4490,10 @@ func (s *ChatCompletionResponseChoice) encodeFields(e *jx.Encoder) {
 		s.Message.Encode(e)
 	}
 	{
-		e.FieldStart("finish_reason")
-		s.FinishReason.Encode(e)
+		if s.FinishReason.Set {
+			e.FieldStart("finish_reason")
+			s.FinishReason.Encode(e)
+		}
 	}
 	{
 		if s.ModerationHitType.Set {
@@ -4545,8 +4547,8 @@ func (s *ChatCompletionResponseChoice) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"message\"")
 			}
 		case "finish_reason":
-			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
+				s.FinishReason.Reset()
 				if err := s.FinishReason.Decode(d); err != nil {
 					return err
 				}
@@ -4584,7 +4586,7 @@ func (s *ChatCompletionResponseChoice) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00010111,
+		0b00010011,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -4872,8 +4874,10 @@ func (s *ChatCompletionResponseMessage) encodeFields(e *jx.Encoder) {
 		s.Role.Encode(e)
 	}
 	{
-		e.FieldStart("content")
-		e.Str(s.Content)
+		if s.Content.Set {
+			e.FieldStart("content")
+			s.Content.Encode(e)
+		}
 	}
 	{
 		if s.ReasoningContent.Set {
@@ -4927,11 +4931,9 @@ func (s *ChatCompletionResponseMessage) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"role\"")
 			}
 		case "content":
-			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
-				v, err := d.Str()
-				s.Content = string(v)
-				if err != nil {
+				s.Content.Reset()
+				if err := s.Content.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -4985,7 +4987,7 @@ func (s *ChatCompletionResponseMessage) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000011,
+		0b00000001,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -5466,8 +5468,10 @@ func (s *ChatCompletionStreamResponse) encodeFields(e *jx.Encoder) {
 		e.ArrEnd()
 	}
 	{
-		e.FieldStart("usage")
-		s.Usage.Encode(e)
+		if s.Usage.Set {
+			e.FieldStart("usage")
+			s.Usage.Encode(e)
+		}
 	}
 	{
 		if s.ServiceTier.Set {
@@ -5568,8 +5572,8 @@ func (s *ChatCompletionStreamResponse) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"choices\"")
 			}
 		case "usage":
-			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
+				s.Usage.Reset()
 				if err := s.Usage.Decode(d); err != nil {
 					return err
 				}
@@ -5607,7 +5611,7 @@ func (s *ChatCompletionStreamResponse) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00111111,
+		0b00011111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -6600,8 +6604,10 @@ func (s *CompletionTokensDetails) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *CompletionTokensDetails) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("reasoning_tokens")
-		e.Int32(s.ReasoningTokens)
+		if s.ReasoningTokens.Set {
+			e.FieldStart("reasoning_tokens")
+			s.ReasoningTokens.Encode(e)
+		}
 	}
 	{
 		if s.ProvisionedTokens.Set {
@@ -6621,16 +6627,13 @@ func (s *CompletionTokensDetails) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode CompletionTokensDetails to nil")
 	}
-	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
 		case "reasoning_tokens":
-			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Int32()
-				s.ReasoningTokens = int32(v)
-				if err != nil {
+				s.ReasoningTokens.Reset()
+				if err := s.ReasoningTokens.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -6653,38 +6656,6 @@ func (s *CompletionTokensDetails) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode CompletionTokensDetails")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
-		0b00000001,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfCompletionTokensDetails) {
-					name = jsonFieldsNameOfCompletionTokensDetails[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -6725,12 +6696,16 @@ func (s *CompletionUsage) encodeFields(e *jx.Encoder) {
 		e.Int32(s.TotalTokens)
 	}
 	{
-		e.FieldStart("prompt_tokens_details")
-		s.PromptTokensDetails.Encode(e)
+		if s.PromptTokensDetails.Set {
+			e.FieldStart("prompt_tokens_details")
+			s.PromptTokensDetails.Encode(e)
+		}
 	}
 	{
-		e.FieldStart("completion_tokens_details")
-		s.CompletionTokensDetails.Encode(e)
+		if s.CompletionTokensDetails.Set {
+			e.FieldStart("completion_tokens_details")
+			s.CompletionTokensDetails.Encode(e)
+		}
 	}
 }
 
@@ -6788,8 +6763,8 @@ func (s *CompletionUsage) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"total_tokens\"")
 			}
 		case "prompt_tokens_details":
-			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
+				s.PromptTokensDetails.Reset()
 				if err := s.PromptTokensDetails.Decode(d); err != nil {
 					return err
 				}
@@ -6798,8 +6773,8 @@ func (s *CompletionUsage) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"prompt_tokens_details\"")
 			}
 		case "completion_tokens_details":
-			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
+				s.CompletionTokensDetails.Reset()
 				if err := s.CompletionTokensDetails.Decode(d); err != nil {
 					return err
 				}
@@ -6817,7 +6792,7 @@ func (s *CompletionUsage) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00011111,
+		0b00000111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -7433,50 +7408,6 @@ func (s *NilChatCompletionChoiceLogprobs) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode encodes CompletionUsage as json.
-func (o NilCompletionUsage) Encode(e *jx.Encoder) {
-	if o.Null {
-		e.Null()
-		return
-	}
-	o.Value.Encode(e)
-}
-
-// Decode decodes CompletionUsage from json.
-func (o *NilCompletionUsage) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode NilCompletionUsage to nil")
-	}
-	if d.Next() == jx.Null {
-		if err := d.Null(); err != nil {
-			return err
-		}
-
-		var v CompletionUsage
-		o.Value = v
-		o.Null = true
-		return nil
-	}
-	o.Null = false
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s NilCompletionUsage) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *NilCompletionUsage) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
 // Encode encodes bool as json.
 func (o OptBool) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -7773,39 +7704,6 @@ func (s OptChatCompletionToolChoice) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptChatCompletionToolChoice) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes CompletionUsage as json.
-func (o OptCompletionUsage) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	o.Value.Encode(e)
-}
-
-// Decode decodes CompletionUsage from json.
-func (o *OptCompletionUsage) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptCompletionUsage to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptCompletionUsage) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptCompletionUsage) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -8179,6 +8077,104 @@ func (s *OptNilChatCompletionStreamChoiceLogprobs) UnmarshalJSON(data []byte) er
 	return s.Decode(d)
 }
 
+// Encode encodes CompletionTokensDetails as json.
+func (o OptNilCompletionTokensDetails) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes CompletionTokensDetails from json.
+func (o *OptNilCompletionTokensDetails) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptNilCompletionTokensDetails to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v CompletionTokensDetails
+		o.Value = v
+		o.Set = true
+		o.Null = true
+		return nil
+	}
+	o.Set = true
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptNilCompletionTokensDetails) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptNilCompletionTokensDetails) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CompletionUsage as json.
+func (o OptNilCompletionUsage) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes CompletionUsage from json.
+func (o *OptNilCompletionUsage) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptNilCompletionUsage to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v CompletionUsage
+		o.Value = v
+		o.Set = true
+		o.Null = true
+		return nil
+	}
+	o.Set = true
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptNilCompletionUsage) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptNilCompletionUsage) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes FinishReason as json.
 func (o OptNilFinishReason) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -8224,6 +8220,106 @@ func (s OptNilFinishReason) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptNilFinishReason) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes int32 as json.
+func (o OptNilInt32) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	if o.Null {
+		e.Null()
+		return
+	}
+	e.Int32(int32(o.Value))
+}
+
+// Decode decodes int32 from json.
+func (o *OptNilInt32) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptNilInt32 to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v int32
+		o.Value = v
+		o.Set = true
+		o.Null = true
+		return nil
+	}
+	o.Set = true
+	o.Null = false
+	v, err := d.Int32()
+	if err != nil {
+		return err
+	}
+	o.Value = int32(v)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptNilInt32) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptNilInt32) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes PromptTokensDetails as json.
+func (o OptNilPromptTokensDetails) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	if o.Null {
+		e.Null()
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes PromptTokensDetails from json.
+func (o *OptNilPromptTokensDetails) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptNilPromptTokensDetails to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v PromptTokensDetails
+		o.Value = v
+		o.Set = true
+		o.Null = true
+		return nil
+	}
+	o.Set = true
+	o.Null = false
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptNilPromptTokensDetails) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptNilPromptTokensDetails) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -8555,8 +8651,10 @@ func (s *PromptTokensDetails) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *PromptTokensDetails) encodeFields(e *jx.Encoder) {
 	{
-		e.FieldStart("cached_tokens")
-		e.Int32(s.CachedTokens)
+		if s.CachedTokens.Set {
+			e.FieldStart("cached_tokens")
+			s.CachedTokens.Encode(e)
+		}
 	}
 	{
 		if s.TextTokens.Set {
@@ -8604,16 +8702,13 @@ func (s *PromptTokensDetails) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode PromptTokensDetails to nil")
 	}
-	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
 		case "cached_tokens":
-			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Int32()
-				s.CachedTokens = int32(v)
-				if err != nil {
+				s.CachedTokens.Reset()
+				if err := s.CachedTokens.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -8676,38 +8771,6 @@ func (s *PromptTokensDetails) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode PromptTokensDetails")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
-		0b00000001,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfPromptTokensDetails) {
-					name = jsonFieldsNameOfPromptTokensDetails[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
 	}
 
 	return nil

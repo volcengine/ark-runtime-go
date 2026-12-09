@@ -1121,6 +1121,145 @@ func (s *ForbiddenResponse) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
+// Encode implements json.Marshaler.
+func (s *InputTokensDetails) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *InputTokensDetails) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("cached_tokens")
+		s.CachedTokens.Encode(e)
+	}
+	{
+		e.FieldStart("text_tokens")
+		s.TextTokens.Encode(e)
+	}
+	{
+		e.FieldStart("image_tokens")
+		s.ImageTokens.Encode(e)
+	}
+	{
+		e.FieldStart("audio_tokens")
+		s.AudioTokens.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfInputTokensDetails = [4]string{
+	0: "cached_tokens",
+	1: "text_tokens",
+	2: "image_tokens",
+	3: "audio_tokens",
+}
+
+// Decode decodes InputTokensDetails from json.
+func (s *InputTokensDetails) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode InputTokensDetails to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "cached_tokens":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.CachedTokens.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"cached_tokens\"")
+			}
+		case "text_tokens":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.TextTokens.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"text_tokens\"")
+			}
+		case "image_tokens":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.ImageTokens.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"image_tokens\"")
+			}
+		case "audio_tokens":
+			requiredBitSet[0] |= 1 << 3
+			if err := func() error {
+				if err := s.AudioTokens.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"audio_tokens\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode InputTokensDetails")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00001111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfInputTokensDetails) {
+					name = jsonFieldsNameOfInputTokensDetails[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *InputTokensDetails) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *InputTokensDetails) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes Instructions as json.
 func (s Instructions) Encode(e *jx.Encoder) {
 	switch s.Type {
@@ -3142,6 +3281,10 @@ func (s *SystemOneResponse) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *SystemOneResponse) encodeFields(e *jx.Encoder) {
 	{
+		e.FieldStart("id")
+		e.Str(s.ID)
+	}
+	{
 		e.FieldStart("model")
 		s.Model.Encode(e)
 	}
@@ -3155,10 +3298,11 @@ func (s *SystemOneResponse) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfSystemOneResponse = [3]string{
-	0: "model",
-	1: "answers",
-	2: "usage",
+var jsonFieldsNameOfSystemOneResponse = [4]string{
+	0: "id",
+	1: "model",
+	2: "answers",
+	3: "usage",
 }
 
 // Decode decodes SystemOneResponse from json.
@@ -3170,8 +3314,20 @@ func (s *SystemOneResponse) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
-		case "model":
+		case "id":
 			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.ID = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "model":
+			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
 				if err := s.Model.Decode(d); err != nil {
 					return err
@@ -3181,7 +3337,7 @@ func (s *SystemOneResponse) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"model\"")
 			}
 		case "answers":
-			requiredBitSet[0] |= 1 << 1
+			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
 				if err := s.Answers.Decode(d); err != nil {
 					return err
@@ -3191,7 +3347,7 @@ func (s *SystemOneResponse) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"answers\"")
 			}
 		case "usage":
-			requiredBitSet[0] |= 1 << 2
+			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
 				if err := s.Usage.Decode(d); err != nil {
 					return err
@@ -3210,7 +3366,7 @@ func (s *SystemOneResponse) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000111,
+		0b00001111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -3375,14 +3531,19 @@ func (s *Usage) encodeFields(e *jx.Encoder) {
 		s.InputTokens.Encode(e)
 	}
 	{
+		e.FieldStart("input_tokens_details")
+		s.InputTokensDetails.Encode(e)
+	}
+	{
 		e.FieldStart("output_tokens")
 		s.OutputTokens.Encode(e)
 	}
 }
 
-var jsonFieldsNameOfUsage = [2]string{
+var jsonFieldsNameOfUsage = [3]string{
 	0: "input_tokens",
-	1: "output_tokens",
+	1: "input_tokens_details",
+	2: "output_tokens",
 }
 
 // Decode decodes Usage from json.
@@ -3404,8 +3565,18 @@ func (s *Usage) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"input_tokens\"")
 			}
-		case "output_tokens":
+		case "input_tokens_details":
 			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.InputTokensDetails.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"input_tokens_details\"")
+			}
+		case "output_tokens":
+			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
 				if err := s.OutputTokens.Decode(d); err != nil {
 					return err
@@ -3424,7 +3595,7 @@ func (s *Usage) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000011,
+		0b00000111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.

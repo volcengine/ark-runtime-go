@@ -908,7 +908,7 @@ type ChatCompletionMessageToolCallChunk struct {
 	// Index of the tool call in the array of tool calls.
 	Index int32 `json:"index"`
 	// The ID of the tool call.
-	ID OptString `json:"id"`
+	ID OptNilString `json:"id"`
 	// The type of the tool.
 	Type     OptString                                     `json:"type"`
 	Function OptChatCompletionMessageToolCallChunkFunction `json:"function"`
@@ -920,7 +920,7 @@ func (s *ChatCompletionMessageToolCallChunk) GetIndex() int32 {
 }
 
 // GetID returns the value of ID.
-func (s *ChatCompletionMessageToolCallChunk) GetID() OptString {
+func (s *ChatCompletionMessageToolCallChunk) GetID() OptNilString {
 	return s.ID
 }
 
@@ -940,7 +940,7 @@ func (s *ChatCompletionMessageToolCallChunk) SetIndex(val int32) {
 }
 
 // SetID sets the value of ID.
-func (s *ChatCompletionMessageToolCallChunk) SetID(val OptString) {
+func (s *ChatCompletionMessageToolCallChunk) SetID(val OptNilString) {
 	s.ID = val
 }
 
@@ -2075,7 +2075,7 @@ type ChatCompletionResponse struct {
 	// A list of chat completion choices.
 	Choices []ChatCompletionResponseChoice `json:"choices"`
 	// Usage statistics for the completion request.
-	Usage OptCompletionUsage `json:"usage"`
+	Usage OptNilCompletionUsage `json:"usage"`
 	// The service tier used to process the request.
 	ServiceTier OptResponseServiceTier `json:"service_tier"`
 	// Service status information attached to the response.
@@ -2108,7 +2108,7 @@ func (s *ChatCompletionResponse) GetChoices() []ChatCompletionResponseChoice {
 }
 
 // GetUsage returns the value of Usage.
-func (s *ChatCompletionResponse) GetUsage() OptCompletionUsage {
+func (s *ChatCompletionResponse) GetUsage() OptNilCompletionUsage {
 	return s.Usage
 }
 
@@ -2148,7 +2148,7 @@ func (s *ChatCompletionResponse) SetChoices(val []ChatCompletionResponseChoice) 
 }
 
 // SetUsage sets the value of Usage.
-func (s *ChatCompletionResponse) SetUsage(val OptCompletionUsage) {
+func (s *ChatCompletionResponse) SetUsage(val OptNilCompletionUsage) {
 	s.Usage = val
 }
 
@@ -2170,7 +2170,7 @@ type ChatCompletionResponseChoice struct {
 	Index   int32                         `json:"index"`
 	Message ChatCompletionResponseMessage `json:"message"`
 	// The reason the model stopped generating tokens.
-	FinishReason FinishReason `json:"finish_reason"`
+	FinishReason OptNilFinishReason `json:"finish_reason"`
 	// When set, the type of moderation that was triggered.
 	ModerationHitType OptModerationHitType `json:"moderation_hit_type"`
 	// Log probability information for the choice.
@@ -2188,7 +2188,7 @@ func (s *ChatCompletionResponseChoice) GetMessage() ChatCompletionResponseMessag
 }
 
 // GetFinishReason returns the value of FinishReason.
-func (s *ChatCompletionResponseChoice) GetFinishReason() FinishReason {
+func (s *ChatCompletionResponseChoice) GetFinishReason() OptNilFinishReason {
 	return s.FinishReason
 }
 
@@ -2213,7 +2213,7 @@ func (s *ChatCompletionResponseChoice) SetMessage(val ChatCompletionResponseMess
 }
 
 // SetFinishReason sets the value of FinishReason.
-func (s *ChatCompletionResponseChoice) SetFinishReason(val FinishReason) {
+func (s *ChatCompletionResponseChoice) SetFinishReason(val OptNilFinishReason) {
 	s.FinishReason = val
 }
 
@@ -2312,8 +2312,8 @@ func (s *ChatCompletionResponseFormatJsonSchema) SetStrict(val OptBool) {
 type ChatCompletionResponseMessage struct {
 	// The role of the author of this message.
 	Role ChatCompletionRole `json:"role"`
-	// The contents of the message.
-	Content string `json:"content"`
+	// The contents of the message. May be omitted or null for tool calls.
+	Content OptNilString `json:"content"`
 	// The reasoning content emitted by the model alongside `content`.
 	ReasoningContent OptString `json:"reasoning_content"`
 	// Encrypted form of the reasoning content.
@@ -2328,7 +2328,7 @@ func (s *ChatCompletionResponseMessage) GetRole() ChatCompletionRole {
 }
 
 // GetContent returns the value of Content.
-func (s *ChatCompletionResponseMessage) GetContent() string {
+func (s *ChatCompletionResponseMessage) GetContent() OptNilString {
 	return s.Content
 }
 
@@ -2353,7 +2353,7 @@ func (s *ChatCompletionResponseMessage) SetRole(val ChatCompletionRole) {
 }
 
 // SetContent sets the value of Content.
-func (s *ChatCompletionResponseMessage) SetContent(val string) {
+func (s *ChatCompletionResponseMessage) SetContent(val OptNilString) {
 	s.Content = val
 }
 
@@ -2621,8 +2621,9 @@ type ChatCompletionStreamResponse struct {
 	Object  ChatCompletionStreamResponseObject   `json:"object"`
 	Choices []ChatCompletionStreamResponseChoice `json:"choices"`
 	// Usage statistics. Only present on the final chunk (or every chunk
-	// when `stream_options.chunk_include_usage` is set); otherwise `null`.
-	Usage         NilCompletionUsage             `json:"usage"`
+	// when `stream_options.chunk_include_usage` is set). Other chunks may
+	// omit usage or carry `null`.
+	Usage         OptNilCompletionUsage          `json:"usage"`
 	ServiceTier   OptResponseServiceTier         `json:"service_tier"`
 	ServiceStatus OptChatCompletionServiceStatus `json:"service_status"`
 }
@@ -2653,7 +2654,7 @@ func (s *ChatCompletionStreamResponse) GetChoices() []ChatCompletionStreamRespon
 }
 
 // GetUsage returns the value of Usage.
-func (s *ChatCompletionStreamResponse) GetUsage() NilCompletionUsage {
+func (s *ChatCompletionStreamResponse) GetUsage() OptNilCompletionUsage {
 	return s.Usage
 }
 
@@ -2693,7 +2694,7 @@ func (s *ChatCompletionStreamResponse) SetChoices(val []ChatCompletionStreamResp
 }
 
 // SetUsage sets the value of Usage.
-func (s *ChatCompletionStreamResponse) SetUsage(val NilCompletionUsage) {
+func (s *ChatCompletionStreamResponse) SetUsage(val OptNilCompletionUsage) {
 	s.Usage = val
 }
 
@@ -2772,7 +2773,7 @@ func (s *ChatCompletionStreamResponseChoice) SetLogprobs(val OptNilChatCompletio
 // Ref: #/components/schemas/ChatCompletionStreamResponseDelta
 type ChatCompletionStreamResponseDelta struct {
 	// The role of the author of this message.
-	Role OptString `json:"role"`
+	Role OptNilString `json:"role"`
 	// The contents of the chunk message.
 	Content OptNilString `json:"content"`
 	// The reasoning content delta.
@@ -2784,7 +2785,7 @@ type ChatCompletionStreamResponseDelta struct {
 }
 
 // GetRole returns the value of Role.
-func (s *ChatCompletionStreamResponseDelta) GetRole() OptString {
+func (s *ChatCompletionStreamResponseDelta) GetRole() OptNilString {
 	return s.Role
 }
 
@@ -2809,7 +2810,7 @@ func (s *ChatCompletionStreamResponseDelta) GetToolCalls() []ChatCompletionMessa
 }
 
 // SetRole sets the value of Role.
-func (s *ChatCompletionStreamResponseDelta) SetRole(val OptString) {
+func (s *ChatCompletionStreamResponseDelta) SetRole(val OptNilString) {
 	s.Role = val
 }
 
@@ -3071,13 +3072,13 @@ func (s *ChatCompletionToolChoiceFunction) SetName(val string) {
 // Ref: #/components/schemas/CompletionTokensDetails
 type CompletionTokensDetails struct {
 	// Reasoning tokens emitted by the model.
-	ReasoningTokens int32 `json:"reasoning_tokens"`
+	ReasoningTokens OptNilInt32 `json:"reasoning_tokens"`
 	// Completion tokens charged against provisioned throughput after conversion.
 	ProvisionedTokens OptInt32 `json:"provisioned_tokens"`
 }
 
 // GetReasoningTokens returns the value of ReasoningTokens.
-func (s *CompletionTokensDetails) GetReasoningTokens() int32 {
+func (s *CompletionTokensDetails) GetReasoningTokens() OptNilInt32 {
 	return s.ReasoningTokens
 }
 
@@ -3087,7 +3088,7 @@ func (s *CompletionTokensDetails) GetProvisionedTokens() OptInt32 {
 }
 
 // SetReasoningTokens sets the value of ReasoningTokens.
-func (s *CompletionTokensDetails) SetReasoningTokens(val int32) {
+func (s *CompletionTokensDetails) SetReasoningTokens(val OptNilInt32) {
 	s.ReasoningTokens = val
 }
 
@@ -3105,9 +3106,9 @@ type CompletionUsage struct {
 	// Total tokens used (prompt + completion).
 	TotalTokens int32 `json:"total_tokens"`
 	// A detailed breakdown of the prompt tokens.
-	PromptTokensDetails PromptTokensDetails `json:"prompt_tokens_details"`
+	PromptTokensDetails OptNilPromptTokensDetails `json:"prompt_tokens_details"`
 	// A detailed breakdown of the completion tokens.
-	CompletionTokensDetails CompletionTokensDetails `json:"completion_tokens_details"`
+	CompletionTokensDetails OptNilCompletionTokensDetails `json:"completion_tokens_details"`
 }
 
 // GetPromptTokens returns the value of PromptTokens.
@@ -3126,12 +3127,12 @@ func (s *CompletionUsage) GetTotalTokens() int32 {
 }
 
 // GetPromptTokensDetails returns the value of PromptTokensDetails.
-func (s *CompletionUsage) GetPromptTokensDetails() PromptTokensDetails {
+func (s *CompletionUsage) GetPromptTokensDetails() OptNilPromptTokensDetails {
 	return s.PromptTokensDetails
 }
 
 // GetCompletionTokensDetails returns the value of CompletionTokensDetails.
-func (s *CompletionUsage) GetCompletionTokensDetails() CompletionTokensDetails {
+func (s *CompletionUsage) GetCompletionTokensDetails() OptNilCompletionTokensDetails {
 	return s.CompletionTokensDetails
 }
 
@@ -3151,12 +3152,12 @@ func (s *CompletionUsage) SetTotalTokens(val int32) {
 }
 
 // SetPromptTokensDetails sets the value of PromptTokensDetails.
-func (s *CompletionUsage) SetPromptTokensDetails(val PromptTokensDetails) {
+func (s *CompletionUsage) SetPromptTokensDetails(val OptNilPromptTokensDetails) {
 	s.PromptTokensDetails = val
 }
 
 // SetCompletionTokensDetails sets the value of CompletionTokensDetails.
-func (s *CompletionUsage) SetCompletionTokensDetails(val CompletionTokensDetails) {
+func (s *CompletionUsage) SetCompletionTokensDetails(val OptNilCompletionTokensDetails) {
 	s.CompletionTokensDetails = val
 }
 
@@ -3478,51 +3479,6 @@ func (o NilChatCompletionChoiceLogprobs) Get() (v ChatCompletionChoiceLogprobs, 
 
 // Or returns value if set, or given parameter if does not.
 func (o NilChatCompletionChoiceLogprobs) Or(d ChatCompletionChoiceLogprobs) ChatCompletionChoiceLogprobs {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewNilCompletionUsage returns new NilCompletionUsage with value set to v.
-func NewNilCompletionUsage(v CompletionUsage) NilCompletionUsage {
-	return NilCompletionUsage{
-		Value: v,
-	}
-}
-
-// NilCompletionUsage is nullable CompletionUsage.
-type NilCompletionUsage struct {
-	Value CompletionUsage
-	Null  bool
-}
-
-// SetTo sets value to v.
-func (o *NilCompletionUsage) SetTo(v CompletionUsage) {
-	o.Null = false
-	o.Value = v
-}
-
-// IsNull returns true if value is Null.
-func (o NilCompletionUsage) IsNull() bool { return o.Null }
-
-// SetToNull sets value to null.
-func (o *NilCompletionUsage) SetToNull() {
-	o.Null = true
-	var v CompletionUsage
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o NilCompletionUsage) Get() (v CompletionUsage, ok bool) {
-	if o.Null {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o NilCompletionUsage) Or(d CompletionUsage) CompletionUsage {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -3937,52 +3893,6 @@ func (o OptChatCompletionToolChoice) Get() (v ChatCompletionToolChoice, ok bool)
 
 // Or returns value if set, or given parameter if does not.
 func (o OptChatCompletionToolChoice) Or(d ChatCompletionToolChoice) ChatCompletionToolChoice {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewOptCompletionUsage returns new OptCompletionUsage with value set to v.
-func NewOptCompletionUsage(v CompletionUsage) OptCompletionUsage {
-	return OptCompletionUsage{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptCompletionUsage is optional CompletionUsage.
-type OptCompletionUsage struct {
-	Value CompletionUsage
-	Set   bool
-}
-
-// IsSet returns true if OptCompletionUsage was set.
-func (o OptCompletionUsage) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptCompletionUsage) Reset() {
-	var v CompletionUsage
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptCompletionUsage) SetTo(v CompletionUsage) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptCompletionUsage) Get() (v CompletionUsage, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptCompletionUsage) Or(d CompletionUsage) CompletionUsage {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -4483,6 +4393,132 @@ func (o OptNilChatCompletionStreamChoiceLogprobs) Or(d ChatCompletionStreamChoic
 	return d
 }
 
+// NewOptNilCompletionTokensDetails returns new OptNilCompletionTokensDetails with value set to v.
+func NewOptNilCompletionTokensDetails(v CompletionTokensDetails) OptNilCompletionTokensDetails {
+	return OptNilCompletionTokensDetails{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilCompletionTokensDetails is optional nullable CompletionTokensDetails.
+type OptNilCompletionTokensDetails struct {
+	Value CompletionTokensDetails
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilCompletionTokensDetails was set.
+func (o OptNilCompletionTokensDetails) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilCompletionTokensDetails) Reset() {
+	var v CompletionTokensDetails
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilCompletionTokensDetails) SetTo(v CompletionTokensDetails) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilCompletionTokensDetails) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilCompletionTokensDetails) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v CompletionTokensDetails
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilCompletionTokensDetails) Get() (v CompletionTokensDetails, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilCompletionTokensDetails) Or(d CompletionTokensDetails) CompletionTokensDetails {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNilCompletionUsage returns new OptNilCompletionUsage with value set to v.
+func NewOptNilCompletionUsage(v CompletionUsage) OptNilCompletionUsage {
+	return OptNilCompletionUsage{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilCompletionUsage is optional nullable CompletionUsage.
+type OptNilCompletionUsage struct {
+	Value CompletionUsage
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilCompletionUsage was set.
+func (o OptNilCompletionUsage) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilCompletionUsage) Reset() {
+	var v CompletionUsage
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilCompletionUsage) SetTo(v CompletionUsage) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilCompletionUsage) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilCompletionUsage) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v CompletionUsage
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilCompletionUsage) Get() (v CompletionUsage, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilCompletionUsage) Or(d CompletionUsage) CompletionUsage {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptNilFinishReason returns new OptNilFinishReason with value set to v.
 func NewOptNilFinishReason(v FinishReason) OptNilFinishReason {
 	return OptNilFinishReason{
@@ -4540,6 +4576,132 @@ func (o OptNilFinishReason) Get() (v FinishReason, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptNilFinishReason) Or(d FinishReason) FinishReason {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNilInt32 returns new OptNilInt32 with value set to v.
+func NewOptNilInt32(v int32) OptNilInt32 {
+	return OptNilInt32{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilInt32 is optional nullable int32.
+type OptNilInt32 struct {
+	Value int32
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilInt32 was set.
+func (o OptNilInt32) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilInt32) Reset() {
+	var v int32
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilInt32) SetTo(v int32) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilInt32) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilInt32) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v int32
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilInt32) Get() (v int32, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilInt32) Or(d int32) int32 {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNilPromptTokensDetails returns new OptNilPromptTokensDetails with value set to v.
+func NewOptNilPromptTokensDetails(v PromptTokensDetails) OptNilPromptTokensDetails {
+	return OptNilPromptTokensDetails{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilPromptTokensDetails is optional nullable PromptTokensDetails.
+type OptNilPromptTokensDetails struct {
+	Value PromptTokensDetails
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilPromptTokensDetails was set.
+func (o OptNilPromptTokensDetails) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilPromptTokensDetails) Reset() {
+	var v PromptTokensDetails
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilPromptTokensDetails) SetTo(v PromptTokensDetails) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilPromptTokensDetails) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilPromptTokensDetails) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v PromptTokensDetails
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilPromptTokensDetails) Get() (v PromptTokensDetails, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilPromptTokensDetails) Or(d PromptTokensDetails) PromptTokensDetails {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -4980,7 +5142,7 @@ func (o OptVideoImagePixelLimit) Or(d VideoImagePixelLimit) VideoImagePixelLimit
 // Ref: #/components/schemas/PromptTokensDetails
 type PromptTokensDetails struct {
 	// Cached prompt tokens.
-	CachedTokens int32 `json:"cached_tokens"`
+	CachedTokens OptNilInt32 `json:"cached_tokens"`
 	// Prompt tokens consumed by text inputs.
 	TextTokens OptInt32 `json:"text_tokens"`
 	// Prompt tokens consumed by image inputs.
@@ -4994,7 +5156,7 @@ type PromptTokensDetails struct {
 }
 
 // GetCachedTokens returns the value of CachedTokens.
-func (s *PromptTokensDetails) GetCachedTokens() int32 {
+func (s *PromptTokensDetails) GetCachedTokens() OptNilInt32 {
 	return s.CachedTokens
 }
 
@@ -5024,7 +5186,7 @@ func (s *PromptTokensDetails) GetAudioCachedTokens() OptInt32 {
 }
 
 // SetCachedTokens sets the value of CachedTokens.
-func (s *PromptTokensDetails) SetCachedTokens(val int32) {
+func (s *PromptTokensDetails) SetCachedTokens(val OptNilInt32) {
 	s.CachedTokens = val
 }
 

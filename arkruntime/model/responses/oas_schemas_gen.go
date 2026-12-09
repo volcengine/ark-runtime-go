@@ -3213,13 +3213,13 @@ func NewItemFunctionMcpCallInputItemSum(v ItemFunctionMcpCall) InputItemSum {
 
 // Ref: #/components/schemas/InputTokensDetails
 type InputTokensDetails struct {
-	CachedTokens      int64    `json:"cached_tokens"`
-	AudioTokens       OptInt64 `json:"audio_tokens"`
-	AudioCachedTokens OptInt64 `json:"audio_cached_tokens"`
+	CachedTokens      OptNilInt64 `json:"cached_tokens"`
+	AudioTokens       OptInt64    `json:"audio_tokens"`
+	AudioCachedTokens OptInt64    `json:"audio_cached_tokens"`
 }
 
 // GetCachedTokens returns the value of CachedTokens.
-func (s *InputTokensDetails) GetCachedTokens() int64 {
+func (s *InputTokensDetails) GetCachedTokens() OptNilInt64 {
 	return s.CachedTokens
 }
 
@@ -3234,7 +3234,7 @@ func (s *InputTokensDetails) GetAudioCachedTokens() OptInt64 {
 }
 
 // SetCachedTokens sets the value of CachedTokens.
-func (s *InputTokensDetails) SetCachedTokens(val int64) {
+func (s *InputTokensDetails) SetCachedTokens(val OptNilInt64) {
 	s.CachedTokens = val
 }
 
@@ -4594,16 +4594,16 @@ func (s *ItemOutputMessageType) UnmarshalText(data []byte) error {
 
 // Ref: #/components/schemas/ItemReasoning
 type ItemReasoning struct {
-	ID               OptString              `json:"id"`
-	Type             ItemReasoningType      `json:"type"`
-	Status           OptItemStatus          `json:"status"`
-	Summary          []ReasoningSummaryPart `json:"summary"`
-	Content          []OutputContentItem    `json:"content"`
-	EncryptedContent OptString              `json:"encrypted_content"`
+	ID               OptNilString                    `json:"id"`
+	Type             ItemReasoningType               `json:"type"`
+	Summary          OptNilReasoningSummaryPartArray `json:"summary"`
+	Content          OptNilOutputContentItemArray    `json:"content"`
+	EncryptedContent OptNilString                    `json:"encrypted_content"`
+	Status           OptNilItemStatus                `json:"status"`
 }
 
 // GetID returns the value of ID.
-func (s *ItemReasoning) GetID() OptString {
+func (s *ItemReasoning) GetID() OptNilString {
 	return s.ID
 }
 
@@ -4612,28 +4612,28 @@ func (s *ItemReasoning) GetType() ItemReasoningType {
 	return s.Type
 }
 
-// GetStatus returns the value of Status.
-func (s *ItemReasoning) GetStatus() OptItemStatus {
-	return s.Status
-}
-
 // GetSummary returns the value of Summary.
-func (s *ItemReasoning) GetSummary() []ReasoningSummaryPart {
+func (s *ItemReasoning) GetSummary() OptNilReasoningSummaryPartArray {
 	return s.Summary
 }
 
 // GetContent returns the value of Content.
-func (s *ItemReasoning) GetContent() []OutputContentItem {
+func (s *ItemReasoning) GetContent() OptNilOutputContentItemArray {
 	return s.Content
 }
 
 // GetEncryptedContent returns the value of EncryptedContent.
-func (s *ItemReasoning) GetEncryptedContent() OptString {
+func (s *ItemReasoning) GetEncryptedContent() OptNilString {
 	return s.EncryptedContent
 }
 
+// GetStatus returns the value of Status.
+func (s *ItemReasoning) GetStatus() OptNilItemStatus {
+	return s.Status
+}
+
 // SetID sets the value of ID.
-func (s *ItemReasoning) SetID(val OptString) {
+func (s *ItemReasoning) SetID(val OptNilString) {
 	s.ID = val
 }
 
@@ -4642,24 +4642,24 @@ func (s *ItemReasoning) SetType(val ItemReasoningType) {
 	s.Type = val
 }
 
-// SetStatus sets the value of Status.
-func (s *ItemReasoning) SetStatus(val OptItemStatus) {
-	s.Status = val
-}
-
 // SetSummary sets the value of Summary.
-func (s *ItemReasoning) SetSummary(val []ReasoningSummaryPart) {
+func (s *ItemReasoning) SetSummary(val OptNilReasoningSummaryPartArray) {
 	s.Summary = val
 }
 
 // SetContent sets the value of Content.
-func (s *ItemReasoning) SetContent(val []OutputContentItem) {
+func (s *ItemReasoning) SetContent(val OptNilOutputContentItemArray) {
 	s.Content = val
 }
 
 // SetEncryptedContent sets the value of EncryptedContent.
-func (s *ItemReasoning) SetEncryptedContent(val OptString) {
+func (s *ItemReasoning) SetEncryptedContent(val OptNilString) {
 	s.EncryptedContent = val
+}
+
+// SetStatus sets the value of Status.
+func (s *ItemReasoning) SetStatus(val OptNilItemStatus) {
+	s.Status = val
 }
 
 type ItemReasoningType string
@@ -7594,6 +7594,69 @@ func (o OptNilIncompleteDetails) Or(d IncompleteDetails) IncompleteDetails {
 	return d
 }
 
+// NewOptNilInputTokensDetails returns new OptNilInputTokensDetails with value set to v.
+func NewOptNilInputTokensDetails(v InputTokensDetails) OptNilInputTokensDetails {
+	return OptNilInputTokensDetails{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilInputTokensDetails is optional nullable InputTokensDetails.
+type OptNilInputTokensDetails struct {
+	Value InputTokensDetails
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilInputTokensDetails was set.
+func (o OptNilInputTokensDetails) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilInputTokensDetails) Reset() {
+	var v InputTokensDetails
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilInputTokensDetails) SetTo(v InputTokensDetails) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilInputTokensDetails) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilInputTokensDetails) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v InputTokensDetails
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilInputTokensDetails) Get() (v InputTokensDetails, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilInputTokensDetails) Or(d InputTokensDetails) InputTokensDetails {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptNilInt64 returns new OptNilInt64 with value set to v.
 func NewOptNilInt64(v int64) OptNilInt64 {
 	return OptNilInt64{
@@ -7651,6 +7714,321 @@ func (o OptNilInt64) Get() (v int64, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptNilInt64) Or(d int64) int64 {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNilItemStatus returns new OptNilItemStatus with value set to v.
+func NewOptNilItemStatus(v ItemStatus) OptNilItemStatus {
+	return OptNilItemStatus{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilItemStatus is optional nullable ItemStatus.
+type OptNilItemStatus struct {
+	Value ItemStatus
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilItemStatus was set.
+func (o OptNilItemStatus) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilItemStatus) Reset() {
+	var v ItemStatus
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilItemStatus) SetTo(v ItemStatus) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilItemStatus) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilItemStatus) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v ItemStatus
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilItemStatus) Get() (v ItemStatus, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilItemStatus) Or(d ItemStatus) ItemStatus {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNilOutputContentItemArray returns new OptNilOutputContentItemArray with value set to v.
+func NewOptNilOutputContentItemArray(v []OutputContentItem) OptNilOutputContentItemArray {
+	return OptNilOutputContentItemArray{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilOutputContentItemArray is optional nullable []OutputContentItem.
+type OptNilOutputContentItemArray struct {
+	Value []OutputContentItem
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilOutputContentItemArray was set.
+func (o OptNilOutputContentItemArray) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilOutputContentItemArray) Reset() {
+	var v []OutputContentItem
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilOutputContentItemArray) SetTo(v []OutputContentItem) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilOutputContentItemArray) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilOutputContentItemArray) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v []OutputContentItem
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilOutputContentItemArray) Get() (v []OutputContentItem, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilOutputContentItemArray) Or(d []OutputContentItem) []OutputContentItem {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNilOutputTokensDetails returns new OptNilOutputTokensDetails with value set to v.
+func NewOptNilOutputTokensDetails(v OutputTokensDetails) OptNilOutputTokensDetails {
+	return OptNilOutputTokensDetails{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilOutputTokensDetails is optional nullable OutputTokensDetails.
+type OptNilOutputTokensDetails struct {
+	Value OutputTokensDetails
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilOutputTokensDetails was set.
+func (o OptNilOutputTokensDetails) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilOutputTokensDetails) Reset() {
+	var v OutputTokensDetails
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilOutputTokensDetails) SetTo(v OutputTokensDetails) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilOutputTokensDetails) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilOutputTokensDetails) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v OutputTokensDetails
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilOutputTokensDetails) Get() (v OutputTokensDetails, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilOutputTokensDetails) Or(d OutputTokensDetails) OutputTokensDetails {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNilReasoning returns new OptNilReasoning with value set to v.
+func NewOptNilReasoning(v Reasoning) OptNilReasoning {
+	return OptNilReasoning{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilReasoning is optional nullable Reasoning.
+type OptNilReasoning struct {
+	Value Reasoning
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilReasoning was set.
+func (o OptNilReasoning) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilReasoning) Reset() {
+	var v Reasoning
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilReasoning) SetTo(v Reasoning) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilReasoning) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilReasoning) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v Reasoning
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilReasoning) Get() (v Reasoning, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilReasoning) Or(d Reasoning) Reasoning {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNilReasoningSummaryPartArray returns new OptNilReasoningSummaryPartArray with value set to v.
+func NewOptNilReasoningSummaryPartArray(v []ReasoningSummaryPart) OptNilReasoningSummaryPartArray {
+	return OptNilReasoningSummaryPartArray{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilReasoningSummaryPartArray is optional nullable []ReasoningSummaryPart.
+type OptNilReasoningSummaryPartArray struct {
+	Value []ReasoningSummaryPart
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilReasoningSummaryPartArray was set.
+func (o OptNilReasoningSummaryPartArray) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilReasoningSummaryPartArray) Reset() {
+	var v []ReasoningSummaryPart
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilReasoningSummaryPartArray) SetTo(v []ReasoningSummaryPart) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilReasoningSummaryPartArray) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilReasoningSummaryPartArray) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v []ReasoningSummaryPart
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilReasoningSummaryPartArray) Get() (v []ReasoningSummaryPart, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilReasoningSummaryPartArray) Or(d []ReasoningSummaryPart) []ReasoningSummaryPart {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -7720,6 +8098,69 @@ func (o OptNilResponseError) Or(d ResponseError) ResponseError {
 	return d
 }
 
+// NewOptNilResponseStatus returns new OptNilResponseStatus with value set to v.
+func NewOptNilResponseStatus(v ResponseStatus) OptNilResponseStatus {
+	return OptNilResponseStatus{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilResponseStatus is optional nullable ResponseStatus.
+type OptNilResponseStatus struct {
+	Value ResponseStatus
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilResponseStatus was set.
+func (o OptNilResponseStatus) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilResponseStatus) Reset() {
+	var v ResponseStatus
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilResponseStatus) SetTo(v ResponseStatus) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilResponseStatus) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilResponseStatus) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v ResponseStatus
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilResponseStatus) Get() (v ResponseStatus, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilResponseStatus) Or(d ResponseStatus) ResponseStatus {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptNilResponseTextConfig returns new OptNilResponseTextConfig with value set to v.
 func NewOptNilResponseTextConfig(v ResponseTextConfig) OptNilResponseTextConfig {
 	return OptNilResponseTextConfig{
@@ -7777,6 +8218,132 @@ func (o OptNilResponseTextConfig) Get() (v ResponseTextConfig, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptNilResponseTextConfig) Or(d ResponseTextConfig) ResponseTextConfig {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNilResponseUsage returns new OptNilResponseUsage with value set to v.
+func NewOptNilResponseUsage(v ResponseUsage) OptNilResponseUsage {
+	return OptNilResponseUsage{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilResponseUsage is optional nullable ResponseUsage.
+type OptNilResponseUsage struct {
+	Value ResponseUsage
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilResponseUsage was set.
+func (o OptNilResponseUsage) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilResponseUsage) Reset() {
+	var v ResponseUsage
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilResponseUsage) SetTo(v ResponseUsage) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilResponseUsage) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilResponseUsage) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v ResponseUsage
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilResponseUsage) Get() (v ResponseUsage, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilResponseUsage) Or(d ResponseUsage) ResponseUsage {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNilServiceTier returns new OptNilServiceTier with value set to v.
+func NewOptNilServiceTier(v ServiceTier) OptNilServiceTier {
+	return OptNilServiceTier{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilServiceTier is optional nullable ServiceTier.
+type OptNilServiceTier struct {
+	Value ServiceTier
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilServiceTier was set.
+func (o OptNilServiceTier) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilServiceTier) Reset() {
+	var v ServiceTier
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilServiceTier) SetTo(v ServiceTier) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilServiceTier) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilServiceTier) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v ServiceTier
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilServiceTier) Get() (v ServiceTier, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilServiceTier) Or(d ServiceTier) ServiceTier {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -7903,6 +8470,69 @@ func (o OptNilThinking) Get() (v Thinking, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptNilThinking) Or(d Thinking) Thinking {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNilToolArray returns new OptNilToolArray with value set to v.
+func NewOptNilToolArray(v []Tool) OptNilToolArray {
+	return OptNilToolArray{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilToolArray is optional nullable []Tool.
+type OptNilToolArray struct {
+	Value []Tool
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilToolArray was set.
+func (o OptNilToolArray) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilToolArray) Reset() {
+	var v []Tool
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilToolArray) SetTo(v []Tool) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilToolArray) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilToolArray) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v []Tool
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilToolArray) Get() (v []Tool, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilToolArray) Or(d []Tool) []Tool {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -8311,52 +8941,6 @@ func (o OptResponseImageProcessError) Or(d ResponseImageProcessError) ResponseIm
 	return d
 }
 
-// NewOptResponseStatus returns new OptResponseStatus with value set to v.
-func NewOptResponseStatus(v ResponseStatus) OptResponseStatus {
-	return OptResponseStatus{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptResponseStatus is optional ResponseStatus.
-type OptResponseStatus struct {
-	Value ResponseStatus
-	Set   bool
-}
-
-// IsSet returns true if OptResponseStatus was set.
-func (o OptResponseStatus) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptResponseStatus) Reset() {
-	var v ResponseStatus
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptResponseStatus) SetTo(v ResponseStatus) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptResponseStatus) Get() (v ResponseStatus, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptResponseStatus) Or(d ResponseStatus) ResponseStatus {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
 // NewOptResponseTextConfig returns new OptResponseTextConfig with value set to v.
 func NewOptResponseTextConfig(v ResponseTextConfig) OptResponseTextConfig {
 	return OptResponseTextConfig{
@@ -8397,52 +8981,6 @@ func (o OptResponseTextConfig) Get() (v ResponseTextConfig, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptResponseTextConfig) Or(d ResponseTextConfig) ResponseTextConfig {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewOptResponseUsage returns new OptResponseUsage with value set to v.
-func NewOptResponseUsage(v ResponseUsage) OptResponseUsage {
-	return OptResponseUsage{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptResponseUsage is optional ResponseUsage.
-type OptResponseUsage struct {
-	Value ResponseUsage
-	Set   bool
-}
-
-// IsSet returns true if OptResponseUsage was set.
-func (o OptResponseUsage) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptResponseUsage) Reset() {
-	var v ResponseUsage
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptResponseUsage) SetTo(v ResponseUsage) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptResponseUsage) Get() (v ResponseUsage, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptResponseUsage) Or(d ResponseUsage) ResponseUsage {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -10196,16 +10734,16 @@ func NewItemAgentToolCallOutputItemSum(v ItemAgentToolCall) OutputItemSum {
 
 // Ref: #/components/schemas/OutputTokensDetails
 type OutputTokensDetails struct {
-	ReasoningTokens int64 `json:"reasoning_tokens"`
+	ReasoningTokens OptNilInt64 `json:"reasoning_tokens"`
 }
 
 // GetReasoningTokens returns the value of ReasoningTokens.
-func (s *OutputTokensDetails) GetReasoningTokens() int64 {
+func (s *OutputTokensDetails) GetReasoningTokens() OptNilInt64 {
 	return s.ReasoningTokens
 }
 
 // SetReasoningTokens sets the value of ReasoningTokens.
-func (s *OutputTokensDetails) SetReasoningTokens(val int64) {
+func (s *OutputTokensDetails) SetReasoningTokens(val OptNilInt64) {
 	s.ReasoningTokens = val
 }
 
@@ -10373,21 +10911,21 @@ type Response struct {
 	Output             []OutputItem                 `json:"output"`
 	PreviousResponseID OptNilString                 `json:"previous_response_id"`
 	Thinking           OptNilThinking               `json:"thinking"`
-	ServiceTier        OptServiceTier               `json:"service_tier"`
-	Status             OptResponseStatus            `json:"status"`
+	ServiceTier        OptNilServiceTier            `json:"service_tier"`
+	Status             OptNilResponseStatus         `json:"status"`
 	Temperature        OptNilFloat64                `json:"temperature"`
-	Tools              []Tool                       `json:"tools"`
+	Tools              OptNilToolArray              `json:"tools"`
 	TopP               OptNilFloat64                `json:"top_p"`
-	Usage              OptResponseUsage             `json:"usage"`
+	Usage              OptNilResponseUsage          `json:"usage"`
 	Caching            OptResponseCaching           `json:"caching"`
 	Text               OptNilResponseTextConfig     `json:"text"`
 	Instructions       OptNilString                 `json:"instructions"`
-	Store              OptBool                      `json:"store"`
+	Store              OptNilBool                   `json:"store"`
 	ExpireAt           OptInt64                     `json:"expire_at"`
 	ToolChoice         OptNilToolChoice             `json:"tool_choice"`
 	ParallelToolCalls  OptNilBool                   `json:"parallel_tool_calls"`
 	MaxToolCalls       OptNilInt64                  `json:"max_tool_calls"`
-	Reasoning          OptReasoning                 `json:"reasoning"`
+	Reasoning          OptNilReasoning              `json:"reasoning"`
 	ContextManagement  OptContextManagementResponse `json:"context_management"`
 	Session            OptSession                   `json:"session"`
 	SafetyIdentifier   OptNilString                 `json:"safety_identifier"`
@@ -10446,12 +10984,12 @@ func (s *Response) GetThinking() OptNilThinking {
 }
 
 // GetServiceTier returns the value of ServiceTier.
-func (s *Response) GetServiceTier() OptServiceTier {
+func (s *Response) GetServiceTier() OptNilServiceTier {
 	return s.ServiceTier
 }
 
 // GetStatus returns the value of Status.
-func (s *Response) GetStatus() OptResponseStatus {
+func (s *Response) GetStatus() OptNilResponseStatus {
 	return s.Status
 }
 
@@ -10461,7 +10999,7 @@ func (s *Response) GetTemperature() OptNilFloat64 {
 }
 
 // GetTools returns the value of Tools.
-func (s *Response) GetTools() []Tool {
+func (s *Response) GetTools() OptNilToolArray {
 	return s.Tools
 }
 
@@ -10471,7 +11009,7 @@ func (s *Response) GetTopP() OptNilFloat64 {
 }
 
 // GetUsage returns the value of Usage.
-func (s *Response) GetUsage() OptResponseUsage {
+func (s *Response) GetUsage() OptNilResponseUsage {
 	return s.Usage
 }
 
@@ -10491,7 +11029,7 @@ func (s *Response) GetInstructions() OptNilString {
 }
 
 // GetStore returns the value of Store.
-func (s *Response) GetStore() OptBool {
+func (s *Response) GetStore() OptNilBool {
 	return s.Store
 }
 
@@ -10516,7 +11054,7 @@ func (s *Response) GetMaxToolCalls() OptNilInt64 {
 }
 
 // GetReasoning returns the value of Reasoning.
-func (s *Response) GetReasoning() OptReasoning {
+func (s *Response) GetReasoning() OptNilReasoning {
 	return s.Reasoning
 }
 
@@ -10591,12 +11129,12 @@ func (s *Response) SetThinking(val OptNilThinking) {
 }
 
 // SetServiceTier sets the value of ServiceTier.
-func (s *Response) SetServiceTier(val OptServiceTier) {
+func (s *Response) SetServiceTier(val OptNilServiceTier) {
 	s.ServiceTier = val
 }
 
 // SetStatus sets the value of Status.
-func (s *Response) SetStatus(val OptResponseStatus) {
+func (s *Response) SetStatus(val OptNilResponseStatus) {
 	s.Status = val
 }
 
@@ -10606,7 +11144,7 @@ func (s *Response) SetTemperature(val OptNilFloat64) {
 }
 
 // SetTools sets the value of Tools.
-func (s *Response) SetTools(val []Tool) {
+func (s *Response) SetTools(val OptNilToolArray) {
 	s.Tools = val
 }
 
@@ -10616,7 +11154,7 @@ func (s *Response) SetTopP(val OptNilFloat64) {
 }
 
 // SetUsage sets the value of Usage.
-func (s *Response) SetUsage(val OptResponseUsage) {
+func (s *Response) SetUsage(val OptNilResponseUsage) {
 	s.Usage = val
 }
 
@@ -10636,7 +11174,7 @@ func (s *Response) SetInstructions(val OptNilString) {
 }
 
 // SetStore sets the value of Store.
-func (s *Response) SetStore(val OptBool) {
+func (s *Response) SetStore(val OptNilBool) {
 	s.Store = val
 }
 
@@ -10661,7 +11199,7 @@ func (s *Response) SetMaxToolCalls(val OptNilInt64) {
 }
 
 // SetReasoning sets the value of Reasoning.
-func (s *Response) SetReasoning(val OptReasoning) {
+func (s *Response) SetReasoning(val OptNilReasoning) {
 	s.Reasoning = val
 }
 
@@ -18802,9 +19340,9 @@ type ResponseUsage struct {
 	// The total number of tokens used.
 	TotalTokens int64 `json:"total_tokens"`
 	// A detailed breakdown of the input tokens.
-	InputTokensDetails InputTokensDetails `json:"input_tokens_details"`
+	InputTokensDetails OptNilInputTokensDetails `json:"input_tokens_details"`
 	// A detailed breakdown of the output tokens.
-	OutputTokensDetails OutputTokensDetails `json:"output_tokens_details"`
+	OutputTokensDetails OptNilOutputTokensDetails `json:"output_tokens_details"`
 	// The usage of tools.
 	ToolUsage OptToolUsage `json:"tool_usage"`
 	// A detailed breakdown of the tool usage.
@@ -18827,12 +19365,12 @@ func (s *ResponseUsage) GetTotalTokens() int64 {
 }
 
 // GetInputTokensDetails returns the value of InputTokensDetails.
-func (s *ResponseUsage) GetInputTokensDetails() InputTokensDetails {
+func (s *ResponseUsage) GetInputTokensDetails() OptNilInputTokensDetails {
 	return s.InputTokensDetails
 }
 
 // GetOutputTokensDetails returns the value of OutputTokensDetails.
-func (s *ResponseUsage) GetOutputTokensDetails() OutputTokensDetails {
+func (s *ResponseUsage) GetOutputTokensDetails() OptNilOutputTokensDetails {
 	return s.OutputTokensDetails
 }
 
@@ -18862,12 +19400,12 @@ func (s *ResponseUsage) SetTotalTokens(val int64) {
 }
 
 // SetInputTokensDetails sets the value of InputTokensDetails.
-func (s *ResponseUsage) SetInputTokensDetails(val InputTokensDetails) {
+func (s *ResponseUsage) SetInputTokensDetails(val OptNilInputTokensDetails) {
 	s.InputTokensDetails = val
 }
 
 // SetOutputTokensDetails sets the value of OutputTokensDetails.
-func (s *ResponseUsage) SetOutputTokensDetails(val OutputTokensDetails) {
+func (s *ResponseUsage) SetOutputTokensDetails(val OptNilOutputTokensDetails) {
 	s.OutputTokensDetails = val
 }
 
