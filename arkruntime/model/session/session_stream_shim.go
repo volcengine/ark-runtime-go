@@ -465,6 +465,10 @@ func decodeSessionEvent(raw []byte) ManagedAgentsSessionEvent {
 		out = &ManagedAgentsSpanOutcomeEvaluationOngoingEvent{}
 	case "span.outcome_evaluation_end":
 		out = &ManagedAgentsSpanOutcomeEvaluationEndEvent{}
+	case "event_start":
+		out = &ManagedAgentsStartEvent{}
+	case "event_delta":
+		out = &ManagedAgentsDeltaEvent{}
 	default:
 		return &ManagedAgentsUnknownSessionEvent{
 			sessionEventBase: sessionEventBase{EventType: peek.Type},
