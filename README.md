@@ -205,6 +205,31 @@ for {
 }
 ```
 
+## Managed Agents session event reconnection
+
+Session event streams automatically reconnect after a server drain, unexpected EOF or transport failure. The initial open still reports errors directly. After a disconnect the SDK tries up to three times with randomized exponential backoff. A data frame or heartbeat resets the retry count. A `session.deleted` event or `[DONE]` ends the stream.
+
+The optional callback runs after each successful reopen, before the next event. It receives the last nonempty event ID, or an empty string if none was observed. The SDK does not replay missed events. Use the callback to reconcile history and deduplicate events when your application needs it.
+
+Pass `WithAutoReconnect(false)` to keep a single connection. Closing the decoder or canceling its context stops retries.
+
+```go
+stream, err := client.StreamSessionEvents(ctx, sessionID,
+    arkruntime.WithAutoReconnect(true),
+    arkruntime.WithOnReconnect(func(lastID string) {
+        log.Printf("session stream reconnected after %q", lastID)
+    }),
+)
+if err != nil {
+    return err
+}
+defer stream.Close()
+for stream.Next() {
+    log.Print(stream.Event().Type)
+}
+return stream.Err()
+```
+
 ## Function calling
 
 Register tools, detect when the model emits a call, execute it locally, and feed the result back.

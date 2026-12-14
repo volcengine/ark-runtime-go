@@ -44,6 +44,9 @@ func TestRequestBudgetRemainsDetectableWhileReadingResponse(t *testing.T) {
 		t.Run(kind, func(t *testing.T) {
 			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				_, _ = io.Copy(io.Discard, r.Body)
+				if kind == "sse" {
+					w.Header().Set("Content-Type", "text/event-stream")
+				}
 				w.WriteHeader(http.StatusOK)
 				w.(http.Flusher).Flush()
 				<-r.Context().Done()
@@ -74,6 +77,9 @@ func TestResponseBudgetUsesSDKRequestWithCustomTransport(t *testing.T) {
 			t.Run(responseRequest+"/"+kind, func(t *testing.T) {
 				client, err := ma.NewClient("http://example.invalid", "static", ma.ClientOptions{RequestTimeout: 30 * time.Millisecond, StreamTimeout: 30 * time.Millisecond, UploadTimeout: 30 * time.Millisecond, HTTPClient: &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
 					response := &http.Response{StatusCode: 200, Header: make(http.Header), Body: &deadlineResponseBody{ctx: r.Context()}}
+					if kind == "sse" {
+						response.Header.Set("Content-Type", "text/event-stream")
+					}
 					if responseRequest == "unrelated" {
 						response.Request = &http.Request{}
 					}

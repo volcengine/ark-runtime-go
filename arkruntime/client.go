@@ -240,11 +240,25 @@ func (c *Client) protectedRefresh(ctx context.Context, resourceType string, reso
 	return nil
 }
 
+// WithAutoReconnect controls automatic session SSE reconnection (default true).
+func WithAutoReconnect(enabled bool) requestOption {
+	return func(o *requestOptions) { o.disableReconnect = !enabled }
+}
+
+// WithOnReconnect runs after a session stream reopens, before the next event.
+// The last observed event ID is empty until an event with an ID arrives.
+// Callers own history reconciliation.
+func WithOnReconnect(fn func(lastEventID string)) requestOption {
+	return func(o *requestOptions) { o.onReconnect = fn }
+}
+
 type requestOptions struct {
-	body      interface{}
-	extraBody map[string]interface{}
-	header    http.Header
-	query     url.Values
+	disableReconnect bool
+	onReconnect      func(string)
+	body             interface{}
+	extraBody        map[string]interface{}
+	header           http.Header
+	query            url.Values
 }
 
 type requestOption func(*requestOptions)

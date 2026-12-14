@@ -54,6 +54,13 @@ func (c *Client) openStream(ctx context.Context, path string, query url.Values, 
 	sessionID := strings.SplitN(strings.TrimPrefix(path, "/sessions/"), "/", 2)[0]
 	decoder, requestCancel, err := callSDK(c, streamCtx, http.MethodGet, path, sdkCallOptions{Timeout: c.streamTimeout}, func(ctx context.Context, sdk *arkruntime.Client, options []arkruntime.RequestOption) (*session.StreamDecoder, error) {
 		if threadID == "" {
+			// Channel 由 wakeOnStream 负责重连，必须让 Recv 感知 EOF。
+			// 独立模块仍兼容 v0.21.0，该版本的普通订阅本身就只建一次连接。
+			if single, ok := any(sdk).(interface {
+				StreamSessionEventsOnce(context.Context, string, ...arkruntime.RequestOption) (*session.StreamDecoder, error)
+			}); ok {
+				return single.StreamSessionEventsOnce(ctx, sessionID, options...)
+			}
 			return sdk.StreamSessionEvents(ctx, sessionID, options...)
 		}
 		params := &session.SessionThreadsStreamEventsParams{EventDeltas: query["event_deltas"]}

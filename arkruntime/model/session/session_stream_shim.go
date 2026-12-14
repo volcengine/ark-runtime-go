@@ -12,8 +12,9 @@
 //
 // Consumption pattern — a plain Go type-switch:
 //
-//	dec, closer, _ := client.StreamSessionEvents(ctx, sessionID)
-//	defer closer.Close()
+//	dec, err := client.StreamSessionEvents(ctx, sessionID)
+//	if err != nil { return err }
+//	defer dec.Close()
 //	for dec.Next() {
 //	    switch ev := dec.Event().Data.(type) {
 //	    case *session.ManagedAgentsAgentMessageEvent:
@@ -38,8 +39,10 @@
 package session
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
+	"io"
 	"strings"
 
 	"github.com/volcengine/ark-runtime-go/arkruntime/utils"
@@ -414,6 +417,7 @@ type ManagedAgentsUnknownSessionEvent struct {
 // preserved.
 func decodeSessionEvent(raw []byte) ManagedAgentsSessionEvent {
 	var peek struct {
+		ID     string       `json:"id"`
 		TurnID OptNilString `json:"turn_id"`
 		Type   string       `json:"type"`
 	}
@@ -426,7 +430,7 @@ func decodeSessionEvent(raw []byte) ManagedAgentsSessionEvent {
 		}
 		if err := json.Unmarshal(raw, &legacy); err != nil {
 			return &ManagedAgentsUnknownSessionEvent{
-				sessionEventBase: sessionEventBase{EventType: peek.Type, turnID: peek.TurnID},
+				sessionEventBase: sessionEventBase{EventType: peek.Type, ID: peek.ID, turnID: peek.TurnID},
 				RawPayload:       append([]byte(nil), raw...),
 			}
 		}
@@ -497,13 +501,13 @@ func decodeSessionEvent(raw []byte) ManagedAgentsSessionEvent {
 		out = &ManagedAgentsDeltaEvent{}
 	default:
 		return &ManagedAgentsUnknownSessionEvent{
-			sessionEventBase: sessionEventBase{EventType: peek.Type, turnID: peek.TurnID},
+			sessionEventBase: sessionEventBase{EventType: peek.Type, ID: peek.ID, turnID: peek.TurnID},
 			RawPayload:       append([]byte(nil), raw...),
 		}
 	}
 	if err := json.Unmarshal(raw, out); err != nil {
 		return &ManagedAgentsUnknownSessionEvent{
-			sessionEventBase: sessionEventBase{EventType: peek.Type, turnID: peek.TurnID},
+			sessionEventBase: sessionEventBase{EventType: peek.Type, ID: peek.ID, turnID: peek.TurnID},
 			RawPayload:       append([]byte(nil), raw...),
 		}
 	}
@@ -536,9 +540,11 @@ type StreamEvent struct {
 // frame as a typed [StreamEvent]. Same iteration contract as the
 // underlying decoder (Next → Event → Err), same Close semantics.
 type StreamDecoder struct {
-	raw *utils.EventStreamDecoder
-	cur StreamEvent
-	err error
+	stream *sessionStream
+	done   bool
+	raw    *utils.EventStreamDecoder
+	cur    StreamEvent
+	err    error
 }
 
 // NewStreamDecoder wraps a raw SSE decoder so its frames come out typed.
@@ -549,20 +555,38 @@ func NewStreamDecoder(raw *utils.EventStreamDecoder) *StreamDecoder {
 // Next advances to the next frame. Returns false at EOF or on any decode
 // error (which is retrievable via Err).
 func (d *StreamDecoder) Next() bool {
-	if d.err != nil {
+	if d.err != nil || d.done {
 		return false
 	}
-	if !d.raw.Next() {
-		d.err = d.raw.Err()
-		return false
+	var raw utils.Event
+	if d.stream != nil {
+		if d.err = d.stream.next(); d.err != nil {
+			return false
+		}
+		raw = d.stream.raw.Event()
+		if bytes.Equal(bytes.TrimSpace(raw.Data), []byte("[DONE]")) {
+			d.done = true
+			return false
+		}
+	} else {
+		if !d.raw.Next() {
+			d.err = d.raw.Err()
+			return false
+		}
+		raw = d.raw.Event()
 	}
-	raw := d.raw.Event()
 	data := decodeSessionEvent(raw.Data)
 	typ := data.Type()
 	if raw.Type != "" {
 		// Explicit SSE `event:` line wins over JSON peeking when the
 		// server actually emits one (rare on this API today).
 		typ = raw.Type
+	}
+	if d.stream != nil {
+		if id := data.GetID(); id != "" {
+			d.stream.lastID = id
+		}
+		d.done = typ == "session.deleted"
 	}
 	d.cur = StreamEvent{
 		Type:       typ,
@@ -583,6 +607,12 @@ func (d *StreamDecoder) Err() error {
 	if d.err == nil {
 		return nil
 	}
+	if d.stream != nil {
+		if d.stream.open == nil && errors.Is(d.err, io.EOF) {
+			return nil
+		}
+		return d.err
+	}
 	if strings.Contains(d.err.Error(), "EOF") && !errors.Is(d.err, ErrNonEOF) {
 		return nil
 	}
@@ -591,6 +621,9 @@ func (d *StreamDecoder) Err() error {
 
 // Close closes the underlying SSE decoder / response body.
 func (d *StreamDecoder) Close() error {
+	if d.stream != nil {
+		return d.stream.close()
+	}
 	return d.raw.Close()
 }
 
