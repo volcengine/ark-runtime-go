@@ -19208,12 +19208,19 @@ func (s *ResponseCreatedEvent) encodeFields(e *jx.Encoder) {
 		e.FieldStart("sequence_number")
 		e.Int64(s.SequenceNumber)
 	}
+	{
+		if s.ServiceTier.Set {
+			e.FieldStart("service_tier")
+			s.ServiceTier.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfResponseCreatedEvent = [3]string{
+var jsonFieldsNameOfResponseCreatedEvent = [4]string{
 	0: "type",
 	1: "response",
 	2: "sequence_number",
+	3: "service_tier",
 }
 
 // Decode decodes ResponseCreatedEvent from json.
@@ -19256,6 +19263,16 @@ func (s *ResponseCreatedEvent) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"sequence_number\"")
+			}
+		case "service_tier":
+			if err := func() error {
+				s.ServiceTier.Reset()
+				if err := s.ServiceTier.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"service_tier\"")
 			}
 		default:
 			return d.Skip()
@@ -29701,6 +29718,12 @@ func (s ResponseStreamEventSum) encodeFields(e *jx.Encoder) {
 				e.FieldStart("sequence_number")
 				e.Int64(s.SequenceNumber)
 			}
+			{
+				if s.ServiceTier.Set {
+					e.FieldStart("service_tier")
+					s.ServiceTier.Encode(e)
+				}
+			}
 		}
 	case ResponseInProgressEventResponseStreamEventSum:
 		e.FieldStart("type")
@@ -34554,6 +34577,8 @@ func (s *ServiceTier) Decode(d *jx.Decoder) error {
 		*s = ServiceTierAuto
 	case ServiceTierDefault:
 		*s = ServiceTierDefault
+	case ServiceTierGuaranteedPaygo:
+		*s = ServiceTierGuaranteedPaygo
 	default:
 		*s = ServiceTier(v)
 	}
