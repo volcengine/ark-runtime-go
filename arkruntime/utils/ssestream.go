@@ -31,6 +31,16 @@ func NewEventStreamDecoder(rc io.ReadCloser) *EventStreamDecoder {
 }
 
 func (s *EventStreamDecoder) Next() bool {
+	return s.next(false)
+}
+
+// NextSession reports a heartbeat as an empty event and ends the transport on drain.
+// The initial ready comment alone does not indicate a stable connection.
+func (s *EventStreamDecoder) NextSession() bool {
+	return s.next(true)
+}
+
+func (s *EventStreamDecoder) next(session bool) bool {
 	if s.err != nil {
 		return false
 	}
@@ -47,9 +57,21 @@ func (s *EventStreamDecoder) Next() bool {
 
 		// txt is trimed with leading space
 		txt = bytes.TrimSpace(txt)
+		if session && string(txt) == ": heartbeat" && data.Len() == 0 {
+			s.evt = Event{}
+			return true
+		}
+		if session && string(txt) == ": server draining, reconnect" {
+			s.err = io.EOF
+			return false
+		}
 
 		// Dispatch event on an empty line
 		if len(txt) == 0 {
+			if session && data.Len() == 0 {
+				event = ""
+				continue
+			}
 			payload := data.Bytes()
 			// The ark-managed-agents event stream (and other JSON-framed
 			// SSE endpoints here) only emit `data: {..., "type": "..."}`

@@ -154,6 +154,8 @@ func TestModelHeadersNeverReachFilesStreamsOrCreation(t *testing.T) {
 	server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		require.Empty(t, r.Header.Get("X-User-Model-Header-Authorization"))
 		switch r.URL.Path {
+		case "/api/v3/sessions/s1/events/stream":
+			w.Header().Set("Content-Type", "text/event-stream")
 		case "/api/v3/files/file-1":
 			_, _ = fmt.Fprintf(w, `{"id":"file-1","status":"active","download_url":%q}`, server.URL+"/object")
 		case "/object":

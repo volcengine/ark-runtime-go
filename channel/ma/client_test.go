@@ -170,6 +170,7 @@ func TestSSEFramesEOFAndCancellation(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		require.Equal(t, "/api/v3/sessions/s/events/stream", r.URL.Path)
 		require.Equal(t, "text/event-stream", r.Header.Get("Accept"))
+		w.Header().Set("Content-Type", "text/event-stream")
 		_, _ = io.WriteString(w, ": comment\r\ndata: {\"id\":\"one\",\r\ndata: \"type\":\"future.event\"}\r\n\r\ndata: {\"id\":\"two\",\"type\":\"agent.message\"}\r\n\r\n")
 		w.(http.Flusher).Flush()
 		close(streamReady)
@@ -196,6 +197,7 @@ func TestSSEFramesEOFAndCancellation(t *testing.T) {
 
 func TestSSEEOF(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "text/event-stream")
 		_, _ = io.WriteString(w, "data: {\"id\":\"last\",\"type\":\"agent.message\"}\n\n")
 	}))
 	defer server.Close()

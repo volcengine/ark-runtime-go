@@ -7,8 +7,11 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"mime"
 	"net/http"
+	"time"
 
+	"github.com/volcengine/ark-runtime-go/arkruntime/model"
 	"github.com/volcengine/ark-runtime-go/arkruntime/model/session"
 	"github.com/volcengine/ark-runtime-go/arkruntime/utils"
 )
@@ -248,6 +251,8 @@ func (c *Client) SendSessionEvents(
 // The default envelope also exposes Raw() []byte for callers that need to
 // Unmarshal the payload into a discriminator-specific type.
 //
+// The stream reconnects by default without replaying history. Use WithAutoReconnect(false)
+// to opt out and WithOnReconnect to reconcile any gap before consuming new events.
 // The caller MUST Close the decoder when done; otherwise the underlying
 // HTTP response body leaks.
 func (c *Client) StreamSessionEvents(
@@ -256,6 +261,12 @@ func (c *Client) StreamSessionEvents(
 	setters ...requestOption,
 ) (*session.StreamDecoder, error) {
 	return c.StreamSessionEventsWithParams(ctx, sessionID, nil, setters...)
+}
+
+// StreamSessionEventsOnce opens one connection for adapters that own recovery.
+// It is equivalent to StreamSessionEvents with WithAutoReconnect(false).
+func (c *Client) StreamSessionEventsOnce(ctx context.Context, sessionID string, setters ...requestOption) (*session.StreamDecoder, error) {
+	return c.StreamSessionEvents(ctx, sessionID, append(setters[:len(setters):len(setters)], WithAutoReconnect(false))...)
 }
 
 // StreamSessionEventsWithParams opens a text/event-stream connection with
@@ -274,28 +285,53 @@ func (c *Client) StreamSessionEventsWithParams(
 		return nil, qerr
 	}
 	u := c.fullURL(fmt.Sprintf("%s/%s/events/stream", sessionsPrefix, session.PathEscape(sessionID)))
-	if encoded := q.Encode(); encoded != "" {
-		u = u + "?" + encoded
+	// Resolve caller-owned slices and header maps once. Every reconnect keeps this
+	// subscription's options, while newRequest still refreshes request IDs and auth.
+	opts := requestOptions{header: make(http.Header), query: q}
+	for _, set := range setters {
+		set(&opts)
 	}
-
-	opts := append(setters, withBody(nil), WithCustomHeader("Accept", "text/event-stream"))
-	req, reqErr := c.newRequest(ctx, http.MethodGet, u, "", "", opts...)
-	if reqErr != nil {
-		return nil, reqErr
+	opts.header.Set("Accept", "text/event-stream")
+	apply := func(o *requestOptions) {
+		for key, values := range opts.header {
+			o.header[key] = values
+		}
+		o.query = opts.query
+		o.extraBody = opts.extraBody
 	}
-	resp, err := c.sessionStreamClient.Do(req)
+	streamCtx, cancel := context.WithCancel(ctx)
+	open := func() (*utils.EventStreamDecoder, bool, time.Duration, error) {
+		req, reqErr := c.newRequest(streamCtx, http.MethodGet, u, "", "", apply)
+		if reqErr != nil {
+			return nil, false, 0, reqErr
+		}
+		resp, err := c.sessionStreamClient.Do(req)
+		if err != nil {
+			return nil, true, 0, err
+		}
+		if resp.StatusCode >= 300 {
+			code := resp.StatusCode
+			err := c.handleErrorResp(resp)
+			delay, _ := retryAfter(err)
+			retry := (code == 408 || code == 429 || code >= 500) && delay <= model.MaxServerRetryDelay
+			return nil, retry, delay, err
+		}
+		mediaType, _, parseErr := mime.ParseMediaType(resp.Header.Get("Content-Type"))
+		if resp.StatusCode != http.StatusOK || parseErr != nil || mediaType != "text/event-stream" {
+			_ = resp.Body.Close()
+			return nil, false, 0, fmt.Errorf("unexpected session stream response: HTTP %d, content-type %q", resp.StatusCode, resp.Header.Get("Content-Type"))
+		}
+		return utils.NewEventStreamDecoder(resp.Body), false, 0, nil
+	}
+	raw, _, _, err := open()
 	if err != nil {
+		cancel()
 		return nil, err
 	}
-	if resp.StatusCode >= 300 {
-		// Delegate to the shared error decoder so callers see a typed
-		// *model.APIError (with HTTPStatusCode + request_id + code)
-		// instead of a bare "stream open failed" string — matches the
-		// contract of every non-stream method on this client.
-		defer func() { _ = resp.Body.Close() }()
-		return nil, c.handleErrorResp(resp)
+	if opts.disableReconnect {
+		open = nil
 	}
-	return session.NewStreamDecoder(utils.NewEventStreamDecoder(resp.Body)), nil
+	return session.NewSessionStreamDecoder(streamCtx, cancel, raw, open, opts.onReconnect), nil
 }
 
 // ListSessionEvents lists the historical events on a session. The `data`

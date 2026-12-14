@@ -139,7 +139,7 @@ func (a *ClientAPI) StreamEvents(ctx context.Context, req StreamEventsRequest) (
 	streamCtx, streamCancel := context.WithCancel(ctx)
 	decoder, err := a.client.StreamSessionEventsWithParams(streamCtx, req.SessionID, &session.SessionEventsStreamEventsParams{
 		EventDeltas: req.EventDeltas,
-	})
+	}, arkruntime.WithAutoReconnect(false))
 	if err != nil {
 		streamCancel()
 		return nil, toWorkerAPIError(err)
