@@ -5296,10 +5296,11 @@ func (s *ReasoningEffort) UnmarshalText(data []byte) error {
 type RequestServiceTier string
 
 const (
-	RequestServiceTierAuto    RequestServiceTier = "auto"
-	RequestServiceTierDefault RequestServiceTier = "default"
-	RequestServiceTierFast    RequestServiceTier = "fast"
-	RequestServiceTierFlex    RequestServiceTier = "flex"
+	RequestServiceTierAuto            RequestServiceTier = "auto"
+	RequestServiceTierDefault         RequestServiceTier = "default"
+	RequestServiceTierFast            RequestServiceTier = "fast"
+	RequestServiceTierFlex            RequestServiceTier = "flex"
+	RequestServiceTierGuaranteedPaygo RequestServiceTier = "guaranteed_paygo"
 )
 
 // AllValues returns all RequestServiceTier values.
@@ -5309,6 +5310,7 @@ func (RequestServiceTier) AllValues() []RequestServiceTier {
 		RequestServiceTierDefault,
 		RequestServiceTierFast,
 		RequestServiceTierFlex,
+		RequestServiceTierGuaranteedPaygo,
 	}
 }
 
@@ -5322,6 +5324,8 @@ func (s RequestServiceTier) MarshalText() ([]byte, error) {
 	case RequestServiceTierFast:
 		return []byte(s), nil
 	case RequestServiceTierFlex:
+		return []byte(s), nil
+	case RequestServiceTierGuaranteedPaygo:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -5342,6 +5346,9 @@ func (s *RequestServiceTier) UnmarshalText(data []byte) error {
 		return nil
 	case RequestServiceTierFlex:
 		*s = RequestServiceTierFlex
+		return nil
+	case RequestServiceTierGuaranteedPaygo:
+		*s = RequestServiceTierGuaranteedPaygo
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -5401,10 +5408,11 @@ func (s *ResponseFormatType) UnmarshalText(data []byte) error {
 type ResponseServiceTier string
 
 const (
-	ResponseServiceTierDefault ResponseServiceTier = "default"
-	ResponseServiceTierScale   ResponseServiceTier = "scale"
-	ResponseServiceTierFast    ResponseServiceTier = "fast"
-	ResponseServiceTierFlex    ResponseServiceTier = "flex"
+	ResponseServiceTierDefault         ResponseServiceTier = "default"
+	ResponseServiceTierScale           ResponseServiceTier = "scale"
+	ResponseServiceTierFast            ResponseServiceTier = "fast"
+	ResponseServiceTierFlex            ResponseServiceTier = "flex"
+	ResponseServiceTierGuaranteedPaygo ResponseServiceTier = "guaranteed_paygo"
 )
 
 // AllValues returns all ResponseServiceTier values.
@@ -5414,6 +5422,7 @@ func (ResponseServiceTier) AllValues() []ResponseServiceTier {
 		ResponseServiceTierScale,
 		ResponseServiceTierFast,
 		ResponseServiceTierFlex,
+		ResponseServiceTierGuaranteedPaygo,
 	}
 }
 
@@ -5427,6 +5436,8 @@ func (s ResponseServiceTier) MarshalText() ([]byte, error) {
 	case ResponseServiceTierFast:
 		return []byte(s), nil
 	case ResponseServiceTierFlex:
+		return []byte(s), nil
+	case ResponseServiceTierGuaranteedPaygo:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -5447,6 +5458,9 @@ func (s *ResponseServiceTier) UnmarshalText(data []byte) error {
 		return nil
 	case ResponseServiceTierFlex:
 		*s = ResponseServiceTierFlex
+		return nil
+	case ResponseServiceTierGuaranteedPaygo:
+		*s = ResponseServiceTierGuaranteedPaygo
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)

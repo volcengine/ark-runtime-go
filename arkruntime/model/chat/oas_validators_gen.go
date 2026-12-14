@@ -1740,6 +1740,8 @@ func (s RequestServiceTier) Validate() error {
 		return nil
 	case "flex":
 		return nil
+	case "guaranteed_paygo":
+		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
 	}
@@ -1767,6 +1769,8 @@ func (s ResponseServiceTier) Validate() error {
 	case "fast":
 		return nil
 	case "flex":
+		return nil
+	case "guaranteed_paygo":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)

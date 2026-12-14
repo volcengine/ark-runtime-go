@@ -11728,6 +11728,8 @@ type ResponseCreatedEvent struct {
 	Response Response `json:"response"`
 	// The sequence number of this event.
 	SequenceNumber int64 `json:"sequence_number"`
+	// The service tier used to process the request.
+	ServiceTier OptNilServiceTier `json:"service_tier"`
 }
 
 // GetType returns the value of Type.
@@ -11745,6 +11747,11 @@ func (s *ResponseCreatedEvent) GetSequenceNumber() int64 {
 	return s.SequenceNumber
 }
 
+// GetServiceTier returns the value of ServiceTier.
+func (s *ResponseCreatedEvent) GetServiceTier() OptNilServiceTier {
+	return s.ServiceTier
+}
+
 // SetType sets the value of Type.
 func (s *ResponseCreatedEvent) SetType(val ResponseCreatedEventType) {
 	s.Type = val
@@ -11758,6 +11765,11 @@ func (s *ResponseCreatedEvent) SetResponse(val Response) {
 // SetSequenceNumber sets the value of SequenceNumber.
 func (s *ResponseCreatedEvent) SetSequenceNumber(val int64) {
 	s.SequenceNumber = val
+}
+
+// SetServiceTier sets the value of ServiceTier.
+func (s *ResponseCreatedEvent) SetServiceTier(val OptNilServiceTier) {
+	s.ServiceTier = val
 }
 
 // The type of the event. Always `response.created`.
@@ -20018,8 +20030,9 @@ func (s *ResponsesRequest) SetSafetyIdentifier(val OptString) {
 type ServiceTier string
 
 const (
-	ServiceTierAuto    ServiceTier = "auto"
-	ServiceTierDefault ServiceTier = "default"
+	ServiceTierAuto            ServiceTier = "auto"
+	ServiceTierDefault         ServiceTier = "default"
+	ServiceTierGuaranteedPaygo ServiceTier = "guaranteed_paygo"
 )
 
 // AllValues returns all ServiceTier values.
@@ -20027,6 +20040,7 @@ func (ServiceTier) AllValues() []ServiceTier {
 	return []ServiceTier{
 		ServiceTierAuto,
 		ServiceTierDefault,
+		ServiceTierGuaranteedPaygo,
 	}
 }
 
@@ -20036,6 +20050,8 @@ func (s ServiceTier) MarshalText() ([]byte, error) {
 	case ServiceTierAuto:
 		return []byte(s), nil
 	case ServiceTierDefault:
+		return []byte(s), nil
+	case ServiceTierGuaranteedPaygo:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -20050,6 +20066,9 @@ func (s *ServiceTier) UnmarshalText(data []byte) error {
 		return nil
 	case ServiceTierDefault:
 		*s = ServiceTierDefault
+		return nil
+	case ServiceTierGuaranteedPaygo:
+		*s = ServiceTierGuaranteedPaygo
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)

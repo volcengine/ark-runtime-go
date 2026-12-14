@@ -8863,6 +8863,8 @@ func (s *RequestServiceTier) Decode(d *jx.Decoder) error {
 		*s = RequestServiceTierFast
 	case RequestServiceTierFlex:
 		*s = RequestServiceTierFlex
+	case RequestServiceTierGuaranteedPaygo:
+		*s = RequestServiceTierGuaranteedPaygo
 	default:
 		*s = RequestServiceTier(v)
 	}
@@ -8949,6 +8951,8 @@ func (s *ResponseServiceTier) Decode(d *jx.Decoder) error {
 		*s = ResponseServiceTierFast
 	case ResponseServiceTierFlex:
 		*s = ResponseServiceTierFlex
+	case ResponseServiceTierGuaranteedPaygo:
+		*s = ResponseServiceTierGuaranteedPaygo
 	default:
 		*s = ResponseServiceTier(v)
 	}
