@@ -3,6 +3,33 @@
 This directory contains detailed usage and migration guidance for the Ark
 Runtime Go SDK.
 
+## Upgrading to v0.30.0
+
+Session event models now include additional fields such as
+`SendSessionEventsRequest.DryRun` and `SendSessionEventsResponse.AcceptedEventIds`.
+Positional struct literals can fail to compile after this upgrade. For example,
+replace `session.SendSessionEventsRequest{events}` with
+`session.SendSessionEventsRequest{Events: events}`. Use named fields for other
+generated models as well. Omitting `DryRun` preserves normal execution.
+
+The existing stream interface is unchanged. To read the turn ID from a list
+item or a stream frame's `Data`, use a type assertion on the event:
+
+```go
+if e, ok := event.(interface{ GetTurnID() session.OptNilString }); ok {
+    id := e.GetTurnID()
+    if id.Set && !id.Null {
+        fmt.Println(id.Value)
+    }
+}
+```
+
+An absent ID has `Set == false`. An explicit JSON null has both `Set` and
+`Null` set. The legacy `ManagedAgentsUserToolConfirmationEvent.TurnID` string
+alone cannot distinguish these states. A malformed ID is ignored during
+type selection. Existing payload fields still undergo their usual decoding.
+The SSE frame's `RawPayload` retains the original data.
+
 ## Choose the right document
 
 - [Usage guide](usage.md): install the SDK, select

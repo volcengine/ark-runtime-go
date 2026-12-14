@@ -10,6 +10,73 @@ import (
 	"github.com/go-faster/jx"
 )
 
+// Ref: #/components/schemas/AdditionalContextEntry
+type AdditionalContextEntry struct {
+	Kind  AdditionalContextEntryKind `json:"kind"`
+	Value string                     `json:"value"`
+}
+
+// GetKind returns the value of Kind.
+func (s *AdditionalContextEntry) GetKind() AdditionalContextEntryKind {
+	return s.Kind
+}
+
+// GetValue returns the value of Value.
+func (s *AdditionalContextEntry) GetValue() string {
+	return s.Value
+}
+
+// SetKind sets the value of Kind.
+func (s *AdditionalContextEntry) SetKind(val AdditionalContextEntryKind) {
+	s.Kind = val
+}
+
+// SetValue sets the value of Value.
+func (s *AdditionalContextEntry) SetValue(val string) {
+	s.Value = val
+}
+
+type AdditionalContextEntryKind string
+
+const (
+	AdditionalContextEntryKindApplication AdditionalContextEntryKind = "application"
+	AdditionalContextEntryKindUntrusted   AdditionalContextEntryKind = "untrusted"
+)
+
+// AllValues returns all AdditionalContextEntryKind values.
+func (AdditionalContextEntryKind) AllValues() []AdditionalContextEntryKind {
+	return []AdditionalContextEntryKind{
+		AdditionalContextEntryKindApplication,
+		AdditionalContextEntryKindUntrusted,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s AdditionalContextEntryKind) MarshalText() ([]byte, error) {
+	switch s {
+	case AdditionalContextEntryKindApplication:
+		return []byte(s), nil
+	case AdditionalContextEntryKindUntrusted:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *AdditionalContextEntryKind) UnmarshalText(data []byte) error {
+	switch AdditionalContextEntryKind(data) {
+	case AdditionalContextEntryKindApplication:
+		*s = AdditionalContextEntryKindApplication
+		return nil
+	case AdditionalContextEntryKindUntrusted:
+		*s = AdditionalContextEntryKindUntrusted
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 type AgentCompactThreshold int64
 
 type AgentContextManagementInstructions string
@@ -92,6 +159,132 @@ func (s *AgentContextManagementPolicyType) UnmarshalText(data []byte) error {
 	}
 }
 
+// Ref: #/components/schemas/AgentCustomToolUseEvent
+type AgentCustomToolUseEvent struct {
+	ID              string                      `json:"id"`
+	Type            AgentCustomToolUseEventType `json:"type"`
+	Name            string                      `json:"name"`
+	Input           jx.Raw                      `json:"input"`
+	ProcessedAt     string                      `json:"processed_at"`
+	SessionThreadID OptString                   `json:"session_thread_id"`
+	TurnID          OptNilString                `json:"turn_id"`
+	CreatedAt       OptString                   `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *AgentCustomToolUseEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *AgentCustomToolUseEvent) GetType() AgentCustomToolUseEventType {
+	return s.Type
+}
+
+// GetName returns the value of Name.
+func (s *AgentCustomToolUseEvent) GetName() string {
+	return s.Name
+}
+
+// GetInput returns the value of Input.
+func (s *AgentCustomToolUseEvent) GetInput() jx.Raw {
+	return s.Input
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *AgentCustomToolUseEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *AgentCustomToolUseEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *AgentCustomToolUseEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *AgentCustomToolUseEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *AgentCustomToolUseEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *AgentCustomToolUseEvent) SetType(val AgentCustomToolUseEventType) {
+	s.Type = val
+}
+
+// SetName sets the value of Name.
+func (s *AgentCustomToolUseEvent) SetName(val string) {
+	s.Name = val
+}
+
+// SetInput sets the value of Input.
+func (s *AgentCustomToolUseEvent) SetInput(val jx.Raw) {
+	s.Input = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *AgentCustomToolUseEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *AgentCustomToolUseEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *AgentCustomToolUseEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *AgentCustomToolUseEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type AgentCustomToolUseEventType string
+
+const (
+	AgentCustomToolUseEventTypeAgentCustomToolUse AgentCustomToolUseEventType = "agent.custom_tool_use"
+)
+
+// AllValues returns all AgentCustomToolUseEventType values.
+func (AgentCustomToolUseEventType) AllValues() []AgentCustomToolUseEventType {
+	return []AgentCustomToolUseEventType{
+		AgentCustomToolUseEventTypeAgentCustomToolUse,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s AgentCustomToolUseEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case AgentCustomToolUseEventTypeAgentCustomToolUse:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *AgentCustomToolUseEventType) UnmarshalText(data []byte) error {
+	switch AgentCustomToolUseEventType(data) {
+	case AgentCustomToolUseEventTypeAgentCustomToolUse:
+		*s = AgentCustomToolUseEventTypeAgentCustomToolUse
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // Agent 标识：字符串 (agent_id) 或 AgentRef 对象。
 // 由 TypeSpec union → OpenAPI `oneOf` → ogen sum type。.
 // Ref: #/components/schemas/AgentIdentifier
@@ -157,6 +350,417 @@ func NewAgentRefAgentIdentifier(v AgentRef) AgentIdentifier {
 	var s AgentIdentifier
 	s.SetAgentRef(v)
 	return s
+}
+
+// Ref: #/components/schemas/AgentMCPToolResultEvent
+type AgentMCPToolResultEvent struct {
+	ID              string                                      `json:"id"`
+	Type            AgentMCPToolResultEventType                 `json:"type"`
+	McpToolUseID    string                                      `json:"mcp_tool_use_id"`
+	ProcessedAt     string                                      `json:"processed_at"`
+	Content         []OutputManagedAgentsToolResultContentBlock `json:"content"`
+	IsError         OptBool                                     `json:"is_error"`
+	SessionThreadID OptString                                   `json:"session_thread_id"`
+	TurnID          OptNilString                                `json:"turn_id"`
+	CreatedAt       OptString                                   `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *AgentMCPToolResultEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *AgentMCPToolResultEvent) GetType() AgentMCPToolResultEventType {
+	return s.Type
+}
+
+// GetMcpToolUseID returns the value of McpToolUseID.
+func (s *AgentMCPToolResultEvent) GetMcpToolUseID() string {
+	return s.McpToolUseID
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *AgentMCPToolResultEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetContent returns the value of Content.
+func (s *AgentMCPToolResultEvent) GetContent() []OutputManagedAgentsToolResultContentBlock {
+	return s.Content
+}
+
+// GetIsError returns the value of IsError.
+func (s *AgentMCPToolResultEvent) GetIsError() OptBool {
+	return s.IsError
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *AgentMCPToolResultEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *AgentMCPToolResultEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *AgentMCPToolResultEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *AgentMCPToolResultEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *AgentMCPToolResultEvent) SetType(val AgentMCPToolResultEventType) {
+	s.Type = val
+}
+
+// SetMcpToolUseID sets the value of McpToolUseID.
+func (s *AgentMCPToolResultEvent) SetMcpToolUseID(val string) {
+	s.McpToolUseID = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *AgentMCPToolResultEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetContent sets the value of Content.
+func (s *AgentMCPToolResultEvent) SetContent(val []OutputManagedAgentsToolResultContentBlock) {
+	s.Content = val
+}
+
+// SetIsError sets the value of IsError.
+func (s *AgentMCPToolResultEvent) SetIsError(val OptBool) {
+	s.IsError = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *AgentMCPToolResultEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *AgentMCPToolResultEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *AgentMCPToolResultEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type AgentMCPToolResultEventType string
+
+const (
+	AgentMCPToolResultEventTypeAgentMcpToolResult AgentMCPToolResultEventType = "agent.mcp_tool_result"
+)
+
+// AllValues returns all AgentMCPToolResultEventType values.
+func (AgentMCPToolResultEventType) AllValues() []AgentMCPToolResultEventType {
+	return []AgentMCPToolResultEventType{
+		AgentMCPToolResultEventTypeAgentMcpToolResult,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s AgentMCPToolResultEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case AgentMCPToolResultEventTypeAgentMcpToolResult:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *AgentMCPToolResultEventType) UnmarshalText(data []byte) error {
+	switch AgentMCPToolResultEventType(data) {
+	case AgentMCPToolResultEventTypeAgentMcpToolResult:
+		*s = AgentMCPToolResultEventTypeAgentMcpToolResult
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/AgentMCPToolUseEvent
+type AgentMCPToolUseEvent struct {
+	ID                  string                   `json:"id"`
+	Type                AgentMCPToolUseEventType `json:"type"`
+	McpServerName       string                   `json:"mcp_server_name"`
+	Name                string                   `json:"name"`
+	Input               jx.Raw                   `json:"input"`
+	ProcessedAt         string                   `json:"processed_at"`
+	EvaluatedPermission OptString                `json:"evaluated_permission"`
+	SessionThreadID     OptString                `json:"session_thread_id"`
+	TurnID              OptNilString             `json:"turn_id"`
+	PermissionRequestID OptString                `json:"permission_request_id"`
+	CreatedAt           OptString                `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *AgentMCPToolUseEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *AgentMCPToolUseEvent) GetType() AgentMCPToolUseEventType {
+	return s.Type
+}
+
+// GetMcpServerName returns the value of McpServerName.
+func (s *AgentMCPToolUseEvent) GetMcpServerName() string {
+	return s.McpServerName
+}
+
+// GetName returns the value of Name.
+func (s *AgentMCPToolUseEvent) GetName() string {
+	return s.Name
+}
+
+// GetInput returns the value of Input.
+func (s *AgentMCPToolUseEvent) GetInput() jx.Raw {
+	return s.Input
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *AgentMCPToolUseEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetEvaluatedPermission returns the value of EvaluatedPermission.
+func (s *AgentMCPToolUseEvent) GetEvaluatedPermission() OptString {
+	return s.EvaluatedPermission
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *AgentMCPToolUseEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *AgentMCPToolUseEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetPermissionRequestID returns the value of PermissionRequestID.
+func (s *AgentMCPToolUseEvent) GetPermissionRequestID() OptString {
+	return s.PermissionRequestID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *AgentMCPToolUseEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *AgentMCPToolUseEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *AgentMCPToolUseEvent) SetType(val AgentMCPToolUseEventType) {
+	s.Type = val
+}
+
+// SetMcpServerName sets the value of McpServerName.
+func (s *AgentMCPToolUseEvent) SetMcpServerName(val string) {
+	s.McpServerName = val
+}
+
+// SetName sets the value of Name.
+func (s *AgentMCPToolUseEvent) SetName(val string) {
+	s.Name = val
+}
+
+// SetInput sets the value of Input.
+func (s *AgentMCPToolUseEvent) SetInput(val jx.Raw) {
+	s.Input = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *AgentMCPToolUseEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetEvaluatedPermission sets the value of EvaluatedPermission.
+func (s *AgentMCPToolUseEvent) SetEvaluatedPermission(val OptString) {
+	s.EvaluatedPermission = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *AgentMCPToolUseEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *AgentMCPToolUseEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetPermissionRequestID sets the value of PermissionRequestID.
+func (s *AgentMCPToolUseEvent) SetPermissionRequestID(val OptString) {
+	s.PermissionRequestID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *AgentMCPToolUseEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type AgentMCPToolUseEventType string
+
+const (
+	AgentMCPToolUseEventTypeAgentMcpToolUse AgentMCPToolUseEventType = "agent.mcp_tool_use"
+)
+
+// AllValues returns all AgentMCPToolUseEventType values.
+func (AgentMCPToolUseEventType) AllValues() []AgentMCPToolUseEventType {
+	return []AgentMCPToolUseEventType{
+		AgentMCPToolUseEventTypeAgentMcpToolUse,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s AgentMCPToolUseEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case AgentMCPToolUseEventTypeAgentMcpToolUse:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *AgentMCPToolUseEventType) UnmarshalText(data []byte) error {
+	switch AgentMCPToolUseEventType(data) {
+	case AgentMCPToolUseEventTypeAgentMcpToolUse:
+		*s = AgentMCPToolUseEventTypeAgentMcpToolUse
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/AgentMessageEvent
+type AgentMessageEvent struct {
+	ID              string                   `json:"id"`
+	Type            AgentMessageEventType    `json:"type"`
+	Content         []ManagedAgentsTextBlock `json:"content"`
+	ProcessedAt     string                   `json:"processed_at"`
+	SessionThreadID OptString                `json:"session_thread_id"`
+	TurnID          OptNilString             `json:"turn_id"`
+	CreatedAt       OptString                `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *AgentMessageEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *AgentMessageEvent) GetType() AgentMessageEventType {
+	return s.Type
+}
+
+// GetContent returns the value of Content.
+func (s *AgentMessageEvent) GetContent() []ManagedAgentsTextBlock {
+	return s.Content
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *AgentMessageEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *AgentMessageEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *AgentMessageEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *AgentMessageEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *AgentMessageEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *AgentMessageEvent) SetType(val AgentMessageEventType) {
+	s.Type = val
+}
+
+// SetContent sets the value of Content.
+func (s *AgentMessageEvent) SetContent(val []ManagedAgentsTextBlock) {
+	s.Content = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *AgentMessageEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *AgentMessageEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *AgentMessageEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *AgentMessageEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type AgentMessageEventType string
+
+const (
+	AgentMessageEventTypeAgentMessage AgentMessageEventType = "agent.message"
+)
+
+// AllValues returns all AgentMessageEventType values.
+func (AgentMessageEventType) AllValues() []AgentMessageEventType {
+	return []AgentMessageEventType{
+		AgentMessageEventTypeAgentMessage,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s AgentMessageEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case AgentMessageEventTypeAgentMessage:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *AgentMessageEventType) UnmarshalText(data []byte) error {
+	switch AgentMessageEventType(data) {
+	case AgentMessageEventTypeAgentMessage:
+		*s = AgentMessageEventTypeAgentMessage
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 // Agent 引用（对象形态）：`type: "agent"` 或 `"agent_with_overrides"`。
@@ -342,6 +946,954 @@ func (s *AgentRefToolsItem) init() AgentRefToolsItem {
 		*s = m
 	}
 	return m
+}
+
+// Ref: #/components/schemas/AgentThinkingEvent
+type AgentThinkingEvent struct {
+	ID              string                   `json:"id"`
+	Type            AgentThinkingEventType   `json:"type"`
+	Content         []ManagedAgentsTextBlock `json:"content"`
+	ProcessedAt     string                   `json:"processed_at"`
+	SessionThreadID OptString                `json:"session_thread_id"`
+	TurnID          OptNilString             `json:"turn_id"`
+	CreatedAt       OptString                `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *AgentThinkingEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *AgentThinkingEvent) GetType() AgentThinkingEventType {
+	return s.Type
+}
+
+// GetContent returns the value of Content.
+func (s *AgentThinkingEvent) GetContent() []ManagedAgentsTextBlock {
+	return s.Content
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *AgentThinkingEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *AgentThinkingEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *AgentThinkingEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *AgentThinkingEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *AgentThinkingEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *AgentThinkingEvent) SetType(val AgentThinkingEventType) {
+	s.Type = val
+}
+
+// SetContent sets the value of Content.
+func (s *AgentThinkingEvent) SetContent(val []ManagedAgentsTextBlock) {
+	s.Content = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *AgentThinkingEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *AgentThinkingEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *AgentThinkingEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *AgentThinkingEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type AgentThinkingEventType string
+
+const (
+	AgentThinkingEventTypeAgentThinking AgentThinkingEventType = "agent.thinking"
+)
+
+// AllValues returns all AgentThinkingEventType values.
+func (AgentThinkingEventType) AllValues() []AgentThinkingEventType {
+	return []AgentThinkingEventType{
+		AgentThinkingEventTypeAgentThinking,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s AgentThinkingEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case AgentThinkingEventTypeAgentThinking:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *AgentThinkingEventType) UnmarshalText(data []byte) error {
+	switch AgentThinkingEventType(data) {
+	case AgentThinkingEventTypeAgentThinking:
+		*s = AgentThinkingEventTypeAgentThinking
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/AgentThreadContextCompactedEvent
+type AgentThreadContextCompactedEvent struct {
+	ID              string                               `json:"id"`
+	Type            AgentThreadContextCompactedEventType `json:"type"`
+	ProcessedAt     string                               `json:"processed_at"`
+	SessionThreadID OptString                            `json:"session_thread_id"`
+	TurnID          OptNilString                         `json:"turn_id"`
+	CreatedAt       OptString                            `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *AgentThreadContextCompactedEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *AgentThreadContextCompactedEvent) GetType() AgentThreadContextCompactedEventType {
+	return s.Type
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *AgentThreadContextCompactedEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *AgentThreadContextCompactedEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *AgentThreadContextCompactedEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *AgentThreadContextCompactedEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *AgentThreadContextCompactedEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *AgentThreadContextCompactedEvent) SetType(val AgentThreadContextCompactedEventType) {
+	s.Type = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *AgentThreadContextCompactedEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *AgentThreadContextCompactedEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *AgentThreadContextCompactedEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *AgentThreadContextCompactedEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type AgentThreadContextCompactedEventType string
+
+const (
+	AgentThreadContextCompactedEventTypeAgentThreadContextCompacted AgentThreadContextCompactedEventType = "agent.thread_context_compacted"
+)
+
+// AllValues returns all AgentThreadContextCompactedEventType values.
+func (AgentThreadContextCompactedEventType) AllValues() []AgentThreadContextCompactedEventType {
+	return []AgentThreadContextCompactedEventType{
+		AgentThreadContextCompactedEventTypeAgentThreadContextCompacted,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s AgentThreadContextCompactedEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case AgentThreadContextCompactedEventTypeAgentThreadContextCompacted:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *AgentThreadContextCompactedEventType) UnmarshalText(data []byte) error {
+	switch AgentThreadContextCompactedEventType(data) {
+	case AgentThreadContextCompactedEventTypeAgentThreadContextCompacted:
+		*s = AgentThreadContextCompactedEventTypeAgentThreadContextCompacted
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/AgentThreadMessageReceivedEvent
+type AgentThreadMessageReceivedEvent struct {
+	ID                  string                                   `json:"id"`
+	Type                AgentThreadMessageReceivedEventType      `json:"type"`
+	Content             []OutputManagedAgentsMessageContentBlock `json:"content"`
+	FromSessionThreadID string                                   `json:"from_session_thread_id"`
+	ProcessedAt         string                                   `json:"processed_at"`
+	FromAgentName       OptString                                `json:"from_agent_name"`
+	SessionThreadID     OptString                                `json:"session_thread_id"`
+	TurnID              OptNilString                             `json:"turn_id"`
+	CreatedAt           OptString                                `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *AgentThreadMessageReceivedEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *AgentThreadMessageReceivedEvent) GetType() AgentThreadMessageReceivedEventType {
+	return s.Type
+}
+
+// GetContent returns the value of Content.
+func (s *AgentThreadMessageReceivedEvent) GetContent() []OutputManagedAgentsMessageContentBlock {
+	return s.Content
+}
+
+// GetFromSessionThreadID returns the value of FromSessionThreadID.
+func (s *AgentThreadMessageReceivedEvent) GetFromSessionThreadID() string {
+	return s.FromSessionThreadID
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *AgentThreadMessageReceivedEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetFromAgentName returns the value of FromAgentName.
+func (s *AgentThreadMessageReceivedEvent) GetFromAgentName() OptString {
+	return s.FromAgentName
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *AgentThreadMessageReceivedEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *AgentThreadMessageReceivedEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *AgentThreadMessageReceivedEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *AgentThreadMessageReceivedEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *AgentThreadMessageReceivedEvent) SetType(val AgentThreadMessageReceivedEventType) {
+	s.Type = val
+}
+
+// SetContent sets the value of Content.
+func (s *AgentThreadMessageReceivedEvent) SetContent(val []OutputManagedAgentsMessageContentBlock) {
+	s.Content = val
+}
+
+// SetFromSessionThreadID sets the value of FromSessionThreadID.
+func (s *AgentThreadMessageReceivedEvent) SetFromSessionThreadID(val string) {
+	s.FromSessionThreadID = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *AgentThreadMessageReceivedEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetFromAgentName sets the value of FromAgentName.
+func (s *AgentThreadMessageReceivedEvent) SetFromAgentName(val OptString) {
+	s.FromAgentName = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *AgentThreadMessageReceivedEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *AgentThreadMessageReceivedEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *AgentThreadMessageReceivedEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type AgentThreadMessageReceivedEventType string
+
+const (
+	AgentThreadMessageReceivedEventTypeAgentThreadMessageReceived AgentThreadMessageReceivedEventType = "agent.thread_message_received"
+)
+
+// AllValues returns all AgentThreadMessageReceivedEventType values.
+func (AgentThreadMessageReceivedEventType) AllValues() []AgentThreadMessageReceivedEventType {
+	return []AgentThreadMessageReceivedEventType{
+		AgentThreadMessageReceivedEventTypeAgentThreadMessageReceived,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s AgentThreadMessageReceivedEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case AgentThreadMessageReceivedEventTypeAgentThreadMessageReceived:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *AgentThreadMessageReceivedEventType) UnmarshalText(data []byte) error {
+	switch AgentThreadMessageReceivedEventType(data) {
+	case AgentThreadMessageReceivedEventTypeAgentThreadMessageReceived:
+		*s = AgentThreadMessageReceivedEventTypeAgentThreadMessageReceived
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/AgentThreadMessageSentEvent
+type AgentThreadMessageSentEvent struct {
+	ID                string                                   `json:"id"`
+	Type              AgentThreadMessageSentEventType          `json:"type"`
+	Content           []OutputManagedAgentsMessageContentBlock `json:"content"`
+	ToSessionThreadID string                                   `json:"to_session_thread_id"`
+	ProcessedAt       string                                   `json:"processed_at"`
+	ToAgentName       OptString                                `json:"to_agent_name"`
+	SessionThreadID   OptString                                `json:"session_thread_id"`
+	TurnID            OptNilString                             `json:"turn_id"`
+	CreatedAt         OptString                                `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *AgentThreadMessageSentEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *AgentThreadMessageSentEvent) GetType() AgentThreadMessageSentEventType {
+	return s.Type
+}
+
+// GetContent returns the value of Content.
+func (s *AgentThreadMessageSentEvent) GetContent() []OutputManagedAgentsMessageContentBlock {
+	return s.Content
+}
+
+// GetToSessionThreadID returns the value of ToSessionThreadID.
+func (s *AgentThreadMessageSentEvent) GetToSessionThreadID() string {
+	return s.ToSessionThreadID
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *AgentThreadMessageSentEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetToAgentName returns the value of ToAgentName.
+func (s *AgentThreadMessageSentEvent) GetToAgentName() OptString {
+	return s.ToAgentName
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *AgentThreadMessageSentEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *AgentThreadMessageSentEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *AgentThreadMessageSentEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *AgentThreadMessageSentEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *AgentThreadMessageSentEvent) SetType(val AgentThreadMessageSentEventType) {
+	s.Type = val
+}
+
+// SetContent sets the value of Content.
+func (s *AgentThreadMessageSentEvent) SetContent(val []OutputManagedAgentsMessageContentBlock) {
+	s.Content = val
+}
+
+// SetToSessionThreadID sets the value of ToSessionThreadID.
+func (s *AgentThreadMessageSentEvent) SetToSessionThreadID(val string) {
+	s.ToSessionThreadID = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *AgentThreadMessageSentEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetToAgentName sets the value of ToAgentName.
+func (s *AgentThreadMessageSentEvent) SetToAgentName(val OptString) {
+	s.ToAgentName = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *AgentThreadMessageSentEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *AgentThreadMessageSentEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *AgentThreadMessageSentEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type AgentThreadMessageSentEventType string
+
+const (
+	AgentThreadMessageSentEventTypeAgentThreadMessageSent AgentThreadMessageSentEventType = "agent.thread_message_sent"
+)
+
+// AllValues returns all AgentThreadMessageSentEventType values.
+func (AgentThreadMessageSentEventType) AllValues() []AgentThreadMessageSentEventType {
+	return []AgentThreadMessageSentEventType{
+		AgentThreadMessageSentEventTypeAgentThreadMessageSent,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s AgentThreadMessageSentEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case AgentThreadMessageSentEventTypeAgentThreadMessageSent:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *AgentThreadMessageSentEventType) UnmarshalText(data []byte) error {
+	switch AgentThreadMessageSentEventType(data) {
+	case AgentThreadMessageSentEventTypeAgentThreadMessageSent:
+		*s = AgentThreadMessageSentEventTypeAgentThreadMessageSent
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/AgentToolAsyncResultEvent
+type AgentToolAsyncResultEvent struct {
+	ID              string                                      `json:"id"`
+	Type            AgentToolAsyncResultEventType               `json:"type"`
+	Name            string                                      `json:"name"`
+	TurnID          string                                      `json:"turn_id"`
+	Content         []OutputManagedAgentsToolResultContentBlock `json:"content"`
+	IsError         bool                                        `json:"is_error"`
+	ProcessedAt     string                                      `json:"processed_at"`
+	ToolUseID       OptString                                   `json:"tool_use_id"`
+	SessionThreadID OptString                                   `json:"session_thread_id"`
+	CreatedAt       OptString                                   `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *AgentToolAsyncResultEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *AgentToolAsyncResultEvent) GetType() AgentToolAsyncResultEventType {
+	return s.Type
+}
+
+// GetName returns the value of Name.
+func (s *AgentToolAsyncResultEvent) GetName() string {
+	return s.Name
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *AgentToolAsyncResultEvent) GetTurnID() string {
+	return s.TurnID
+}
+
+// GetContent returns the value of Content.
+func (s *AgentToolAsyncResultEvent) GetContent() []OutputManagedAgentsToolResultContentBlock {
+	return s.Content
+}
+
+// GetIsError returns the value of IsError.
+func (s *AgentToolAsyncResultEvent) GetIsError() bool {
+	return s.IsError
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *AgentToolAsyncResultEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetToolUseID returns the value of ToolUseID.
+func (s *AgentToolAsyncResultEvent) GetToolUseID() OptString {
+	return s.ToolUseID
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *AgentToolAsyncResultEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *AgentToolAsyncResultEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *AgentToolAsyncResultEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *AgentToolAsyncResultEvent) SetType(val AgentToolAsyncResultEventType) {
+	s.Type = val
+}
+
+// SetName sets the value of Name.
+func (s *AgentToolAsyncResultEvent) SetName(val string) {
+	s.Name = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *AgentToolAsyncResultEvent) SetTurnID(val string) {
+	s.TurnID = val
+}
+
+// SetContent sets the value of Content.
+func (s *AgentToolAsyncResultEvent) SetContent(val []OutputManagedAgentsToolResultContentBlock) {
+	s.Content = val
+}
+
+// SetIsError sets the value of IsError.
+func (s *AgentToolAsyncResultEvent) SetIsError(val bool) {
+	s.IsError = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *AgentToolAsyncResultEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetToolUseID sets the value of ToolUseID.
+func (s *AgentToolAsyncResultEvent) SetToolUseID(val OptString) {
+	s.ToolUseID = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *AgentToolAsyncResultEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *AgentToolAsyncResultEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type AgentToolAsyncResultEventType string
+
+const (
+	AgentToolAsyncResultEventTypeAgentToolAsyncResult AgentToolAsyncResultEventType = "agent.tool_async_result"
+)
+
+// AllValues returns all AgentToolAsyncResultEventType values.
+func (AgentToolAsyncResultEventType) AllValues() []AgentToolAsyncResultEventType {
+	return []AgentToolAsyncResultEventType{
+		AgentToolAsyncResultEventTypeAgentToolAsyncResult,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s AgentToolAsyncResultEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case AgentToolAsyncResultEventTypeAgentToolAsyncResult:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *AgentToolAsyncResultEventType) UnmarshalText(data []byte) error {
+	switch AgentToolAsyncResultEventType(data) {
+	case AgentToolAsyncResultEventTypeAgentToolAsyncResult:
+		*s = AgentToolAsyncResultEventTypeAgentToolAsyncResult
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/AgentToolResultEvent
+type AgentToolResultEvent struct {
+	ID              string                                      `json:"id"`
+	Type            AgentToolResultEventType                    `json:"type"`
+	ToolUseID       string                                      `json:"tool_use_id"`
+	ProcessedAt     string                                      `json:"processed_at"`
+	Content         []OutputManagedAgentsToolResultContentBlock `json:"content"`
+	IsError         OptBool                                     `json:"is_error"`
+	SessionThreadID OptString                                   `json:"session_thread_id"`
+	TurnID          OptNilString                                `json:"turn_id"`
+	Detail          OptToolResultDetail                         `json:"detail"`
+	CreatedAt       OptString                                   `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *AgentToolResultEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *AgentToolResultEvent) GetType() AgentToolResultEventType {
+	return s.Type
+}
+
+// GetToolUseID returns the value of ToolUseID.
+func (s *AgentToolResultEvent) GetToolUseID() string {
+	return s.ToolUseID
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *AgentToolResultEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetContent returns the value of Content.
+func (s *AgentToolResultEvent) GetContent() []OutputManagedAgentsToolResultContentBlock {
+	return s.Content
+}
+
+// GetIsError returns the value of IsError.
+func (s *AgentToolResultEvent) GetIsError() OptBool {
+	return s.IsError
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *AgentToolResultEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *AgentToolResultEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetDetail returns the value of Detail.
+func (s *AgentToolResultEvent) GetDetail() OptToolResultDetail {
+	return s.Detail
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *AgentToolResultEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *AgentToolResultEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *AgentToolResultEvent) SetType(val AgentToolResultEventType) {
+	s.Type = val
+}
+
+// SetToolUseID sets the value of ToolUseID.
+func (s *AgentToolResultEvent) SetToolUseID(val string) {
+	s.ToolUseID = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *AgentToolResultEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetContent sets the value of Content.
+func (s *AgentToolResultEvent) SetContent(val []OutputManagedAgentsToolResultContentBlock) {
+	s.Content = val
+}
+
+// SetIsError sets the value of IsError.
+func (s *AgentToolResultEvent) SetIsError(val OptBool) {
+	s.IsError = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *AgentToolResultEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *AgentToolResultEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetDetail sets the value of Detail.
+func (s *AgentToolResultEvent) SetDetail(val OptToolResultDetail) {
+	s.Detail = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *AgentToolResultEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type AgentToolResultEventType string
+
+const (
+	AgentToolResultEventTypeAgentToolResult AgentToolResultEventType = "agent.tool_result"
+)
+
+// AllValues returns all AgentToolResultEventType values.
+func (AgentToolResultEventType) AllValues() []AgentToolResultEventType {
+	return []AgentToolResultEventType{
+		AgentToolResultEventTypeAgentToolResult,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s AgentToolResultEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case AgentToolResultEventTypeAgentToolResult:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *AgentToolResultEventType) UnmarshalText(data []byte) error {
+	switch AgentToolResultEventType(data) {
+	case AgentToolResultEventTypeAgentToolResult:
+		*s = AgentToolResultEventTypeAgentToolResult
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/AgentToolUseEvent
+type AgentToolUseEvent struct {
+	ID                  string                `json:"id"`
+	Type                AgentToolUseEventType `json:"type"`
+	Name                string                `json:"name"`
+	Input               jx.Raw                `json:"input"`
+	ProcessedAt         string                `json:"processed_at"`
+	EvaluatedPermission OptString             `json:"evaluated_permission"`
+	SessionThreadID     OptString             `json:"session_thread_id"`
+	TurnID              OptNilString          `json:"turn_id"`
+	PermissionRequestID OptString             `json:"permission_request_id"`
+	Detail              OptToolUseDetail      `json:"detail"`
+	CreatedAt           OptString             `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *AgentToolUseEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *AgentToolUseEvent) GetType() AgentToolUseEventType {
+	return s.Type
+}
+
+// GetName returns the value of Name.
+func (s *AgentToolUseEvent) GetName() string {
+	return s.Name
+}
+
+// GetInput returns the value of Input.
+func (s *AgentToolUseEvent) GetInput() jx.Raw {
+	return s.Input
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *AgentToolUseEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetEvaluatedPermission returns the value of EvaluatedPermission.
+func (s *AgentToolUseEvent) GetEvaluatedPermission() OptString {
+	return s.EvaluatedPermission
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *AgentToolUseEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *AgentToolUseEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetPermissionRequestID returns the value of PermissionRequestID.
+func (s *AgentToolUseEvent) GetPermissionRequestID() OptString {
+	return s.PermissionRequestID
+}
+
+// GetDetail returns the value of Detail.
+func (s *AgentToolUseEvent) GetDetail() OptToolUseDetail {
+	return s.Detail
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *AgentToolUseEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *AgentToolUseEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *AgentToolUseEvent) SetType(val AgentToolUseEventType) {
+	s.Type = val
+}
+
+// SetName sets the value of Name.
+func (s *AgentToolUseEvent) SetName(val string) {
+	s.Name = val
+}
+
+// SetInput sets the value of Input.
+func (s *AgentToolUseEvent) SetInput(val jx.Raw) {
+	s.Input = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *AgentToolUseEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetEvaluatedPermission sets the value of EvaluatedPermission.
+func (s *AgentToolUseEvent) SetEvaluatedPermission(val OptString) {
+	s.EvaluatedPermission = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *AgentToolUseEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *AgentToolUseEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetPermissionRequestID sets the value of PermissionRequestID.
+func (s *AgentToolUseEvent) SetPermissionRequestID(val OptString) {
+	s.PermissionRequestID = val
+}
+
+// SetDetail sets the value of Detail.
+func (s *AgentToolUseEvent) SetDetail(val OptToolUseDetail) {
+	s.Detail = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *AgentToolUseEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type AgentToolUseEventType string
+
+const (
+	AgentToolUseEventTypeAgentToolUse AgentToolUseEventType = "agent.tool_use"
+)
+
+// AllValues returns all AgentToolUseEventType values.
+func (AgentToolUseEventType) AllValues() []AgentToolUseEventType {
+	return []AgentToolUseEventType{
+		AgentToolUseEventTypeAgentToolUse,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s AgentToolUseEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case AgentToolUseEventTypeAgentToolUse:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *AgentToolUseEventType) UnmarshalText(data []byte) error {
+	switch AgentToolUseEventType(data) {
+	case AgentToolUseEventTypeAgentToolUse:
+		*s = AgentToolUseEventTypeAgentToolUse
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 // Session upgrade 的目标 Agent 运行配置。
@@ -641,6 +2193,342 @@ func (s *ArkControlErrorsErrorResponse) GetError() ArkControlErrorsErrorDetail {
 // SetError sets the value of Error.
 func (s *ArkControlErrorsErrorResponse) SetError(val ArkControlErrorsErrorDetail) {
 	s.Error = val
+}
+
+// Ref: #/components/schemas/AudioGenerateUsage
+type AudioGenerateUsage struct {
+	Name            string                             `json:"name"`
+	ID              string                             `json:"id"`
+	Requests        int64                              `json:"requests"`
+	DurationMs      int64                              `json:"duration_ms"`
+	Source          OptString                          `json:"source"`
+	FinalDurationMs OptInt64                           `json:"final_duration_ms"`
+	ByTaskType      OptAudioGenerateUsageByTaskType    `json:"by_task_type"`
+	ByTaskSubtype   OptAudioGenerateUsageByTaskSubtype `json:"by_task_subtype"`
+	ReferenceAudios OptInt64                           `json:"reference_audios"`
+	OutputAudios    OptInt64                           `json:"output_audios"`
+	OutputVideos    OptInt64                           `json:"output_videos"`
+	FailedRequests  OptInt64                           `json:"failed_requests"`
+}
+
+// GetName returns the value of Name.
+func (s *AudioGenerateUsage) GetName() string {
+	return s.Name
+}
+
+// GetID returns the value of ID.
+func (s *AudioGenerateUsage) GetID() string {
+	return s.ID
+}
+
+// GetRequests returns the value of Requests.
+func (s *AudioGenerateUsage) GetRequests() int64 {
+	return s.Requests
+}
+
+// GetDurationMs returns the value of DurationMs.
+func (s *AudioGenerateUsage) GetDurationMs() int64 {
+	return s.DurationMs
+}
+
+// GetSource returns the value of Source.
+func (s *AudioGenerateUsage) GetSource() OptString {
+	return s.Source
+}
+
+// GetFinalDurationMs returns the value of FinalDurationMs.
+func (s *AudioGenerateUsage) GetFinalDurationMs() OptInt64 {
+	return s.FinalDurationMs
+}
+
+// GetByTaskType returns the value of ByTaskType.
+func (s *AudioGenerateUsage) GetByTaskType() OptAudioGenerateUsageByTaskType {
+	return s.ByTaskType
+}
+
+// GetByTaskSubtype returns the value of ByTaskSubtype.
+func (s *AudioGenerateUsage) GetByTaskSubtype() OptAudioGenerateUsageByTaskSubtype {
+	return s.ByTaskSubtype
+}
+
+// GetReferenceAudios returns the value of ReferenceAudios.
+func (s *AudioGenerateUsage) GetReferenceAudios() OptInt64 {
+	return s.ReferenceAudios
+}
+
+// GetOutputAudios returns the value of OutputAudios.
+func (s *AudioGenerateUsage) GetOutputAudios() OptInt64 {
+	return s.OutputAudios
+}
+
+// GetOutputVideos returns the value of OutputVideos.
+func (s *AudioGenerateUsage) GetOutputVideos() OptInt64 {
+	return s.OutputVideos
+}
+
+// GetFailedRequests returns the value of FailedRequests.
+func (s *AudioGenerateUsage) GetFailedRequests() OptInt64 {
+	return s.FailedRequests
+}
+
+// SetName sets the value of Name.
+func (s *AudioGenerateUsage) SetName(val string) {
+	s.Name = val
+}
+
+// SetID sets the value of ID.
+func (s *AudioGenerateUsage) SetID(val string) {
+	s.ID = val
+}
+
+// SetRequests sets the value of Requests.
+func (s *AudioGenerateUsage) SetRequests(val int64) {
+	s.Requests = val
+}
+
+// SetDurationMs sets the value of DurationMs.
+func (s *AudioGenerateUsage) SetDurationMs(val int64) {
+	s.DurationMs = val
+}
+
+// SetSource sets the value of Source.
+func (s *AudioGenerateUsage) SetSource(val OptString) {
+	s.Source = val
+}
+
+// SetFinalDurationMs sets the value of FinalDurationMs.
+func (s *AudioGenerateUsage) SetFinalDurationMs(val OptInt64) {
+	s.FinalDurationMs = val
+}
+
+// SetByTaskType sets the value of ByTaskType.
+func (s *AudioGenerateUsage) SetByTaskType(val OptAudioGenerateUsageByTaskType) {
+	s.ByTaskType = val
+}
+
+// SetByTaskSubtype sets the value of ByTaskSubtype.
+func (s *AudioGenerateUsage) SetByTaskSubtype(val OptAudioGenerateUsageByTaskSubtype) {
+	s.ByTaskSubtype = val
+}
+
+// SetReferenceAudios sets the value of ReferenceAudios.
+func (s *AudioGenerateUsage) SetReferenceAudios(val OptInt64) {
+	s.ReferenceAudios = val
+}
+
+// SetOutputAudios sets the value of OutputAudios.
+func (s *AudioGenerateUsage) SetOutputAudios(val OptInt64) {
+	s.OutputAudios = val
+}
+
+// SetOutputVideos sets the value of OutputVideos.
+func (s *AudioGenerateUsage) SetOutputVideos(val OptInt64) {
+	s.OutputVideos = val
+}
+
+// SetFailedRequests sets the value of FailedRequests.
+func (s *AudioGenerateUsage) SetFailedRequests(val OptInt64) {
+	s.FailedRequests = val
+}
+
+type AudioGenerateUsageByTaskSubtype map[string]int64
+
+func (s *AudioGenerateUsageByTaskSubtype) init() AudioGenerateUsageByTaskSubtype {
+	m := *s
+	if m == nil {
+		m = map[string]int64{}
+		*s = m
+	}
+	return m
+}
+
+type AudioGenerateUsageByTaskType map[string]int64
+
+func (s *AudioGenerateUsageByTaskType) init() AudioGenerateUsageByTaskType {
+	m := *s
+	if m == nil {
+		m = map[string]int64{}
+		*s = m
+	}
+	return m
+}
+
+// Ref: #/components/schemas/AudioSource
+type AudioSource struct {
+	OneOf AudioSourceSum
+}
+
+// GetOneOf returns the value of OneOf.
+func (s *AudioSource) GetOneOf() AudioSourceSum {
+	return s.OneOf
+}
+
+// SetOneOf sets the value of OneOf.
+func (s *AudioSource) SetOneOf(val AudioSourceSum) {
+	s.OneOf = val
+}
+
+// AudioSourceSum represents sum type.
+type AudioSourceSum struct {
+	Type              AudioSourceSumType // switch on this field
+	Base64AudioSource Base64AudioSource
+	UrlAudioSource    UrlAudioSource
+	FileAudioSource   FileAudioSource
+}
+
+// AudioSourceSumType is oneOf type of AudioSourceSum.
+type AudioSourceSumType string
+
+// Possible values for AudioSourceSumType.
+const (
+	Base64AudioSourceAudioSourceSum AudioSourceSumType = "base64"
+	UrlAudioSourceAudioSourceSum    AudioSourceSumType = "url"
+	FileAudioSourceAudioSourceSum   AudioSourceSumType = "file"
+)
+
+// IsBase64AudioSource reports whether AudioSourceSum is Base64AudioSource.
+func (s AudioSourceSum) IsBase64AudioSource() bool { return s.Type == Base64AudioSourceAudioSourceSum }
+
+// IsUrlAudioSource reports whether AudioSourceSum is UrlAudioSource.
+func (s AudioSourceSum) IsUrlAudioSource() bool { return s.Type == UrlAudioSourceAudioSourceSum }
+
+// IsFileAudioSource reports whether AudioSourceSum is FileAudioSource.
+func (s AudioSourceSum) IsFileAudioSource() bool { return s.Type == FileAudioSourceAudioSourceSum }
+
+// SetBase64AudioSource sets AudioSourceSum to Base64AudioSource.
+func (s *AudioSourceSum) SetBase64AudioSource(v Base64AudioSource) {
+	s.Type = Base64AudioSourceAudioSourceSum
+	s.Base64AudioSource = v
+}
+
+// GetBase64AudioSource returns Base64AudioSource and true boolean if AudioSourceSum is Base64AudioSource.
+func (s AudioSourceSum) GetBase64AudioSource() (v Base64AudioSource, ok bool) {
+	if !s.IsBase64AudioSource() {
+		return v, false
+	}
+	return s.Base64AudioSource, true
+}
+
+// NewBase64AudioSourceAudioSourceSum returns new AudioSourceSum from Base64AudioSource.
+func NewBase64AudioSourceAudioSourceSum(v Base64AudioSource) AudioSourceSum {
+	var s AudioSourceSum
+	s.SetBase64AudioSource(v)
+	return s
+}
+
+// SetUrlAudioSource sets AudioSourceSum to UrlAudioSource.
+func (s *AudioSourceSum) SetUrlAudioSource(v UrlAudioSource) {
+	s.Type = UrlAudioSourceAudioSourceSum
+	s.UrlAudioSource = v
+}
+
+// GetUrlAudioSource returns UrlAudioSource and true boolean if AudioSourceSum is UrlAudioSource.
+func (s AudioSourceSum) GetUrlAudioSource() (v UrlAudioSource, ok bool) {
+	if !s.IsUrlAudioSource() {
+		return v, false
+	}
+	return s.UrlAudioSource, true
+}
+
+// NewUrlAudioSourceAudioSourceSum returns new AudioSourceSum from UrlAudioSource.
+func NewUrlAudioSourceAudioSourceSum(v UrlAudioSource) AudioSourceSum {
+	var s AudioSourceSum
+	s.SetUrlAudioSource(v)
+	return s
+}
+
+// SetFileAudioSource sets AudioSourceSum to FileAudioSource.
+func (s *AudioSourceSum) SetFileAudioSource(v FileAudioSource) {
+	s.Type = FileAudioSourceAudioSourceSum
+	s.FileAudioSource = v
+}
+
+// GetFileAudioSource returns FileAudioSource and true boolean if AudioSourceSum is FileAudioSource.
+func (s AudioSourceSum) GetFileAudioSource() (v FileAudioSource, ok bool) {
+	if !s.IsFileAudioSource() {
+		return v, false
+	}
+	return s.FileAudioSource, true
+}
+
+// NewFileAudioSourceAudioSourceSum returns new AudioSourceSum from FileAudioSource.
+func NewFileAudioSourceAudioSourceSum(v FileAudioSource) AudioSourceSum {
+	var s AudioSourceSum
+	s.SetFileAudioSource(v)
+	return s
+}
+
+// Ref: #/components/schemas/Base64AudioSource
+type Base64AudioSource struct {
+	Type Base64AudioSourceType `json:"type"`
+	// 服务端解析 MIME 参数并忽略大小写。支持 audio/wav、audio/x-wav、audio/wave 和
+	// audio/mpeg。.
+	MediaType string `json:"media_type"`
+	Data      string `json:"data"`
+}
+
+// GetType returns the value of Type.
+func (s *Base64AudioSource) GetType() Base64AudioSourceType {
+	return s.Type
+}
+
+// GetMediaType returns the value of MediaType.
+func (s *Base64AudioSource) GetMediaType() string {
+	return s.MediaType
+}
+
+// GetData returns the value of Data.
+func (s *Base64AudioSource) GetData() string {
+	return s.Data
+}
+
+// SetType sets the value of Type.
+func (s *Base64AudioSource) SetType(val Base64AudioSourceType) {
+	s.Type = val
+}
+
+// SetMediaType sets the value of MediaType.
+func (s *Base64AudioSource) SetMediaType(val string) {
+	s.MediaType = val
+}
+
+// SetData sets the value of Data.
+func (s *Base64AudioSource) SetData(val string) {
+	s.Data = val
+}
+
+type Base64AudioSourceType string
+
+const (
+	Base64AudioSourceTypeBase64 Base64AudioSourceType = "base64"
+)
+
+// AllValues returns all Base64AudioSourceType values.
+func (Base64AudioSourceType) AllValues() []Base64AudioSourceType {
+	return []Base64AudioSourceType{
+		Base64AudioSourceTypeBase64,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s Base64AudioSourceType) MarshalText() ([]byte, error) {
+	switch s {
+	case Base64AudioSourceTypeBase64:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *Base64AudioSourceType) UnmarshalText(data []byte) error {
+	switch Base64AudioSourceType(data) {
+	case Base64AudioSourceTypeBase64:
+		*s = Base64AudioSourceTypeBase64
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 // 直接以 base64 携带的文档数据。.
@@ -1651,6 +3539,65 @@ func (s *CreateSessionUpgradeRequest) SetInitialEvents(val []ManagedAgentsEventP
 	s.InitialEvents = val
 }
 
+// Ref: #/components/schemas/CreditUsage
+type CreditUsage struct {
+	CalculationID string            `json:"calculation_id"`
+	RuleVersion   string            `json:"rule_version"`
+	TotalCredits  string            `json:"total_credits"`
+	ByType        CreditUsageByType `json:"by_type"`
+}
+
+// GetCalculationID returns the value of CalculationID.
+func (s *CreditUsage) GetCalculationID() string {
+	return s.CalculationID
+}
+
+// GetRuleVersion returns the value of RuleVersion.
+func (s *CreditUsage) GetRuleVersion() string {
+	return s.RuleVersion
+}
+
+// GetTotalCredits returns the value of TotalCredits.
+func (s *CreditUsage) GetTotalCredits() string {
+	return s.TotalCredits
+}
+
+// GetByType returns the value of ByType.
+func (s *CreditUsage) GetByType() CreditUsageByType {
+	return s.ByType
+}
+
+// SetCalculationID sets the value of CalculationID.
+func (s *CreditUsage) SetCalculationID(val string) {
+	s.CalculationID = val
+}
+
+// SetRuleVersion sets the value of RuleVersion.
+func (s *CreditUsage) SetRuleVersion(val string) {
+	s.RuleVersion = val
+}
+
+// SetTotalCredits sets the value of TotalCredits.
+func (s *CreditUsage) SetTotalCredits(val string) {
+	s.TotalCredits = val
+}
+
+// SetByType sets the value of ByType.
+func (s *CreditUsage) SetByType(val CreditUsageByType) {
+	s.ByType = val
+}
+
+type CreditUsageByType map[string]string
+
+func (s *CreditUsageByType) init() CreditUsageByType {
+	m := *s
+	if m == nil {
+		m = map[string]string{}
+		*s = m
+	}
+	return m
+}
+
 // `DELETE /checkpoints/{checkpoint_id}` 响应体。.
 // Ref: #/components/schemas/DeleteSessionCheckpointResponse
 type DeleteSessionCheckpointResponse struct {
@@ -2308,6 +4255,451 @@ func (s *EnvironmentWithUpgradesType) UnmarshalText(data []byte) error {
 	}
 }
 
+// 错误类型可扩展。MCP 错误和凭证错误分别带服务器名称或凭证定位信息。.
+// Ref: #/components/schemas/EventError
+type EventError struct {
+	Type          string           `json:"type"`
+	Message       string           `json:"message"`
+	RetryStatus   EventRetryStatus `json:"retry_status"`
+	Code          OptString        `json:"code"`
+	McpServerName OptString        `json:"mcp_server_name"`
+	VaultID       OptString        `json:"vault_id"`
+	CredentialID  OptString        `json:"credential_id"`
+}
+
+// GetType returns the value of Type.
+func (s *EventError) GetType() string {
+	return s.Type
+}
+
+// GetMessage returns the value of Message.
+func (s *EventError) GetMessage() string {
+	return s.Message
+}
+
+// GetRetryStatus returns the value of RetryStatus.
+func (s *EventError) GetRetryStatus() EventRetryStatus {
+	return s.RetryStatus
+}
+
+// GetCode returns the value of Code.
+func (s *EventError) GetCode() OptString {
+	return s.Code
+}
+
+// GetMcpServerName returns the value of McpServerName.
+func (s *EventError) GetMcpServerName() OptString {
+	return s.McpServerName
+}
+
+// GetVaultID returns the value of VaultID.
+func (s *EventError) GetVaultID() OptString {
+	return s.VaultID
+}
+
+// GetCredentialID returns the value of CredentialID.
+func (s *EventError) GetCredentialID() OptString {
+	return s.CredentialID
+}
+
+// SetType sets the value of Type.
+func (s *EventError) SetType(val string) {
+	s.Type = val
+}
+
+// SetMessage sets the value of Message.
+func (s *EventError) SetMessage(val string) {
+	s.Message = val
+}
+
+// SetRetryStatus sets the value of RetryStatus.
+func (s *EventError) SetRetryStatus(val EventRetryStatus) {
+	s.RetryStatus = val
+}
+
+// SetCode sets the value of Code.
+func (s *EventError) SetCode(val OptString) {
+	s.Code = val
+}
+
+// SetMcpServerName sets the value of McpServerName.
+func (s *EventError) SetMcpServerName(val OptString) {
+	s.McpServerName = val
+}
+
+// SetVaultID sets the value of VaultID.
+func (s *EventError) SetVaultID(val OptString) {
+	s.VaultID = val
+}
+
+// SetCredentialID sets the value of CredentialID.
+func (s *EventError) SetCredentialID(val OptString) {
+	s.CredentialID = val
+}
+
+// Ref: #/components/schemas/EventRetryStatus
+type EventRetryStatus struct {
+	Type string `json:"type"`
+}
+
+// GetType returns the value of Type.
+func (s *EventRetryStatus) GetType() string {
+	return s.Type
+}
+
+// SetType sets the value of Type.
+func (s *EventRetryStatus) SetType(val string) {
+	s.Type = val
+}
+
+// Ref: #/components/schemas/EventServerToolUse
+type EventServerToolUse struct {
+	ImageGenerate         []ImageGenerateUsage      `json:"image_generate"`
+	AudioGenerate         []AudioGenerateUsage      `json:"audio_generate"`
+	LlmAsk                []LLMAskUsage             `json:"llm_ask"`
+	WebFetchRequests      OptInt64                  `json:"web_fetch_requests"`
+	WebSearchRequests     OptInt64                  `json:"web_search_requests"`
+	GeneralSearchRequests OptInt64                  `json:"general_search_requests"`
+	VisualSearchRequests  OptInt64                  `json:"visual_search_requests"`
+	VideoGenerate         []EventVideoGenerateUsage `json:"video_generate"`
+}
+
+// GetImageGenerate returns the value of ImageGenerate.
+func (s *EventServerToolUse) GetImageGenerate() []ImageGenerateUsage {
+	return s.ImageGenerate
+}
+
+// GetAudioGenerate returns the value of AudioGenerate.
+func (s *EventServerToolUse) GetAudioGenerate() []AudioGenerateUsage {
+	return s.AudioGenerate
+}
+
+// GetLlmAsk returns the value of LlmAsk.
+func (s *EventServerToolUse) GetLlmAsk() []LLMAskUsage {
+	return s.LlmAsk
+}
+
+// GetWebFetchRequests returns the value of WebFetchRequests.
+func (s *EventServerToolUse) GetWebFetchRequests() OptInt64 {
+	return s.WebFetchRequests
+}
+
+// GetWebSearchRequests returns the value of WebSearchRequests.
+func (s *EventServerToolUse) GetWebSearchRequests() OptInt64 {
+	return s.WebSearchRequests
+}
+
+// GetGeneralSearchRequests returns the value of GeneralSearchRequests.
+func (s *EventServerToolUse) GetGeneralSearchRequests() OptInt64 {
+	return s.GeneralSearchRequests
+}
+
+// GetVisualSearchRequests returns the value of VisualSearchRequests.
+func (s *EventServerToolUse) GetVisualSearchRequests() OptInt64 {
+	return s.VisualSearchRequests
+}
+
+// GetVideoGenerate returns the value of VideoGenerate.
+func (s *EventServerToolUse) GetVideoGenerate() []EventVideoGenerateUsage {
+	return s.VideoGenerate
+}
+
+// SetImageGenerate sets the value of ImageGenerate.
+func (s *EventServerToolUse) SetImageGenerate(val []ImageGenerateUsage) {
+	s.ImageGenerate = val
+}
+
+// SetAudioGenerate sets the value of AudioGenerate.
+func (s *EventServerToolUse) SetAudioGenerate(val []AudioGenerateUsage) {
+	s.AudioGenerate = val
+}
+
+// SetLlmAsk sets the value of LlmAsk.
+func (s *EventServerToolUse) SetLlmAsk(val []LLMAskUsage) {
+	s.LlmAsk = val
+}
+
+// SetWebFetchRequests sets the value of WebFetchRequests.
+func (s *EventServerToolUse) SetWebFetchRequests(val OptInt64) {
+	s.WebFetchRequests = val
+}
+
+// SetWebSearchRequests sets the value of WebSearchRequests.
+func (s *EventServerToolUse) SetWebSearchRequests(val OptInt64) {
+	s.WebSearchRequests = val
+}
+
+// SetGeneralSearchRequests sets the value of GeneralSearchRequests.
+func (s *EventServerToolUse) SetGeneralSearchRequests(val OptInt64) {
+	s.GeneralSearchRequests = val
+}
+
+// SetVisualSearchRequests sets the value of VisualSearchRequests.
+func (s *EventServerToolUse) SetVisualSearchRequests(val OptInt64) {
+	s.VisualSearchRequests = val
+}
+
+// SetVideoGenerate sets the value of VideoGenerate.
+func (s *EventServerToolUse) SetVideoGenerate(val []EventVideoGenerateUsage) {
+	s.VideoGenerate = val
+}
+
+// Ref: #/components/schemas/EventSessionUsage
+type EventSessionUsage struct {
+	ActiveSeconds        float64               `json:"active_seconds"`
+	CacheCreation        OptCacheCreation      `json:"cache_creation"`
+	CacheReadInputTokens int64                 `json:"cache_read_input_tokens"`
+	InputTokens          int64                 `json:"input_tokens"`
+	OutputTokens         int64                 `json:"output_tokens"`
+	ServerToolUse        OptEventServerToolUse `json:"server_tool_use"`
+	AudioTokens          OptInt64              `json:"audio_tokens"`
+}
+
+// GetActiveSeconds returns the value of ActiveSeconds.
+func (s *EventSessionUsage) GetActiveSeconds() float64 {
+	return s.ActiveSeconds
+}
+
+// GetCacheCreation returns the value of CacheCreation.
+func (s *EventSessionUsage) GetCacheCreation() OptCacheCreation {
+	return s.CacheCreation
+}
+
+// GetCacheReadInputTokens returns the value of CacheReadInputTokens.
+func (s *EventSessionUsage) GetCacheReadInputTokens() int64 {
+	return s.CacheReadInputTokens
+}
+
+// GetInputTokens returns the value of InputTokens.
+func (s *EventSessionUsage) GetInputTokens() int64 {
+	return s.InputTokens
+}
+
+// GetOutputTokens returns the value of OutputTokens.
+func (s *EventSessionUsage) GetOutputTokens() int64 {
+	return s.OutputTokens
+}
+
+// GetServerToolUse returns the value of ServerToolUse.
+func (s *EventSessionUsage) GetServerToolUse() OptEventServerToolUse {
+	return s.ServerToolUse
+}
+
+// GetAudioTokens returns the value of AudioTokens.
+func (s *EventSessionUsage) GetAudioTokens() OptInt64 {
+	return s.AudioTokens
+}
+
+// SetActiveSeconds sets the value of ActiveSeconds.
+func (s *EventSessionUsage) SetActiveSeconds(val float64) {
+	s.ActiveSeconds = val
+}
+
+// SetCacheCreation sets the value of CacheCreation.
+func (s *EventSessionUsage) SetCacheCreation(val OptCacheCreation) {
+	s.CacheCreation = val
+}
+
+// SetCacheReadInputTokens sets the value of CacheReadInputTokens.
+func (s *EventSessionUsage) SetCacheReadInputTokens(val int64) {
+	s.CacheReadInputTokens = val
+}
+
+// SetInputTokens sets the value of InputTokens.
+func (s *EventSessionUsage) SetInputTokens(val int64) {
+	s.InputTokens = val
+}
+
+// SetOutputTokens sets the value of OutputTokens.
+func (s *EventSessionUsage) SetOutputTokens(val int64) {
+	s.OutputTokens = val
+}
+
+// SetServerToolUse sets the value of ServerToolUse.
+func (s *EventSessionUsage) SetServerToolUse(val OptEventServerToolUse) {
+	s.ServerToolUse = val
+}
+
+// SetAudioTokens sets the value of AudioTokens.
+func (s *EventSessionUsage) SetAudioTokens(val OptInt64) {
+	s.AudioTokens = val
+}
+
+// 按模型累计的视频生成用量。.
+// Ref: #/components/schemas/EventVideoGenerateUsage
+type EventVideoGenerateUsage struct {
+	Source            OptString                                   `json:"source"`
+	WithoutInputVideo OptEventVideoGenerateUsageWithoutInputVideo `json:"without_input_video"`
+	WithInputVideo    OptEventVideoGenerateUsageWithInputVideo    `json:"with_input_video"`
+	WebSearchRequests OptInt64                                    `json:"web_search_requests"`
+	Name              string                                      `json:"name"`
+	ID                string                                      `json:"id"`
+	Requests          int64                                       `json:"requests"`
+	Tokens            int64                                       `json:"tokens"`
+}
+
+// GetSource returns the value of Source.
+func (s *EventVideoGenerateUsage) GetSource() OptString {
+	return s.Source
+}
+
+// GetWithoutInputVideo returns the value of WithoutInputVideo.
+func (s *EventVideoGenerateUsage) GetWithoutInputVideo() OptEventVideoGenerateUsageWithoutInputVideo {
+	return s.WithoutInputVideo
+}
+
+// GetWithInputVideo returns the value of WithInputVideo.
+func (s *EventVideoGenerateUsage) GetWithInputVideo() OptEventVideoGenerateUsageWithInputVideo {
+	return s.WithInputVideo
+}
+
+// GetWebSearchRequests returns the value of WebSearchRequests.
+func (s *EventVideoGenerateUsage) GetWebSearchRequests() OptInt64 {
+	return s.WebSearchRequests
+}
+
+// GetName returns the value of Name.
+func (s *EventVideoGenerateUsage) GetName() string {
+	return s.Name
+}
+
+// GetID returns the value of ID.
+func (s *EventVideoGenerateUsage) GetID() string {
+	return s.ID
+}
+
+// GetRequests returns the value of Requests.
+func (s *EventVideoGenerateUsage) GetRequests() int64 {
+	return s.Requests
+}
+
+// GetTokens returns the value of Tokens.
+func (s *EventVideoGenerateUsage) GetTokens() int64 {
+	return s.Tokens
+}
+
+// SetSource sets the value of Source.
+func (s *EventVideoGenerateUsage) SetSource(val OptString) {
+	s.Source = val
+}
+
+// SetWithoutInputVideo sets the value of WithoutInputVideo.
+func (s *EventVideoGenerateUsage) SetWithoutInputVideo(val OptEventVideoGenerateUsageWithoutInputVideo) {
+	s.WithoutInputVideo = val
+}
+
+// SetWithInputVideo sets the value of WithInputVideo.
+func (s *EventVideoGenerateUsage) SetWithInputVideo(val OptEventVideoGenerateUsageWithInputVideo) {
+	s.WithInputVideo = val
+}
+
+// SetWebSearchRequests sets the value of WebSearchRequests.
+func (s *EventVideoGenerateUsage) SetWebSearchRequests(val OptInt64) {
+	s.WebSearchRequests = val
+}
+
+// SetName sets the value of Name.
+func (s *EventVideoGenerateUsage) SetName(val string) {
+	s.Name = val
+}
+
+// SetID sets the value of ID.
+func (s *EventVideoGenerateUsage) SetID(val string) {
+	s.ID = val
+}
+
+// SetRequests sets the value of Requests.
+func (s *EventVideoGenerateUsage) SetRequests(val int64) {
+	s.Requests = val
+}
+
+// SetTokens sets the value of Tokens.
+func (s *EventVideoGenerateUsage) SetTokens(val int64) {
+	s.Tokens = val
+}
+
+type EventVideoGenerateUsageWithInputVideo map[string]int64
+
+func (s *EventVideoGenerateUsageWithInputVideo) init() EventVideoGenerateUsageWithInputVideo {
+	m := *s
+	if m == nil {
+		m = map[string]int64{}
+		*s = m
+	}
+	return m
+}
+
+type EventVideoGenerateUsageWithoutInputVideo map[string]int64
+
+func (s *EventVideoGenerateUsageWithoutInputVideo) init() EventVideoGenerateUsageWithoutInputVideo {
+	m := *s
+	if m == nil {
+		m = map[string]int64{}
+		*s = m
+	}
+	return m
+}
+
+// Ref: #/components/schemas/FileAudioSource
+type FileAudioSource struct {
+	Type   FileAudioSourceType `json:"type"`
+	FileID string              `json:"file_id"`
+}
+
+// GetType returns the value of Type.
+func (s *FileAudioSource) GetType() FileAudioSourceType {
+	return s.Type
+}
+
+// GetFileID returns the value of FileID.
+func (s *FileAudioSource) GetFileID() string {
+	return s.FileID
+}
+
+// SetType sets the value of Type.
+func (s *FileAudioSource) SetType(val FileAudioSourceType) {
+	s.Type = val
+}
+
+// SetFileID sets the value of FileID.
+func (s *FileAudioSource) SetFileID(val string) {
+	s.FileID = val
+}
+
+type FileAudioSourceType string
+
+const (
+	FileAudioSourceTypeFile FileAudioSourceType = "file"
+)
+
+// AllValues returns all FileAudioSourceType values.
+func (FileAudioSourceType) AllValues() []FileAudioSourceType {
+	return []FileAudioSourceType{
+		FileAudioSourceTypeFile,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s FileAudioSourceType) MarshalText() ([]byte, error) {
+	switch s {
+	case FileAudioSourceTypeFile:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *FileAudioSourceType) UnmarshalText(data []byte) error {
+	switch FileAudioSourceType(data) {
+	case FileAudioSourceTypeFile:
+		*s = FileAudioSourceTypeFile
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // 通过 Files API 上传后引用的文档。.
 // Ref: #/components/schemas/FileDocumentSource
 type FileDocumentSource struct {
@@ -2757,6 +5149,327 @@ func (s *GetSessionCheckpointResponse) SetCheckpoint(val SessionCheckpoint) {
 	s.Checkpoint = val
 }
 
+// Ref: #/components/schemas/HookError
+type HookError struct {
+	Code    string `json:"code"`
+	Message string `json:"message"`
+}
+
+// GetCode returns the value of Code.
+func (s *HookError) GetCode() string {
+	return s.Code
+}
+
+// GetMessage returns the value of Message.
+func (s *HookError) GetMessage() string {
+	return s.Message
+}
+
+// SetCode sets the value of Code.
+func (s *HookError) SetCode(val string) {
+	s.Code = val
+}
+
+// SetMessage sets the value of Message.
+func (s *HookError) SetMessage(val string) {
+	s.Message = val
+}
+
+// Ref: #/components/schemas/HookPluginListener
+type HookPluginListener struct {
+	PluginID      string `json:"plugin_id"`
+	PluginVersion string `json:"plugin_version"`
+	FailurePolicy string `json:"failure_policy"`
+}
+
+// GetPluginID returns the value of PluginID.
+func (s *HookPluginListener) GetPluginID() string {
+	return s.PluginID
+}
+
+// GetPluginVersion returns the value of PluginVersion.
+func (s *HookPluginListener) GetPluginVersion() string {
+	return s.PluginVersion
+}
+
+// GetFailurePolicy returns the value of FailurePolicy.
+func (s *HookPluginListener) GetFailurePolicy() string {
+	return s.FailurePolicy
+}
+
+// SetPluginID sets the value of PluginID.
+func (s *HookPluginListener) SetPluginID(val string) {
+	s.PluginID = val
+}
+
+// SetPluginVersion sets the value of PluginVersion.
+func (s *HookPluginListener) SetPluginVersion(val string) {
+	s.PluginVersion = val
+}
+
+// SetFailurePolicy sets the value of FailurePolicy.
+func (s *HookPluginListener) SetFailurePolicy(val string) {
+	s.FailurePolicy = val
+}
+
+// Ref: #/components/schemas/HookPluginResult
+type HookPluginResult struct {
+	PluginID      string       `json:"plugin_id"`
+	PluginVersion string       `json:"plugin_version"`
+	Status        string       `json:"status"`
+	LatencyMs     int64        `json:"latency_ms"`
+	Error         OptHookError `json:"error"`
+}
+
+// GetPluginID returns the value of PluginID.
+func (s *HookPluginResult) GetPluginID() string {
+	return s.PluginID
+}
+
+// GetPluginVersion returns the value of PluginVersion.
+func (s *HookPluginResult) GetPluginVersion() string {
+	return s.PluginVersion
+}
+
+// GetStatus returns the value of Status.
+func (s *HookPluginResult) GetStatus() string {
+	return s.Status
+}
+
+// GetLatencyMs returns the value of LatencyMs.
+func (s *HookPluginResult) GetLatencyMs() int64 {
+	return s.LatencyMs
+}
+
+// GetError returns the value of Error.
+func (s *HookPluginResult) GetError() OptHookError {
+	return s.Error
+}
+
+// SetPluginID sets the value of PluginID.
+func (s *HookPluginResult) SetPluginID(val string) {
+	s.PluginID = val
+}
+
+// SetPluginVersion sets the value of PluginVersion.
+func (s *HookPluginResult) SetPluginVersion(val string) {
+	s.PluginVersion = val
+}
+
+// SetStatus sets the value of Status.
+func (s *HookPluginResult) SetStatus(val string) {
+	s.Status = val
+}
+
+// SetLatencyMs sets the value of LatencyMs.
+func (s *HookPluginResult) SetLatencyMs(val int64) {
+	s.LatencyMs = val
+}
+
+// SetError sets the value of Error.
+func (s *HookPluginResult) SetError(val OptHookError) {
+	s.Error = val
+}
+
+// Ref: #/components/schemas/HookToolUse
+type HookToolUse struct {
+	ToolUseID string `json:"tool_use_id"`
+	Name      string `json:"name"`
+	Input     jx.Raw `json:"input"`
+}
+
+// GetToolUseID returns the value of ToolUseID.
+func (s *HookToolUse) GetToolUseID() string {
+	return s.ToolUseID
+}
+
+// GetName returns the value of Name.
+func (s *HookToolUse) GetName() string {
+	return s.Name
+}
+
+// GetInput returns the value of Input.
+func (s *HookToolUse) GetInput() jx.Raw {
+	return s.Input
+}
+
+// SetToolUseID sets the value of ToolUseID.
+func (s *HookToolUse) SetToolUseID(val string) {
+	s.ToolUseID = val
+}
+
+// SetName sets the value of Name.
+func (s *HookToolUse) SetName(val string) {
+	s.Name = val
+}
+
+// SetInput sets the value of Input.
+func (s *HookToolUse) SetInput(val jx.Raw) {
+	s.Input = val
+}
+
+// Ref: #/components/schemas/ImageGenerateUsage
+type ImageGenerateUsage struct {
+	Name               string                                  `json:"name"`
+	ID                 string                                  `json:"id"`
+	Requests           int64                                   `json:"requests"`
+	Images             int64                                   `json:"images"`
+	Source             OptString                               `json:"source"`
+	GeneratedImages    OptInt64                                `json:"generated_images"`
+	InputImages        OptInt64                                `json:"input_images"`
+	ImageGeneration    OptImageGenerateUsageImageGeneration    `json:"image_generation"`
+	LayerDecomposition OptImageGenerateUsageLayerDecomposition `json:"layer_decomposition"`
+	WebSearchRequests  OptInt64                                `json:"web_search_requests"`
+}
+
+// GetName returns the value of Name.
+func (s *ImageGenerateUsage) GetName() string {
+	return s.Name
+}
+
+// GetID returns the value of ID.
+func (s *ImageGenerateUsage) GetID() string {
+	return s.ID
+}
+
+// GetRequests returns the value of Requests.
+func (s *ImageGenerateUsage) GetRequests() int64 {
+	return s.Requests
+}
+
+// GetImages returns the value of Images.
+func (s *ImageGenerateUsage) GetImages() int64 {
+	return s.Images
+}
+
+// GetSource returns the value of Source.
+func (s *ImageGenerateUsage) GetSource() OptString {
+	return s.Source
+}
+
+// GetGeneratedImages returns the value of GeneratedImages.
+func (s *ImageGenerateUsage) GetGeneratedImages() OptInt64 {
+	return s.GeneratedImages
+}
+
+// GetInputImages returns the value of InputImages.
+func (s *ImageGenerateUsage) GetInputImages() OptInt64 {
+	return s.InputImages
+}
+
+// GetImageGeneration returns the value of ImageGeneration.
+func (s *ImageGenerateUsage) GetImageGeneration() OptImageGenerateUsageImageGeneration {
+	return s.ImageGeneration
+}
+
+// GetLayerDecomposition returns the value of LayerDecomposition.
+func (s *ImageGenerateUsage) GetLayerDecomposition() OptImageGenerateUsageLayerDecomposition {
+	return s.LayerDecomposition
+}
+
+// GetWebSearchRequests returns the value of WebSearchRequests.
+func (s *ImageGenerateUsage) GetWebSearchRequests() OptInt64 {
+	return s.WebSearchRequests
+}
+
+// SetName sets the value of Name.
+func (s *ImageGenerateUsage) SetName(val string) {
+	s.Name = val
+}
+
+// SetID sets the value of ID.
+func (s *ImageGenerateUsage) SetID(val string) {
+	s.ID = val
+}
+
+// SetRequests sets the value of Requests.
+func (s *ImageGenerateUsage) SetRequests(val int64) {
+	s.Requests = val
+}
+
+// SetImages sets the value of Images.
+func (s *ImageGenerateUsage) SetImages(val int64) {
+	s.Images = val
+}
+
+// SetSource sets the value of Source.
+func (s *ImageGenerateUsage) SetSource(val OptString) {
+	s.Source = val
+}
+
+// SetGeneratedImages sets the value of GeneratedImages.
+func (s *ImageGenerateUsage) SetGeneratedImages(val OptInt64) {
+	s.GeneratedImages = val
+}
+
+// SetInputImages sets the value of InputImages.
+func (s *ImageGenerateUsage) SetInputImages(val OptInt64) {
+	s.InputImages = val
+}
+
+// SetImageGeneration sets the value of ImageGeneration.
+func (s *ImageGenerateUsage) SetImageGeneration(val OptImageGenerateUsageImageGeneration) {
+	s.ImageGeneration = val
+}
+
+// SetLayerDecomposition sets the value of LayerDecomposition.
+func (s *ImageGenerateUsage) SetLayerDecomposition(val OptImageGenerateUsageLayerDecomposition) {
+	s.LayerDecomposition = val
+}
+
+// SetWebSearchRequests sets the value of WebSearchRequests.
+func (s *ImageGenerateUsage) SetWebSearchRequests(val OptInt64) {
+	s.WebSearchRequests = val
+}
+
+type ImageGenerateUsageImageGeneration map[string]int64
+
+func (s *ImageGenerateUsageImageGeneration) init() ImageGenerateUsageImageGeneration {
+	m := *s
+	if m == nil {
+		m = map[string]int64{}
+		*s = m
+	}
+	return m
+}
+
+type ImageGenerateUsageLayerDecomposition map[string]int64
+
+func (s *ImageGenerateUsageLayerDecomposition) init() ImageGenerateUsageLayerDecomposition {
+	m := *s
+	if m == nil {
+		m = map[string]int64{}
+		*s = m
+	}
+	return m
+}
+
+// Ref: #/components/schemas/ImageOutputUsage
+type ImageOutputUsage struct {
+	Pixels int64 `json:"pixels"`
+	Count  int64 `json:"count"`
+}
+
+// GetPixels returns the value of Pixels.
+func (s *ImageOutputUsage) GetPixels() int64 {
+	return s.Pixels
+}
+
+// GetCount returns the value of Count.
+func (s *ImageOutputUsage) GetCount() int64 {
+	return s.Count
+}
+
+// SetPixels sets the value of Pixels.
+func (s *ImageOutputUsage) SetPixels(val int64) {
+	s.Pixels = val
+}
+
+// SetCount sets the value of Count.
+func (s *ImageOutputUsage) SetCount(val int64) {
+	s.Count = val
+}
+
 // 图片来源 tagged union：`base64` / `url` / `file`。
 // 用于 ManagedAgentsImageBlock.source。.
 // Ref: #/components/schemas/ImageSource
@@ -2864,6 +5577,43 @@ func NewFileImageSourceImageSourceSum(v FileImageSource) ImageSourceSum {
 	return s
 }
 
+// Ref: #/components/schemas/ImageUsage
+type ImageUsage struct {
+	ModelName   string             `json:"model_name"`
+	InputImages int64              `json:"input_images"`
+	Outputs     []ImageOutputUsage `json:"outputs"`
+}
+
+// GetModelName returns the value of ModelName.
+func (s *ImageUsage) GetModelName() string {
+	return s.ModelName
+}
+
+// GetInputImages returns the value of InputImages.
+func (s *ImageUsage) GetInputImages() int64 {
+	return s.InputImages
+}
+
+// GetOutputs returns the value of Outputs.
+func (s *ImageUsage) GetOutputs() []ImageOutputUsage {
+	return s.Outputs
+}
+
+// SetModelName sets the value of ModelName.
+func (s *ImageUsage) SetModelName(val string) {
+	s.ModelName = val
+}
+
+// SetInputImages sets the value of InputImages.
+func (s *ImageUsage) SetInputImages(val int64) {
+	s.InputImages = val
+}
+
+// SetOutputs sets the value of Outputs.
+func (s *ImageUsage) SetOutputs(val []ImageOutputUsage) {
+	s.Outputs = val
+}
+
 // 初始目标事件必须单独提交。.
 // Ref: #/components/schemas/InitialDefineOutcome
 type InitialDefineOutcome struct {
@@ -2968,6 +5718,1390 @@ func (s *InitialUserMessage) SetContent(val []ManagedAgentsMessageContentBlock) 
 	s.Content = val
 }
 
+// 已知事件的 JSON 载荷。历史记录和 SSE 保留原始数据，未知类型可按 type
+// 分流后自行处理。
+// event_start、event_delta 仅在启用预览的流中出现。.
+// Ref: #/components/schemas/KnownSessionEvent
+type KnownSessionEvent struct {
+	OneOf KnownSessionEventSum
+}
+
+// GetOneOf returns the value of OneOf.
+func (s *KnownSessionEvent) GetOneOf() KnownSessionEventSum {
+	return s.OneOf
+}
+
+// SetOneOf sets the value of OneOf.
+func (s *KnownSessionEvent) SetOneOf(val KnownSessionEventSum) {
+	s.OneOf = val
+}
+
+// KnownSessionEventSum represents sum type.
+type KnownSessionEventSum struct {
+	// Only populated for unknown wire variants; no known member is selected.
+	unknownType                         string
+	unknownJSON                         string
+	Type                                KnownSessionEventSumType // switch on this field
+	UserMessageEvent                    UserMessageEvent
+	UserInterruptEvent                  UserInterruptEvent
+	UserToolConfirmationEvent           UserToolConfirmationEvent
+	UserToolResultEvent                 UserToolResultEvent
+	UserCustomToolResultEvent           UserCustomToolResultEvent
+	UserDefineOutcomeEvent              UserDefineOutcomeEvent
+	AgentMessageEvent                   AgentMessageEvent
+	AgentThinkingEvent                  AgentThinkingEvent
+	AgentToolUseEvent                   AgentToolUseEvent
+	AgentToolResultEvent                AgentToolResultEvent
+	AgentToolAsyncResultEvent           AgentToolAsyncResultEvent
+	AgentCustomToolUseEvent             AgentCustomToolUseEvent
+	AgentMCPToolUseEvent                AgentMCPToolUseEvent
+	AgentMCPToolResultEvent             AgentMCPToolResultEvent
+	AgentThreadMessageReceivedEvent     AgentThreadMessageReceivedEvent
+	AgentThreadMessageSentEvent         AgentThreadMessageSentEvent
+	AgentThreadContextCompactedEvent    AgentThreadContextCompactedEvent
+	SessionErrorEvent                   SessionErrorEvent
+	SessionDeletedEvent                 SessionDeletedEvent
+	SessionUpdatedEvent                 SessionUpdatedEvent
+	SessionThreadCreatedEvent           SessionThreadCreatedEvent
+	SessionStatusRunningEvent           SessionStatusRunningEvent
+	SessionStatusIdleEvent              SessionStatusIdleEvent
+	SessionStatusRescheduledEvent       SessionStatusRescheduledEvent
+	SessionStatusTerminatedEvent        SessionStatusTerminatedEvent
+	SessionThreadStatusRunningEvent     SessionThreadStatusRunningEvent
+	SessionThreadStatusIdleEvent        SessionThreadStatusIdleEvent
+	SessionThreadStatusRescheduledEvent SessionThreadStatusRescheduledEvent
+	SessionThreadStatusTerminatedEvent  SessionThreadStatusTerminatedEvent
+	SpanModelRequestStartEvent          SpanModelRequestStartEvent
+	SpanModelRequestEndEvent            SpanModelRequestEndEvent
+	SpanOutcomeEvaluationStartEvent     SpanOutcomeEvaluationStartEvent
+	SpanOutcomeEvaluationOngoingEvent   SpanOutcomeEvaluationOngoingEvent
+	SpanOutcomeEvaluationEndEvent       SpanOutcomeEvaluationEndEvent
+	SystemMessageEvent                  SystemMessageEvent
+	SessionUsageEvent                   SessionUsageEvent
+	SessionTurnUsageEvent               SessionTurnUsageEvent
+	SpanHookEvent                       SpanHookEvent
+	SpanHookResultEvent                 SpanHookResultEvent
+	SessionInputAssignedEvent           SessionInputAssignedEvent
+	SessionStartFrame                   SessionStartFrame
+	SessionDeltaFrame                   SessionDeltaFrame
+}
+
+// GetUnknown returns the discriminator and original JSON for an unknown variant.
+// The bool is false for known variants and zero values. Explicit validation
+// remains strict; selecting a known member makes the fallback inactive.
+func (s KnownSessionEventSum) GetUnknown() (string, string, bool) {
+	if s.Type != "" || s.unknownType == "" {
+		return "", "", false
+	}
+	return s.unknownType, s.unknownJSON, true
+}
+
+// KnownSessionEventSumType is oneOf type of KnownSessionEventSum.
+type KnownSessionEventSumType string
+
+// Possible values for KnownSessionEventSumType.
+const (
+	UserMessageEventKnownSessionEventSum                    KnownSessionEventSumType = "user.message"
+	UserInterruptEventKnownSessionEventSum                  KnownSessionEventSumType = "user.interrupt"
+	UserToolConfirmationEventKnownSessionEventSum           KnownSessionEventSumType = "user.tool_confirmation"
+	UserToolResultEventKnownSessionEventSum                 KnownSessionEventSumType = "user.tool_result"
+	UserCustomToolResultEventKnownSessionEventSum           KnownSessionEventSumType = "user.custom_tool_result"
+	UserDefineOutcomeEventKnownSessionEventSum              KnownSessionEventSumType = "user.define_outcome"
+	AgentMessageEventKnownSessionEventSum                   KnownSessionEventSumType = "agent.message"
+	AgentThinkingEventKnownSessionEventSum                  KnownSessionEventSumType = "agent.thinking"
+	AgentToolUseEventKnownSessionEventSum                   KnownSessionEventSumType = "agent.tool_use"
+	AgentToolResultEventKnownSessionEventSum                KnownSessionEventSumType = "agent.tool_result"
+	AgentToolAsyncResultEventKnownSessionEventSum           KnownSessionEventSumType = "agent.tool_async_result"
+	AgentCustomToolUseEventKnownSessionEventSum             KnownSessionEventSumType = "agent.custom_tool_use"
+	AgentMCPToolUseEventKnownSessionEventSum                KnownSessionEventSumType = "agent.mcp_tool_use"
+	AgentMCPToolResultEventKnownSessionEventSum             KnownSessionEventSumType = "agent.mcp_tool_result"
+	AgentThreadMessageReceivedEventKnownSessionEventSum     KnownSessionEventSumType = "agent.thread_message_received"
+	AgentThreadMessageSentEventKnownSessionEventSum         KnownSessionEventSumType = "agent.thread_message_sent"
+	AgentThreadContextCompactedEventKnownSessionEventSum    KnownSessionEventSumType = "agent.thread_context_compacted"
+	SessionErrorEventKnownSessionEventSum                   KnownSessionEventSumType = "session.error"
+	SessionDeletedEventKnownSessionEventSum                 KnownSessionEventSumType = "session.deleted"
+	SessionUpdatedEventKnownSessionEventSum                 KnownSessionEventSumType = "session.updated"
+	SessionThreadCreatedEventKnownSessionEventSum           KnownSessionEventSumType = "session.thread_created"
+	SessionStatusRunningEventKnownSessionEventSum           KnownSessionEventSumType = "session.status_running"
+	SessionStatusIdleEventKnownSessionEventSum              KnownSessionEventSumType = "session.status_idle"
+	SessionStatusRescheduledEventKnownSessionEventSum       KnownSessionEventSumType = "session.status_rescheduled"
+	SessionStatusTerminatedEventKnownSessionEventSum        KnownSessionEventSumType = "session.status_terminated"
+	SessionThreadStatusRunningEventKnownSessionEventSum     KnownSessionEventSumType = "session.thread_status_running"
+	SessionThreadStatusIdleEventKnownSessionEventSum        KnownSessionEventSumType = "session.thread_status_idle"
+	SessionThreadStatusRescheduledEventKnownSessionEventSum KnownSessionEventSumType = "session.thread_status_rescheduled"
+	SessionThreadStatusTerminatedEventKnownSessionEventSum  KnownSessionEventSumType = "session.thread_status_terminated"
+	SpanModelRequestStartEventKnownSessionEventSum          KnownSessionEventSumType = "span.model_request_start"
+	SpanModelRequestEndEventKnownSessionEventSum            KnownSessionEventSumType = "span.model_request_end"
+	SpanOutcomeEvaluationStartEventKnownSessionEventSum     KnownSessionEventSumType = "span.outcome_evaluation_start"
+	SpanOutcomeEvaluationOngoingEventKnownSessionEventSum   KnownSessionEventSumType = "span.outcome_evaluation_ongoing"
+	SpanOutcomeEvaluationEndEventKnownSessionEventSum       KnownSessionEventSumType = "span.outcome_evaluation_end"
+	SystemMessageEventKnownSessionEventSum                  KnownSessionEventSumType = "system.message"
+	SessionUsageEventKnownSessionEventSum                   KnownSessionEventSumType = "session.usage"
+	SessionTurnUsageEventKnownSessionEventSum               KnownSessionEventSumType = "session.turn_usage"
+	SpanHookEventKnownSessionEventSum                       KnownSessionEventSumType = "span.hook"
+	SpanHookResultEventKnownSessionEventSum                 KnownSessionEventSumType = "span.hook_result"
+	SessionInputAssignedEventKnownSessionEventSum           KnownSessionEventSumType = "session.input_assigned"
+	SessionStartFrameKnownSessionEventSum                   KnownSessionEventSumType = "event_start"
+	SessionDeltaFrameKnownSessionEventSum                   KnownSessionEventSumType = "event_delta"
+)
+
+// IsUserMessageEvent reports whether KnownSessionEventSum is UserMessageEvent.
+func (s KnownSessionEventSum) IsUserMessageEvent() bool {
+	return s.Type == UserMessageEventKnownSessionEventSum
+}
+
+// IsUserInterruptEvent reports whether KnownSessionEventSum is UserInterruptEvent.
+func (s KnownSessionEventSum) IsUserInterruptEvent() bool {
+	return s.Type == UserInterruptEventKnownSessionEventSum
+}
+
+// IsUserToolConfirmationEvent reports whether KnownSessionEventSum is UserToolConfirmationEvent.
+func (s KnownSessionEventSum) IsUserToolConfirmationEvent() bool {
+	return s.Type == UserToolConfirmationEventKnownSessionEventSum
+}
+
+// IsUserToolResultEvent reports whether KnownSessionEventSum is UserToolResultEvent.
+func (s KnownSessionEventSum) IsUserToolResultEvent() bool {
+	return s.Type == UserToolResultEventKnownSessionEventSum
+}
+
+// IsUserCustomToolResultEvent reports whether KnownSessionEventSum is UserCustomToolResultEvent.
+func (s KnownSessionEventSum) IsUserCustomToolResultEvent() bool {
+	return s.Type == UserCustomToolResultEventKnownSessionEventSum
+}
+
+// IsUserDefineOutcomeEvent reports whether KnownSessionEventSum is UserDefineOutcomeEvent.
+func (s KnownSessionEventSum) IsUserDefineOutcomeEvent() bool {
+	return s.Type == UserDefineOutcomeEventKnownSessionEventSum
+}
+
+// IsAgentMessageEvent reports whether KnownSessionEventSum is AgentMessageEvent.
+func (s KnownSessionEventSum) IsAgentMessageEvent() bool {
+	return s.Type == AgentMessageEventKnownSessionEventSum
+}
+
+// IsAgentThinkingEvent reports whether KnownSessionEventSum is AgentThinkingEvent.
+func (s KnownSessionEventSum) IsAgentThinkingEvent() bool {
+	return s.Type == AgentThinkingEventKnownSessionEventSum
+}
+
+// IsAgentToolUseEvent reports whether KnownSessionEventSum is AgentToolUseEvent.
+func (s KnownSessionEventSum) IsAgentToolUseEvent() bool {
+	return s.Type == AgentToolUseEventKnownSessionEventSum
+}
+
+// IsAgentToolResultEvent reports whether KnownSessionEventSum is AgentToolResultEvent.
+func (s KnownSessionEventSum) IsAgentToolResultEvent() bool {
+	return s.Type == AgentToolResultEventKnownSessionEventSum
+}
+
+// IsAgentToolAsyncResultEvent reports whether KnownSessionEventSum is AgentToolAsyncResultEvent.
+func (s KnownSessionEventSum) IsAgentToolAsyncResultEvent() bool {
+	return s.Type == AgentToolAsyncResultEventKnownSessionEventSum
+}
+
+// IsAgentCustomToolUseEvent reports whether KnownSessionEventSum is AgentCustomToolUseEvent.
+func (s KnownSessionEventSum) IsAgentCustomToolUseEvent() bool {
+	return s.Type == AgentCustomToolUseEventKnownSessionEventSum
+}
+
+// IsAgentMCPToolUseEvent reports whether KnownSessionEventSum is AgentMCPToolUseEvent.
+func (s KnownSessionEventSum) IsAgentMCPToolUseEvent() bool {
+	return s.Type == AgentMCPToolUseEventKnownSessionEventSum
+}
+
+// IsAgentMCPToolResultEvent reports whether KnownSessionEventSum is AgentMCPToolResultEvent.
+func (s KnownSessionEventSum) IsAgentMCPToolResultEvent() bool {
+	return s.Type == AgentMCPToolResultEventKnownSessionEventSum
+}
+
+// IsAgentThreadMessageReceivedEvent reports whether KnownSessionEventSum is AgentThreadMessageReceivedEvent.
+func (s KnownSessionEventSum) IsAgentThreadMessageReceivedEvent() bool {
+	return s.Type == AgentThreadMessageReceivedEventKnownSessionEventSum
+}
+
+// IsAgentThreadMessageSentEvent reports whether KnownSessionEventSum is AgentThreadMessageSentEvent.
+func (s KnownSessionEventSum) IsAgentThreadMessageSentEvent() bool {
+	return s.Type == AgentThreadMessageSentEventKnownSessionEventSum
+}
+
+// IsAgentThreadContextCompactedEvent reports whether KnownSessionEventSum is AgentThreadContextCompactedEvent.
+func (s KnownSessionEventSum) IsAgentThreadContextCompactedEvent() bool {
+	return s.Type == AgentThreadContextCompactedEventKnownSessionEventSum
+}
+
+// IsSessionErrorEvent reports whether KnownSessionEventSum is SessionErrorEvent.
+func (s KnownSessionEventSum) IsSessionErrorEvent() bool {
+	return s.Type == SessionErrorEventKnownSessionEventSum
+}
+
+// IsSessionDeletedEvent reports whether KnownSessionEventSum is SessionDeletedEvent.
+func (s KnownSessionEventSum) IsSessionDeletedEvent() bool {
+	return s.Type == SessionDeletedEventKnownSessionEventSum
+}
+
+// IsSessionUpdatedEvent reports whether KnownSessionEventSum is SessionUpdatedEvent.
+func (s KnownSessionEventSum) IsSessionUpdatedEvent() bool {
+	return s.Type == SessionUpdatedEventKnownSessionEventSum
+}
+
+// IsSessionThreadCreatedEvent reports whether KnownSessionEventSum is SessionThreadCreatedEvent.
+func (s KnownSessionEventSum) IsSessionThreadCreatedEvent() bool {
+	return s.Type == SessionThreadCreatedEventKnownSessionEventSum
+}
+
+// IsSessionStatusRunningEvent reports whether KnownSessionEventSum is SessionStatusRunningEvent.
+func (s KnownSessionEventSum) IsSessionStatusRunningEvent() bool {
+	return s.Type == SessionStatusRunningEventKnownSessionEventSum
+}
+
+// IsSessionStatusIdleEvent reports whether KnownSessionEventSum is SessionStatusIdleEvent.
+func (s KnownSessionEventSum) IsSessionStatusIdleEvent() bool {
+	return s.Type == SessionStatusIdleEventKnownSessionEventSum
+}
+
+// IsSessionStatusRescheduledEvent reports whether KnownSessionEventSum is SessionStatusRescheduledEvent.
+func (s KnownSessionEventSum) IsSessionStatusRescheduledEvent() bool {
+	return s.Type == SessionStatusRescheduledEventKnownSessionEventSum
+}
+
+// IsSessionStatusTerminatedEvent reports whether KnownSessionEventSum is SessionStatusTerminatedEvent.
+func (s KnownSessionEventSum) IsSessionStatusTerminatedEvent() bool {
+	return s.Type == SessionStatusTerminatedEventKnownSessionEventSum
+}
+
+// IsSessionThreadStatusRunningEvent reports whether KnownSessionEventSum is SessionThreadStatusRunningEvent.
+func (s KnownSessionEventSum) IsSessionThreadStatusRunningEvent() bool {
+	return s.Type == SessionThreadStatusRunningEventKnownSessionEventSum
+}
+
+// IsSessionThreadStatusIdleEvent reports whether KnownSessionEventSum is SessionThreadStatusIdleEvent.
+func (s KnownSessionEventSum) IsSessionThreadStatusIdleEvent() bool {
+	return s.Type == SessionThreadStatusIdleEventKnownSessionEventSum
+}
+
+// IsSessionThreadStatusRescheduledEvent reports whether KnownSessionEventSum is SessionThreadStatusRescheduledEvent.
+func (s KnownSessionEventSum) IsSessionThreadStatusRescheduledEvent() bool {
+	return s.Type == SessionThreadStatusRescheduledEventKnownSessionEventSum
+}
+
+// IsSessionThreadStatusTerminatedEvent reports whether KnownSessionEventSum is SessionThreadStatusTerminatedEvent.
+func (s KnownSessionEventSum) IsSessionThreadStatusTerminatedEvent() bool {
+	return s.Type == SessionThreadStatusTerminatedEventKnownSessionEventSum
+}
+
+// IsSpanModelRequestStartEvent reports whether KnownSessionEventSum is SpanModelRequestStartEvent.
+func (s KnownSessionEventSum) IsSpanModelRequestStartEvent() bool {
+	return s.Type == SpanModelRequestStartEventKnownSessionEventSum
+}
+
+// IsSpanModelRequestEndEvent reports whether KnownSessionEventSum is SpanModelRequestEndEvent.
+func (s KnownSessionEventSum) IsSpanModelRequestEndEvent() bool {
+	return s.Type == SpanModelRequestEndEventKnownSessionEventSum
+}
+
+// IsSpanOutcomeEvaluationStartEvent reports whether KnownSessionEventSum is SpanOutcomeEvaluationStartEvent.
+func (s KnownSessionEventSum) IsSpanOutcomeEvaluationStartEvent() bool {
+	return s.Type == SpanOutcomeEvaluationStartEventKnownSessionEventSum
+}
+
+// IsSpanOutcomeEvaluationOngoingEvent reports whether KnownSessionEventSum is SpanOutcomeEvaluationOngoingEvent.
+func (s KnownSessionEventSum) IsSpanOutcomeEvaluationOngoingEvent() bool {
+	return s.Type == SpanOutcomeEvaluationOngoingEventKnownSessionEventSum
+}
+
+// IsSpanOutcomeEvaluationEndEvent reports whether KnownSessionEventSum is SpanOutcomeEvaluationEndEvent.
+func (s KnownSessionEventSum) IsSpanOutcomeEvaluationEndEvent() bool {
+	return s.Type == SpanOutcomeEvaluationEndEventKnownSessionEventSum
+}
+
+// IsSystemMessageEvent reports whether KnownSessionEventSum is SystemMessageEvent.
+func (s KnownSessionEventSum) IsSystemMessageEvent() bool {
+	return s.Type == SystemMessageEventKnownSessionEventSum
+}
+
+// IsSessionUsageEvent reports whether KnownSessionEventSum is SessionUsageEvent.
+func (s KnownSessionEventSum) IsSessionUsageEvent() bool {
+	return s.Type == SessionUsageEventKnownSessionEventSum
+}
+
+// IsSessionTurnUsageEvent reports whether KnownSessionEventSum is SessionTurnUsageEvent.
+func (s KnownSessionEventSum) IsSessionTurnUsageEvent() bool {
+	return s.Type == SessionTurnUsageEventKnownSessionEventSum
+}
+
+// IsSpanHookEvent reports whether KnownSessionEventSum is SpanHookEvent.
+func (s KnownSessionEventSum) IsSpanHookEvent() bool {
+	return s.Type == SpanHookEventKnownSessionEventSum
+}
+
+// IsSpanHookResultEvent reports whether KnownSessionEventSum is SpanHookResultEvent.
+func (s KnownSessionEventSum) IsSpanHookResultEvent() bool {
+	return s.Type == SpanHookResultEventKnownSessionEventSum
+}
+
+// IsSessionInputAssignedEvent reports whether KnownSessionEventSum is SessionInputAssignedEvent.
+func (s KnownSessionEventSum) IsSessionInputAssignedEvent() bool {
+	return s.Type == SessionInputAssignedEventKnownSessionEventSum
+}
+
+// IsSessionStartFrame reports whether KnownSessionEventSum is SessionStartFrame.
+func (s KnownSessionEventSum) IsSessionStartFrame() bool {
+	return s.Type == SessionStartFrameKnownSessionEventSum
+}
+
+// IsSessionDeltaFrame reports whether KnownSessionEventSum is SessionDeltaFrame.
+func (s KnownSessionEventSum) IsSessionDeltaFrame() bool {
+	return s.Type == SessionDeltaFrameKnownSessionEventSum
+}
+
+// SetUserMessageEvent sets KnownSessionEventSum to UserMessageEvent.
+func (s *KnownSessionEventSum) SetUserMessageEvent(v UserMessageEvent) {
+	s.Type = UserMessageEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.UserMessageEvent = v
+}
+
+// GetUserMessageEvent returns UserMessageEvent and true boolean if KnownSessionEventSum is UserMessageEvent.
+func (s KnownSessionEventSum) GetUserMessageEvent() (v UserMessageEvent, ok bool) {
+	if !s.IsUserMessageEvent() {
+		return v, false
+	}
+	return s.UserMessageEvent, true
+}
+
+// NewUserMessageEventKnownSessionEventSum returns new KnownSessionEventSum from UserMessageEvent.
+func NewUserMessageEventKnownSessionEventSum(v UserMessageEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetUserMessageEvent(v)
+	return s
+}
+
+// SetUserInterruptEvent sets KnownSessionEventSum to UserInterruptEvent.
+func (s *KnownSessionEventSum) SetUserInterruptEvent(v UserInterruptEvent) {
+	s.Type = UserInterruptEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.UserInterruptEvent = v
+}
+
+// GetUserInterruptEvent returns UserInterruptEvent and true boolean if KnownSessionEventSum is UserInterruptEvent.
+func (s KnownSessionEventSum) GetUserInterruptEvent() (v UserInterruptEvent, ok bool) {
+	if !s.IsUserInterruptEvent() {
+		return v, false
+	}
+	return s.UserInterruptEvent, true
+}
+
+// NewUserInterruptEventKnownSessionEventSum returns new KnownSessionEventSum from UserInterruptEvent.
+func NewUserInterruptEventKnownSessionEventSum(v UserInterruptEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetUserInterruptEvent(v)
+	return s
+}
+
+// SetUserToolConfirmationEvent sets KnownSessionEventSum to UserToolConfirmationEvent.
+func (s *KnownSessionEventSum) SetUserToolConfirmationEvent(v UserToolConfirmationEvent) {
+	s.Type = UserToolConfirmationEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.UserToolConfirmationEvent = v
+}
+
+// GetUserToolConfirmationEvent returns UserToolConfirmationEvent and true boolean if KnownSessionEventSum is UserToolConfirmationEvent.
+func (s KnownSessionEventSum) GetUserToolConfirmationEvent() (v UserToolConfirmationEvent, ok bool) {
+	if !s.IsUserToolConfirmationEvent() {
+		return v, false
+	}
+	return s.UserToolConfirmationEvent, true
+}
+
+// NewUserToolConfirmationEventKnownSessionEventSum returns new KnownSessionEventSum from UserToolConfirmationEvent.
+func NewUserToolConfirmationEventKnownSessionEventSum(v UserToolConfirmationEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetUserToolConfirmationEvent(v)
+	return s
+}
+
+// SetUserToolResultEvent sets KnownSessionEventSum to UserToolResultEvent.
+func (s *KnownSessionEventSum) SetUserToolResultEvent(v UserToolResultEvent) {
+	s.Type = UserToolResultEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.UserToolResultEvent = v
+}
+
+// GetUserToolResultEvent returns UserToolResultEvent and true boolean if KnownSessionEventSum is UserToolResultEvent.
+func (s KnownSessionEventSum) GetUserToolResultEvent() (v UserToolResultEvent, ok bool) {
+	if !s.IsUserToolResultEvent() {
+		return v, false
+	}
+	return s.UserToolResultEvent, true
+}
+
+// NewUserToolResultEventKnownSessionEventSum returns new KnownSessionEventSum from UserToolResultEvent.
+func NewUserToolResultEventKnownSessionEventSum(v UserToolResultEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetUserToolResultEvent(v)
+	return s
+}
+
+// SetUserCustomToolResultEvent sets KnownSessionEventSum to UserCustomToolResultEvent.
+func (s *KnownSessionEventSum) SetUserCustomToolResultEvent(v UserCustomToolResultEvent) {
+	s.Type = UserCustomToolResultEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.UserCustomToolResultEvent = v
+}
+
+// GetUserCustomToolResultEvent returns UserCustomToolResultEvent and true boolean if KnownSessionEventSum is UserCustomToolResultEvent.
+func (s KnownSessionEventSum) GetUserCustomToolResultEvent() (v UserCustomToolResultEvent, ok bool) {
+	if !s.IsUserCustomToolResultEvent() {
+		return v, false
+	}
+	return s.UserCustomToolResultEvent, true
+}
+
+// NewUserCustomToolResultEventKnownSessionEventSum returns new KnownSessionEventSum from UserCustomToolResultEvent.
+func NewUserCustomToolResultEventKnownSessionEventSum(v UserCustomToolResultEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetUserCustomToolResultEvent(v)
+	return s
+}
+
+// SetUserDefineOutcomeEvent sets KnownSessionEventSum to UserDefineOutcomeEvent.
+func (s *KnownSessionEventSum) SetUserDefineOutcomeEvent(v UserDefineOutcomeEvent) {
+	s.Type = UserDefineOutcomeEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.UserDefineOutcomeEvent = v
+}
+
+// GetUserDefineOutcomeEvent returns UserDefineOutcomeEvent and true boolean if KnownSessionEventSum is UserDefineOutcomeEvent.
+func (s KnownSessionEventSum) GetUserDefineOutcomeEvent() (v UserDefineOutcomeEvent, ok bool) {
+	if !s.IsUserDefineOutcomeEvent() {
+		return v, false
+	}
+	return s.UserDefineOutcomeEvent, true
+}
+
+// NewUserDefineOutcomeEventKnownSessionEventSum returns new KnownSessionEventSum from UserDefineOutcomeEvent.
+func NewUserDefineOutcomeEventKnownSessionEventSum(v UserDefineOutcomeEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetUserDefineOutcomeEvent(v)
+	return s
+}
+
+// SetAgentMessageEvent sets KnownSessionEventSum to AgentMessageEvent.
+func (s *KnownSessionEventSum) SetAgentMessageEvent(v AgentMessageEvent) {
+	s.Type = AgentMessageEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.AgentMessageEvent = v
+}
+
+// GetAgentMessageEvent returns AgentMessageEvent and true boolean if KnownSessionEventSum is AgentMessageEvent.
+func (s KnownSessionEventSum) GetAgentMessageEvent() (v AgentMessageEvent, ok bool) {
+	if !s.IsAgentMessageEvent() {
+		return v, false
+	}
+	return s.AgentMessageEvent, true
+}
+
+// NewAgentMessageEventKnownSessionEventSum returns new KnownSessionEventSum from AgentMessageEvent.
+func NewAgentMessageEventKnownSessionEventSum(v AgentMessageEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetAgentMessageEvent(v)
+	return s
+}
+
+// SetAgentThinkingEvent sets KnownSessionEventSum to AgentThinkingEvent.
+func (s *KnownSessionEventSum) SetAgentThinkingEvent(v AgentThinkingEvent) {
+	s.Type = AgentThinkingEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.AgentThinkingEvent = v
+}
+
+// GetAgentThinkingEvent returns AgentThinkingEvent and true boolean if KnownSessionEventSum is AgentThinkingEvent.
+func (s KnownSessionEventSum) GetAgentThinkingEvent() (v AgentThinkingEvent, ok bool) {
+	if !s.IsAgentThinkingEvent() {
+		return v, false
+	}
+	return s.AgentThinkingEvent, true
+}
+
+// NewAgentThinkingEventKnownSessionEventSum returns new KnownSessionEventSum from AgentThinkingEvent.
+func NewAgentThinkingEventKnownSessionEventSum(v AgentThinkingEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetAgentThinkingEvent(v)
+	return s
+}
+
+// SetAgentToolUseEvent sets KnownSessionEventSum to AgentToolUseEvent.
+func (s *KnownSessionEventSum) SetAgentToolUseEvent(v AgentToolUseEvent) {
+	s.Type = AgentToolUseEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.AgentToolUseEvent = v
+}
+
+// GetAgentToolUseEvent returns AgentToolUseEvent and true boolean if KnownSessionEventSum is AgentToolUseEvent.
+func (s KnownSessionEventSum) GetAgentToolUseEvent() (v AgentToolUseEvent, ok bool) {
+	if !s.IsAgentToolUseEvent() {
+		return v, false
+	}
+	return s.AgentToolUseEvent, true
+}
+
+// NewAgentToolUseEventKnownSessionEventSum returns new KnownSessionEventSum from AgentToolUseEvent.
+func NewAgentToolUseEventKnownSessionEventSum(v AgentToolUseEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetAgentToolUseEvent(v)
+	return s
+}
+
+// SetAgentToolResultEvent sets KnownSessionEventSum to AgentToolResultEvent.
+func (s *KnownSessionEventSum) SetAgentToolResultEvent(v AgentToolResultEvent) {
+	s.Type = AgentToolResultEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.AgentToolResultEvent = v
+}
+
+// GetAgentToolResultEvent returns AgentToolResultEvent and true boolean if KnownSessionEventSum is AgentToolResultEvent.
+func (s KnownSessionEventSum) GetAgentToolResultEvent() (v AgentToolResultEvent, ok bool) {
+	if !s.IsAgentToolResultEvent() {
+		return v, false
+	}
+	return s.AgentToolResultEvent, true
+}
+
+// NewAgentToolResultEventKnownSessionEventSum returns new KnownSessionEventSum from AgentToolResultEvent.
+func NewAgentToolResultEventKnownSessionEventSum(v AgentToolResultEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetAgentToolResultEvent(v)
+	return s
+}
+
+// SetAgentToolAsyncResultEvent sets KnownSessionEventSum to AgentToolAsyncResultEvent.
+func (s *KnownSessionEventSum) SetAgentToolAsyncResultEvent(v AgentToolAsyncResultEvent) {
+	s.Type = AgentToolAsyncResultEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.AgentToolAsyncResultEvent = v
+}
+
+// GetAgentToolAsyncResultEvent returns AgentToolAsyncResultEvent and true boolean if KnownSessionEventSum is AgentToolAsyncResultEvent.
+func (s KnownSessionEventSum) GetAgentToolAsyncResultEvent() (v AgentToolAsyncResultEvent, ok bool) {
+	if !s.IsAgentToolAsyncResultEvent() {
+		return v, false
+	}
+	return s.AgentToolAsyncResultEvent, true
+}
+
+// NewAgentToolAsyncResultEventKnownSessionEventSum returns new KnownSessionEventSum from AgentToolAsyncResultEvent.
+func NewAgentToolAsyncResultEventKnownSessionEventSum(v AgentToolAsyncResultEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetAgentToolAsyncResultEvent(v)
+	return s
+}
+
+// SetAgentCustomToolUseEvent sets KnownSessionEventSum to AgentCustomToolUseEvent.
+func (s *KnownSessionEventSum) SetAgentCustomToolUseEvent(v AgentCustomToolUseEvent) {
+	s.Type = AgentCustomToolUseEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.AgentCustomToolUseEvent = v
+}
+
+// GetAgentCustomToolUseEvent returns AgentCustomToolUseEvent and true boolean if KnownSessionEventSum is AgentCustomToolUseEvent.
+func (s KnownSessionEventSum) GetAgentCustomToolUseEvent() (v AgentCustomToolUseEvent, ok bool) {
+	if !s.IsAgentCustomToolUseEvent() {
+		return v, false
+	}
+	return s.AgentCustomToolUseEvent, true
+}
+
+// NewAgentCustomToolUseEventKnownSessionEventSum returns new KnownSessionEventSum from AgentCustomToolUseEvent.
+func NewAgentCustomToolUseEventKnownSessionEventSum(v AgentCustomToolUseEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetAgentCustomToolUseEvent(v)
+	return s
+}
+
+// SetAgentMCPToolUseEvent sets KnownSessionEventSum to AgentMCPToolUseEvent.
+func (s *KnownSessionEventSum) SetAgentMCPToolUseEvent(v AgentMCPToolUseEvent) {
+	s.Type = AgentMCPToolUseEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.AgentMCPToolUseEvent = v
+}
+
+// GetAgentMCPToolUseEvent returns AgentMCPToolUseEvent and true boolean if KnownSessionEventSum is AgentMCPToolUseEvent.
+func (s KnownSessionEventSum) GetAgentMCPToolUseEvent() (v AgentMCPToolUseEvent, ok bool) {
+	if !s.IsAgentMCPToolUseEvent() {
+		return v, false
+	}
+	return s.AgentMCPToolUseEvent, true
+}
+
+// NewAgentMCPToolUseEventKnownSessionEventSum returns new KnownSessionEventSum from AgentMCPToolUseEvent.
+func NewAgentMCPToolUseEventKnownSessionEventSum(v AgentMCPToolUseEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetAgentMCPToolUseEvent(v)
+	return s
+}
+
+// SetAgentMCPToolResultEvent sets KnownSessionEventSum to AgentMCPToolResultEvent.
+func (s *KnownSessionEventSum) SetAgentMCPToolResultEvent(v AgentMCPToolResultEvent) {
+	s.Type = AgentMCPToolResultEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.AgentMCPToolResultEvent = v
+}
+
+// GetAgentMCPToolResultEvent returns AgentMCPToolResultEvent and true boolean if KnownSessionEventSum is AgentMCPToolResultEvent.
+func (s KnownSessionEventSum) GetAgentMCPToolResultEvent() (v AgentMCPToolResultEvent, ok bool) {
+	if !s.IsAgentMCPToolResultEvent() {
+		return v, false
+	}
+	return s.AgentMCPToolResultEvent, true
+}
+
+// NewAgentMCPToolResultEventKnownSessionEventSum returns new KnownSessionEventSum from AgentMCPToolResultEvent.
+func NewAgentMCPToolResultEventKnownSessionEventSum(v AgentMCPToolResultEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetAgentMCPToolResultEvent(v)
+	return s
+}
+
+// SetAgentThreadMessageReceivedEvent sets KnownSessionEventSum to AgentThreadMessageReceivedEvent.
+func (s *KnownSessionEventSum) SetAgentThreadMessageReceivedEvent(v AgentThreadMessageReceivedEvent) {
+	s.Type = AgentThreadMessageReceivedEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.AgentThreadMessageReceivedEvent = v
+}
+
+// GetAgentThreadMessageReceivedEvent returns AgentThreadMessageReceivedEvent and true boolean if KnownSessionEventSum is AgentThreadMessageReceivedEvent.
+func (s KnownSessionEventSum) GetAgentThreadMessageReceivedEvent() (v AgentThreadMessageReceivedEvent, ok bool) {
+	if !s.IsAgentThreadMessageReceivedEvent() {
+		return v, false
+	}
+	return s.AgentThreadMessageReceivedEvent, true
+}
+
+// NewAgentThreadMessageReceivedEventKnownSessionEventSum returns new KnownSessionEventSum from AgentThreadMessageReceivedEvent.
+func NewAgentThreadMessageReceivedEventKnownSessionEventSum(v AgentThreadMessageReceivedEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetAgentThreadMessageReceivedEvent(v)
+	return s
+}
+
+// SetAgentThreadMessageSentEvent sets KnownSessionEventSum to AgentThreadMessageSentEvent.
+func (s *KnownSessionEventSum) SetAgentThreadMessageSentEvent(v AgentThreadMessageSentEvent) {
+	s.Type = AgentThreadMessageSentEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.AgentThreadMessageSentEvent = v
+}
+
+// GetAgentThreadMessageSentEvent returns AgentThreadMessageSentEvent and true boolean if KnownSessionEventSum is AgentThreadMessageSentEvent.
+func (s KnownSessionEventSum) GetAgentThreadMessageSentEvent() (v AgentThreadMessageSentEvent, ok bool) {
+	if !s.IsAgentThreadMessageSentEvent() {
+		return v, false
+	}
+	return s.AgentThreadMessageSentEvent, true
+}
+
+// NewAgentThreadMessageSentEventKnownSessionEventSum returns new KnownSessionEventSum from AgentThreadMessageSentEvent.
+func NewAgentThreadMessageSentEventKnownSessionEventSum(v AgentThreadMessageSentEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetAgentThreadMessageSentEvent(v)
+	return s
+}
+
+// SetAgentThreadContextCompactedEvent sets KnownSessionEventSum to AgentThreadContextCompactedEvent.
+func (s *KnownSessionEventSum) SetAgentThreadContextCompactedEvent(v AgentThreadContextCompactedEvent) {
+	s.Type = AgentThreadContextCompactedEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.AgentThreadContextCompactedEvent = v
+}
+
+// GetAgentThreadContextCompactedEvent returns AgentThreadContextCompactedEvent and true boolean if KnownSessionEventSum is AgentThreadContextCompactedEvent.
+func (s KnownSessionEventSum) GetAgentThreadContextCompactedEvent() (v AgentThreadContextCompactedEvent, ok bool) {
+	if !s.IsAgentThreadContextCompactedEvent() {
+		return v, false
+	}
+	return s.AgentThreadContextCompactedEvent, true
+}
+
+// NewAgentThreadContextCompactedEventKnownSessionEventSum returns new KnownSessionEventSum from AgentThreadContextCompactedEvent.
+func NewAgentThreadContextCompactedEventKnownSessionEventSum(v AgentThreadContextCompactedEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetAgentThreadContextCompactedEvent(v)
+	return s
+}
+
+// SetSessionErrorEvent sets KnownSessionEventSum to SessionErrorEvent.
+func (s *KnownSessionEventSum) SetSessionErrorEvent(v SessionErrorEvent) {
+	s.Type = SessionErrorEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SessionErrorEvent = v
+}
+
+// GetSessionErrorEvent returns SessionErrorEvent and true boolean if KnownSessionEventSum is SessionErrorEvent.
+func (s KnownSessionEventSum) GetSessionErrorEvent() (v SessionErrorEvent, ok bool) {
+	if !s.IsSessionErrorEvent() {
+		return v, false
+	}
+	return s.SessionErrorEvent, true
+}
+
+// NewSessionErrorEventKnownSessionEventSum returns new KnownSessionEventSum from SessionErrorEvent.
+func NewSessionErrorEventKnownSessionEventSum(v SessionErrorEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSessionErrorEvent(v)
+	return s
+}
+
+// SetSessionDeletedEvent sets KnownSessionEventSum to SessionDeletedEvent.
+func (s *KnownSessionEventSum) SetSessionDeletedEvent(v SessionDeletedEvent) {
+	s.Type = SessionDeletedEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SessionDeletedEvent = v
+}
+
+// GetSessionDeletedEvent returns SessionDeletedEvent and true boolean if KnownSessionEventSum is SessionDeletedEvent.
+func (s KnownSessionEventSum) GetSessionDeletedEvent() (v SessionDeletedEvent, ok bool) {
+	if !s.IsSessionDeletedEvent() {
+		return v, false
+	}
+	return s.SessionDeletedEvent, true
+}
+
+// NewSessionDeletedEventKnownSessionEventSum returns new KnownSessionEventSum from SessionDeletedEvent.
+func NewSessionDeletedEventKnownSessionEventSum(v SessionDeletedEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSessionDeletedEvent(v)
+	return s
+}
+
+// SetSessionUpdatedEvent sets KnownSessionEventSum to SessionUpdatedEvent.
+func (s *KnownSessionEventSum) SetSessionUpdatedEvent(v SessionUpdatedEvent) {
+	s.Type = SessionUpdatedEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SessionUpdatedEvent = v
+}
+
+// GetSessionUpdatedEvent returns SessionUpdatedEvent and true boolean if KnownSessionEventSum is SessionUpdatedEvent.
+func (s KnownSessionEventSum) GetSessionUpdatedEvent() (v SessionUpdatedEvent, ok bool) {
+	if !s.IsSessionUpdatedEvent() {
+		return v, false
+	}
+	return s.SessionUpdatedEvent, true
+}
+
+// NewSessionUpdatedEventKnownSessionEventSum returns new KnownSessionEventSum from SessionUpdatedEvent.
+func NewSessionUpdatedEventKnownSessionEventSum(v SessionUpdatedEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSessionUpdatedEvent(v)
+	return s
+}
+
+// SetSessionThreadCreatedEvent sets KnownSessionEventSum to SessionThreadCreatedEvent.
+func (s *KnownSessionEventSum) SetSessionThreadCreatedEvent(v SessionThreadCreatedEvent) {
+	s.Type = SessionThreadCreatedEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SessionThreadCreatedEvent = v
+}
+
+// GetSessionThreadCreatedEvent returns SessionThreadCreatedEvent and true boolean if KnownSessionEventSum is SessionThreadCreatedEvent.
+func (s KnownSessionEventSum) GetSessionThreadCreatedEvent() (v SessionThreadCreatedEvent, ok bool) {
+	if !s.IsSessionThreadCreatedEvent() {
+		return v, false
+	}
+	return s.SessionThreadCreatedEvent, true
+}
+
+// NewSessionThreadCreatedEventKnownSessionEventSum returns new KnownSessionEventSum from SessionThreadCreatedEvent.
+func NewSessionThreadCreatedEventKnownSessionEventSum(v SessionThreadCreatedEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSessionThreadCreatedEvent(v)
+	return s
+}
+
+// SetSessionStatusRunningEvent sets KnownSessionEventSum to SessionStatusRunningEvent.
+func (s *KnownSessionEventSum) SetSessionStatusRunningEvent(v SessionStatusRunningEvent) {
+	s.Type = SessionStatusRunningEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SessionStatusRunningEvent = v
+}
+
+// GetSessionStatusRunningEvent returns SessionStatusRunningEvent and true boolean if KnownSessionEventSum is SessionStatusRunningEvent.
+func (s KnownSessionEventSum) GetSessionStatusRunningEvent() (v SessionStatusRunningEvent, ok bool) {
+	if !s.IsSessionStatusRunningEvent() {
+		return v, false
+	}
+	return s.SessionStatusRunningEvent, true
+}
+
+// NewSessionStatusRunningEventKnownSessionEventSum returns new KnownSessionEventSum from SessionStatusRunningEvent.
+func NewSessionStatusRunningEventKnownSessionEventSum(v SessionStatusRunningEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSessionStatusRunningEvent(v)
+	return s
+}
+
+// SetSessionStatusIdleEvent sets KnownSessionEventSum to SessionStatusIdleEvent.
+func (s *KnownSessionEventSum) SetSessionStatusIdleEvent(v SessionStatusIdleEvent) {
+	s.Type = SessionStatusIdleEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SessionStatusIdleEvent = v
+}
+
+// GetSessionStatusIdleEvent returns SessionStatusIdleEvent and true boolean if KnownSessionEventSum is SessionStatusIdleEvent.
+func (s KnownSessionEventSum) GetSessionStatusIdleEvent() (v SessionStatusIdleEvent, ok bool) {
+	if !s.IsSessionStatusIdleEvent() {
+		return v, false
+	}
+	return s.SessionStatusIdleEvent, true
+}
+
+// NewSessionStatusIdleEventKnownSessionEventSum returns new KnownSessionEventSum from SessionStatusIdleEvent.
+func NewSessionStatusIdleEventKnownSessionEventSum(v SessionStatusIdleEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSessionStatusIdleEvent(v)
+	return s
+}
+
+// SetSessionStatusRescheduledEvent sets KnownSessionEventSum to SessionStatusRescheduledEvent.
+func (s *KnownSessionEventSum) SetSessionStatusRescheduledEvent(v SessionStatusRescheduledEvent) {
+	s.Type = SessionStatusRescheduledEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SessionStatusRescheduledEvent = v
+}
+
+// GetSessionStatusRescheduledEvent returns SessionStatusRescheduledEvent and true boolean if KnownSessionEventSum is SessionStatusRescheduledEvent.
+func (s KnownSessionEventSum) GetSessionStatusRescheduledEvent() (v SessionStatusRescheduledEvent, ok bool) {
+	if !s.IsSessionStatusRescheduledEvent() {
+		return v, false
+	}
+	return s.SessionStatusRescheduledEvent, true
+}
+
+// NewSessionStatusRescheduledEventKnownSessionEventSum returns new KnownSessionEventSum from SessionStatusRescheduledEvent.
+func NewSessionStatusRescheduledEventKnownSessionEventSum(v SessionStatusRescheduledEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSessionStatusRescheduledEvent(v)
+	return s
+}
+
+// SetSessionStatusTerminatedEvent sets KnownSessionEventSum to SessionStatusTerminatedEvent.
+func (s *KnownSessionEventSum) SetSessionStatusTerminatedEvent(v SessionStatusTerminatedEvent) {
+	s.Type = SessionStatusTerminatedEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SessionStatusTerminatedEvent = v
+}
+
+// GetSessionStatusTerminatedEvent returns SessionStatusTerminatedEvent and true boolean if KnownSessionEventSum is SessionStatusTerminatedEvent.
+func (s KnownSessionEventSum) GetSessionStatusTerminatedEvent() (v SessionStatusTerminatedEvent, ok bool) {
+	if !s.IsSessionStatusTerminatedEvent() {
+		return v, false
+	}
+	return s.SessionStatusTerminatedEvent, true
+}
+
+// NewSessionStatusTerminatedEventKnownSessionEventSum returns new KnownSessionEventSum from SessionStatusTerminatedEvent.
+func NewSessionStatusTerminatedEventKnownSessionEventSum(v SessionStatusTerminatedEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSessionStatusTerminatedEvent(v)
+	return s
+}
+
+// SetSessionThreadStatusRunningEvent sets KnownSessionEventSum to SessionThreadStatusRunningEvent.
+func (s *KnownSessionEventSum) SetSessionThreadStatusRunningEvent(v SessionThreadStatusRunningEvent) {
+	s.Type = SessionThreadStatusRunningEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SessionThreadStatusRunningEvent = v
+}
+
+// GetSessionThreadStatusRunningEvent returns SessionThreadStatusRunningEvent and true boolean if KnownSessionEventSum is SessionThreadStatusRunningEvent.
+func (s KnownSessionEventSum) GetSessionThreadStatusRunningEvent() (v SessionThreadStatusRunningEvent, ok bool) {
+	if !s.IsSessionThreadStatusRunningEvent() {
+		return v, false
+	}
+	return s.SessionThreadStatusRunningEvent, true
+}
+
+// NewSessionThreadStatusRunningEventKnownSessionEventSum returns new KnownSessionEventSum from SessionThreadStatusRunningEvent.
+func NewSessionThreadStatusRunningEventKnownSessionEventSum(v SessionThreadStatusRunningEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSessionThreadStatusRunningEvent(v)
+	return s
+}
+
+// SetSessionThreadStatusIdleEvent sets KnownSessionEventSum to SessionThreadStatusIdleEvent.
+func (s *KnownSessionEventSum) SetSessionThreadStatusIdleEvent(v SessionThreadStatusIdleEvent) {
+	s.Type = SessionThreadStatusIdleEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SessionThreadStatusIdleEvent = v
+}
+
+// GetSessionThreadStatusIdleEvent returns SessionThreadStatusIdleEvent and true boolean if KnownSessionEventSum is SessionThreadStatusIdleEvent.
+func (s KnownSessionEventSum) GetSessionThreadStatusIdleEvent() (v SessionThreadStatusIdleEvent, ok bool) {
+	if !s.IsSessionThreadStatusIdleEvent() {
+		return v, false
+	}
+	return s.SessionThreadStatusIdleEvent, true
+}
+
+// NewSessionThreadStatusIdleEventKnownSessionEventSum returns new KnownSessionEventSum from SessionThreadStatusIdleEvent.
+func NewSessionThreadStatusIdleEventKnownSessionEventSum(v SessionThreadStatusIdleEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSessionThreadStatusIdleEvent(v)
+	return s
+}
+
+// SetSessionThreadStatusRescheduledEvent sets KnownSessionEventSum to SessionThreadStatusRescheduledEvent.
+func (s *KnownSessionEventSum) SetSessionThreadStatusRescheduledEvent(v SessionThreadStatusRescheduledEvent) {
+	s.Type = SessionThreadStatusRescheduledEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SessionThreadStatusRescheduledEvent = v
+}
+
+// GetSessionThreadStatusRescheduledEvent returns SessionThreadStatusRescheduledEvent and true boolean if KnownSessionEventSum is SessionThreadStatusRescheduledEvent.
+func (s KnownSessionEventSum) GetSessionThreadStatusRescheduledEvent() (v SessionThreadStatusRescheduledEvent, ok bool) {
+	if !s.IsSessionThreadStatusRescheduledEvent() {
+		return v, false
+	}
+	return s.SessionThreadStatusRescheduledEvent, true
+}
+
+// NewSessionThreadStatusRescheduledEventKnownSessionEventSum returns new KnownSessionEventSum from SessionThreadStatusRescheduledEvent.
+func NewSessionThreadStatusRescheduledEventKnownSessionEventSum(v SessionThreadStatusRescheduledEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSessionThreadStatusRescheduledEvent(v)
+	return s
+}
+
+// SetSessionThreadStatusTerminatedEvent sets KnownSessionEventSum to SessionThreadStatusTerminatedEvent.
+func (s *KnownSessionEventSum) SetSessionThreadStatusTerminatedEvent(v SessionThreadStatusTerminatedEvent) {
+	s.Type = SessionThreadStatusTerminatedEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SessionThreadStatusTerminatedEvent = v
+}
+
+// GetSessionThreadStatusTerminatedEvent returns SessionThreadStatusTerminatedEvent and true boolean if KnownSessionEventSum is SessionThreadStatusTerminatedEvent.
+func (s KnownSessionEventSum) GetSessionThreadStatusTerminatedEvent() (v SessionThreadStatusTerminatedEvent, ok bool) {
+	if !s.IsSessionThreadStatusTerminatedEvent() {
+		return v, false
+	}
+	return s.SessionThreadStatusTerminatedEvent, true
+}
+
+// NewSessionThreadStatusTerminatedEventKnownSessionEventSum returns new KnownSessionEventSum from SessionThreadStatusTerminatedEvent.
+func NewSessionThreadStatusTerminatedEventKnownSessionEventSum(v SessionThreadStatusTerminatedEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSessionThreadStatusTerminatedEvent(v)
+	return s
+}
+
+// SetSpanModelRequestStartEvent sets KnownSessionEventSum to SpanModelRequestStartEvent.
+func (s *KnownSessionEventSum) SetSpanModelRequestStartEvent(v SpanModelRequestStartEvent) {
+	s.Type = SpanModelRequestStartEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SpanModelRequestStartEvent = v
+}
+
+// GetSpanModelRequestStartEvent returns SpanModelRequestStartEvent and true boolean if KnownSessionEventSum is SpanModelRequestStartEvent.
+func (s KnownSessionEventSum) GetSpanModelRequestStartEvent() (v SpanModelRequestStartEvent, ok bool) {
+	if !s.IsSpanModelRequestStartEvent() {
+		return v, false
+	}
+	return s.SpanModelRequestStartEvent, true
+}
+
+// NewSpanModelRequestStartEventKnownSessionEventSum returns new KnownSessionEventSum from SpanModelRequestStartEvent.
+func NewSpanModelRequestStartEventKnownSessionEventSum(v SpanModelRequestStartEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSpanModelRequestStartEvent(v)
+	return s
+}
+
+// SetSpanModelRequestEndEvent sets KnownSessionEventSum to SpanModelRequestEndEvent.
+func (s *KnownSessionEventSum) SetSpanModelRequestEndEvent(v SpanModelRequestEndEvent) {
+	s.Type = SpanModelRequestEndEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SpanModelRequestEndEvent = v
+}
+
+// GetSpanModelRequestEndEvent returns SpanModelRequestEndEvent and true boolean if KnownSessionEventSum is SpanModelRequestEndEvent.
+func (s KnownSessionEventSum) GetSpanModelRequestEndEvent() (v SpanModelRequestEndEvent, ok bool) {
+	if !s.IsSpanModelRequestEndEvent() {
+		return v, false
+	}
+	return s.SpanModelRequestEndEvent, true
+}
+
+// NewSpanModelRequestEndEventKnownSessionEventSum returns new KnownSessionEventSum from SpanModelRequestEndEvent.
+func NewSpanModelRequestEndEventKnownSessionEventSum(v SpanModelRequestEndEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSpanModelRequestEndEvent(v)
+	return s
+}
+
+// SetSpanOutcomeEvaluationStartEvent sets KnownSessionEventSum to SpanOutcomeEvaluationStartEvent.
+func (s *KnownSessionEventSum) SetSpanOutcomeEvaluationStartEvent(v SpanOutcomeEvaluationStartEvent) {
+	s.Type = SpanOutcomeEvaluationStartEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SpanOutcomeEvaluationStartEvent = v
+}
+
+// GetSpanOutcomeEvaluationStartEvent returns SpanOutcomeEvaluationStartEvent and true boolean if KnownSessionEventSum is SpanOutcomeEvaluationStartEvent.
+func (s KnownSessionEventSum) GetSpanOutcomeEvaluationStartEvent() (v SpanOutcomeEvaluationStartEvent, ok bool) {
+	if !s.IsSpanOutcomeEvaluationStartEvent() {
+		return v, false
+	}
+	return s.SpanOutcomeEvaluationStartEvent, true
+}
+
+// NewSpanOutcomeEvaluationStartEventKnownSessionEventSum returns new KnownSessionEventSum from SpanOutcomeEvaluationStartEvent.
+func NewSpanOutcomeEvaluationStartEventKnownSessionEventSum(v SpanOutcomeEvaluationStartEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSpanOutcomeEvaluationStartEvent(v)
+	return s
+}
+
+// SetSpanOutcomeEvaluationOngoingEvent sets KnownSessionEventSum to SpanOutcomeEvaluationOngoingEvent.
+func (s *KnownSessionEventSum) SetSpanOutcomeEvaluationOngoingEvent(v SpanOutcomeEvaluationOngoingEvent) {
+	s.Type = SpanOutcomeEvaluationOngoingEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SpanOutcomeEvaluationOngoingEvent = v
+}
+
+// GetSpanOutcomeEvaluationOngoingEvent returns SpanOutcomeEvaluationOngoingEvent and true boolean if KnownSessionEventSum is SpanOutcomeEvaluationOngoingEvent.
+func (s KnownSessionEventSum) GetSpanOutcomeEvaluationOngoingEvent() (v SpanOutcomeEvaluationOngoingEvent, ok bool) {
+	if !s.IsSpanOutcomeEvaluationOngoingEvent() {
+		return v, false
+	}
+	return s.SpanOutcomeEvaluationOngoingEvent, true
+}
+
+// NewSpanOutcomeEvaluationOngoingEventKnownSessionEventSum returns new KnownSessionEventSum from SpanOutcomeEvaluationOngoingEvent.
+func NewSpanOutcomeEvaluationOngoingEventKnownSessionEventSum(v SpanOutcomeEvaluationOngoingEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSpanOutcomeEvaluationOngoingEvent(v)
+	return s
+}
+
+// SetSpanOutcomeEvaluationEndEvent sets KnownSessionEventSum to SpanOutcomeEvaluationEndEvent.
+func (s *KnownSessionEventSum) SetSpanOutcomeEvaluationEndEvent(v SpanOutcomeEvaluationEndEvent) {
+	s.Type = SpanOutcomeEvaluationEndEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SpanOutcomeEvaluationEndEvent = v
+}
+
+// GetSpanOutcomeEvaluationEndEvent returns SpanOutcomeEvaluationEndEvent and true boolean if KnownSessionEventSum is SpanOutcomeEvaluationEndEvent.
+func (s KnownSessionEventSum) GetSpanOutcomeEvaluationEndEvent() (v SpanOutcomeEvaluationEndEvent, ok bool) {
+	if !s.IsSpanOutcomeEvaluationEndEvent() {
+		return v, false
+	}
+	return s.SpanOutcomeEvaluationEndEvent, true
+}
+
+// NewSpanOutcomeEvaluationEndEventKnownSessionEventSum returns new KnownSessionEventSum from SpanOutcomeEvaluationEndEvent.
+func NewSpanOutcomeEvaluationEndEventKnownSessionEventSum(v SpanOutcomeEvaluationEndEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSpanOutcomeEvaluationEndEvent(v)
+	return s
+}
+
+// SetSystemMessageEvent sets KnownSessionEventSum to SystemMessageEvent.
+func (s *KnownSessionEventSum) SetSystemMessageEvent(v SystemMessageEvent) {
+	s.Type = SystemMessageEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SystemMessageEvent = v
+}
+
+// GetSystemMessageEvent returns SystemMessageEvent and true boolean if KnownSessionEventSum is SystemMessageEvent.
+func (s KnownSessionEventSum) GetSystemMessageEvent() (v SystemMessageEvent, ok bool) {
+	if !s.IsSystemMessageEvent() {
+		return v, false
+	}
+	return s.SystemMessageEvent, true
+}
+
+// NewSystemMessageEventKnownSessionEventSum returns new KnownSessionEventSum from SystemMessageEvent.
+func NewSystemMessageEventKnownSessionEventSum(v SystemMessageEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSystemMessageEvent(v)
+	return s
+}
+
+// SetSessionUsageEvent sets KnownSessionEventSum to SessionUsageEvent.
+func (s *KnownSessionEventSum) SetSessionUsageEvent(v SessionUsageEvent) {
+	s.Type = SessionUsageEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SessionUsageEvent = v
+}
+
+// GetSessionUsageEvent returns SessionUsageEvent and true boolean if KnownSessionEventSum is SessionUsageEvent.
+func (s KnownSessionEventSum) GetSessionUsageEvent() (v SessionUsageEvent, ok bool) {
+	if !s.IsSessionUsageEvent() {
+		return v, false
+	}
+	return s.SessionUsageEvent, true
+}
+
+// NewSessionUsageEventKnownSessionEventSum returns new KnownSessionEventSum from SessionUsageEvent.
+func NewSessionUsageEventKnownSessionEventSum(v SessionUsageEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSessionUsageEvent(v)
+	return s
+}
+
+// SetSessionTurnUsageEvent sets KnownSessionEventSum to SessionTurnUsageEvent.
+func (s *KnownSessionEventSum) SetSessionTurnUsageEvent(v SessionTurnUsageEvent) {
+	s.Type = SessionTurnUsageEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SessionTurnUsageEvent = v
+}
+
+// GetSessionTurnUsageEvent returns SessionTurnUsageEvent and true boolean if KnownSessionEventSum is SessionTurnUsageEvent.
+func (s KnownSessionEventSum) GetSessionTurnUsageEvent() (v SessionTurnUsageEvent, ok bool) {
+	if !s.IsSessionTurnUsageEvent() {
+		return v, false
+	}
+	return s.SessionTurnUsageEvent, true
+}
+
+// NewSessionTurnUsageEventKnownSessionEventSum returns new KnownSessionEventSum from SessionTurnUsageEvent.
+func NewSessionTurnUsageEventKnownSessionEventSum(v SessionTurnUsageEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSessionTurnUsageEvent(v)
+	return s
+}
+
+// SetSpanHookEvent sets KnownSessionEventSum to SpanHookEvent.
+func (s *KnownSessionEventSum) SetSpanHookEvent(v SpanHookEvent) {
+	s.Type = SpanHookEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SpanHookEvent = v
+}
+
+// GetSpanHookEvent returns SpanHookEvent and true boolean if KnownSessionEventSum is SpanHookEvent.
+func (s KnownSessionEventSum) GetSpanHookEvent() (v SpanHookEvent, ok bool) {
+	if !s.IsSpanHookEvent() {
+		return v, false
+	}
+	return s.SpanHookEvent, true
+}
+
+// NewSpanHookEventKnownSessionEventSum returns new KnownSessionEventSum from SpanHookEvent.
+func NewSpanHookEventKnownSessionEventSum(v SpanHookEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSpanHookEvent(v)
+	return s
+}
+
+// SetSpanHookResultEvent sets KnownSessionEventSum to SpanHookResultEvent.
+func (s *KnownSessionEventSum) SetSpanHookResultEvent(v SpanHookResultEvent) {
+	s.Type = SpanHookResultEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SpanHookResultEvent = v
+}
+
+// GetSpanHookResultEvent returns SpanHookResultEvent and true boolean if KnownSessionEventSum is SpanHookResultEvent.
+func (s KnownSessionEventSum) GetSpanHookResultEvent() (v SpanHookResultEvent, ok bool) {
+	if !s.IsSpanHookResultEvent() {
+		return v, false
+	}
+	return s.SpanHookResultEvent, true
+}
+
+// NewSpanHookResultEventKnownSessionEventSum returns new KnownSessionEventSum from SpanHookResultEvent.
+func NewSpanHookResultEventKnownSessionEventSum(v SpanHookResultEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSpanHookResultEvent(v)
+	return s
+}
+
+// SetSessionInputAssignedEvent sets KnownSessionEventSum to SessionInputAssignedEvent.
+func (s *KnownSessionEventSum) SetSessionInputAssignedEvent(v SessionInputAssignedEvent) {
+	s.Type = SessionInputAssignedEventKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SessionInputAssignedEvent = v
+}
+
+// GetSessionInputAssignedEvent returns SessionInputAssignedEvent and true boolean if KnownSessionEventSum is SessionInputAssignedEvent.
+func (s KnownSessionEventSum) GetSessionInputAssignedEvent() (v SessionInputAssignedEvent, ok bool) {
+	if !s.IsSessionInputAssignedEvent() {
+		return v, false
+	}
+	return s.SessionInputAssignedEvent, true
+}
+
+// NewSessionInputAssignedEventKnownSessionEventSum returns new KnownSessionEventSum from SessionInputAssignedEvent.
+func NewSessionInputAssignedEventKnownSessionEventSum(v SessionInputAssignedEvent) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSessionInputAssignedEvent(v)
+	return s
+}
+
+// SetSessionStartFrame sets KnownSessionEventSum to SessionStartFrame.
+func (s *KnownSessionEventSum) SetSessionStartFrame(v SessionStartFrame) {
+	s.Type = SessionStartFrameKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SessionStartFrame = v
+}
+
+// GetSessionStartFrame returns SessionStartFrame and true boolean if KnownSessionEventSum is SessionStartFrame.
+func (s KnownSessionEventSum) GetSessionStartFrame() (v SessionStartFrame, ok bool) {
+	if !s.IsSessionStartFrame() {
+		return v, false
+	}
+	return s.SessionStartFrame, true
+}
+
+// NewSessionStartFrameKnownSessionEventSum returns new KnownSessionEventSum from SessionStartFrame.
+func NewSessionStartFrameKnownSessionEventSum(v SessionStartFrame) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSessionStartFrame(v)
+	return s
+}
+
+// SetSessionDeltaFrame sets KnownSessionEventSum to SessionDeltaFrame.
+func (s *KnownSessionEventSum) SetSessionDeltaFrame(v SessionDeltaFrame) {
+	s.Type = SessionDeltaFrameKnownSessionEventSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.SessionDeltaFrame = v
+}
+
+// GetSessionDeltaFrame returns SessionDeltaFrame and true boolean if KnownSessionEventSum is SessionDeltaFrame.
+func (s KnownSessionEventSum) GetSessionDeltaFrame() (v SessionDeltaFrame, ok bool) {
+	if !s.IsSessionDeltaFrame() {
+		return v, false
+	}
+	return s.SessionDeltaFrame, true
+}
+
+// NewSessionDeltaFrameKnownSessionEventSum returns new KnownSessionEventSum from SessionDeltaFrame.
+func NewSessionDeltaFrameKnownSessionEventSum(v SessionDeltaFrame) KnownSessionEventSum {
+	var s KnownSessionEventSum
+	s.SetSessionDeltaFrame(v)
+	return s
+}
+
+// Ref: #/components/schemas/LLMAskUsage
+type LLMAskUsage struct {
+	Name         string    `json:"name"`
+	ID           string    `json:"id"`
+	Requests     int64     `json:"requests"`
+	InputTokens  int64     `json:"input_tokens"`
+	OutputTokens int64     `json:"output_tokens"`
+	TotalTokens  int64     `json:"total_tokens"`
+	Source       OptString `json:"source"`
+}
+
+// GetName returns the value of Name.
+func (s *LLMAskUsage) GetName() string {
+	return s.Name
+}
+
+// GetID returns the value of ID.
+func (s *LLMAskUsage) GetID() string {
+	return s.ID
+}
+
+// GetRequests returns the value of Requests.
+func (s *LLMAskUsage) GetRequests() int64 {
+	return s.Requests
+}
+
+// GetInputTokens returns the value of InputTokens.
+func (s *LLMAskUsage) GetInputTokens() int64 {
+	return s.InputTokens
+}
+
+// GetOutputTokens returns the value of OutputTokens.
+func (s *LLMAskUsage) GetOutputTokens() int64 {
+	return s.OutputTokens
+}
+
+// GetTotalTokens returns the value of TotalTokens.
+func (s *LLMAskUsage) GetTotalTokens() int64 {
+	return s.TotalTokens
+}
+
+// GetSource returns the value of Source.
+func (s *LLMAskUsage) GetSource() OptString {
+	return s.Source
+}
+
+// SetName sets the value of Name.
+func (s *LLMAskUsage) SetName(val string) {
+	s.Name = val
+}
+
+// SetID sets the value of ID.
+func (s *LLMAskUsage) SetID(val string) {
+	s.ID = val
+}
+
+// SetRequests sets the value of Requests.
+func (s *LLMAskUsage) SetRequests(val int64) {
+	s.Requests = val
+}
+
+// SetInputTokens sets the value of InputTokens.
+func (s *LLMAskUsage) SetInputTokens(val int64) {
+	s.InputTokens = val
+}
+
+// SetOutputTokens sets the value of OutputTokens.
+func (s *LLMAskUsage) SetOutputTokens(val int64) {
+	s.OutputTokens = val
+}
+
+// SetTotalTokens sets the value of TotalTokens.
+func (s *LLMAskUsage) SetTotalTokens(val int64) {
+	s.TotalTokens = val
+}
+
+// SetSource sets the value of Source.
+func (s *LLMAskUsage) SetSource(val OptString) {
+	s.Source = val
+}
+
 // `GET /checkpoints` 响应体。.
 // Ref: #/components/schemas/ListSessionCheckpointsResponse
 type ListSessionCheckpointsResponse struct {
@@ -2997,12 +7131,9 @@ func (s *ListSessionCheckpointsResponse) SetNextPage(val OptString) {
 	s.NextPage = val
 }
 
-// ListSessionEvents wire response. The `data` field carries the raw
-// SessionEvent union (30+ variants: agent.* / session.* / span.* /
-// user.* echoes); the Go SDK dispatches each item into a concrete
-// ManagedAgentsSessionEvent typed variant on the client side. This
-// model is the internal wire shape — SDKs expose a friendlier struct
-// with a typed Events slice.
+// 历史事件保留原始 JSON。已知类型可按 KnownSessionEvent
+// 解码，未知类型由调用方按需处理。
+// event_start 和 event_delta 只出现在 SSE 流中。.
 // Ref: #/components/schemas/ListSessionEventsResponseWire
 type ListSessionEventsResponseWire struct {
 	// 本页事件（原始 wire JSON）。.
@@ -3184,6 +7315,66 @@ func (s *ListSessionsResponse) SetNextPage(val OptString) {
 
 func (*ListSessionsResponse) sessionsListRes() {}
 
+// Ref: #/components/schemas/ManagedAgentsAudioBlock
+type ManagedAgentsAudioBlock struct {
+	Type   ManagedAgentsAudioBlockType `json:"type"`
+	Source AudioSource                 `json:"source"`
+}
+
+// GetType returns the value of Type.
+func (s *ManagedAgentsAudioBlock) GetType() ManagedAgentsAudioBlockType {
+	return s.Type
+}
+
+// GetSource returns the value of Source.
+func (s *ManagedAgentsAudioBlock) GetSource() AudioSource {
+	return s.Source
+}
+
+// SetType sets the value of Type.
+func (s *ManagedAgentsAudioBlock) SetType(val ManagedAgentsAudioBlockType) {
+	s.Type = val
+}
+
+// SetSource sets the value of Source.
+func (s *ManagedAgentsAudioBlock) SetSource(val AudioSource) {
+	s.Source = val
+}
+
+type ManagedAgentsAudioBlockType string
+
+const (
+	ManagedAgentsAudioBlockTypeAudio ManagedAgentsAudioBlockType = "audio"
+)
+
+// AllValues returns all ManagedAgentsAudioBlockType values.
+func (ManagedAgentsAudioBlockType) AllValues() []ManagedAgentsAudioBlockType {
+	return []ManagedAgentsAudioBlockType{
+		ManagedAgentsAudioBlockTypeAudio,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s ManagedAgentsAudioBlockType) MarshalText() ([]byte, error) {
+	switch s {
+	case ManagedAgentsAudioBlockTypeAudio:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *ManagedAgentsAudioBlockType) UnmarshalText(data []byte) error {
+	switch ManagedAgentsAudioBlockType(data) {
+	case ManagedAgentsAudioBlockTypeAudio:
+		*s = ManagedAgentsAudioBlockTypeAudio
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // 文档块。.
 // Ref: #/components/schemas/ManagedAgentsDocumentBlock
 type ManagedAgentsDocumentBlock struct {
@@ -3270,8 +7461,8 @@ func (s *ManagedAgentsDocumentBlockType) UnmarshalText(data []byte) error {
 	}
 }
 
-// 客户端可提交的 7 种事件 tagged union（discriminator = `type`）。
-// SDK marshal 变体时自动注入 `"type": "<value>"`，调用方不必手填该字段。
+// 客户端可提交的 8 种事件 tagged union（discriminator = `type`）。
+// type 使用各变体的完整事件名。
 // 变体名的 `.` 通过反引号 escape，但 discriminator 值就是原始形态
 // （如 `"user.message"`）。.
 // Ref: #/components/schemas/ManagedAgentsEventParams
@@ -3295,6 +7486,7 @@ type ManagedAgentsEventParamsSum struct {
 	ManagedAgentsUserMessageEventParams          ManagedAgentsUserMessageEventParams
 	ManagedAgentsSystemMessageEventParams        ManagedAgentsSystemMessageEventParams
 	ManagedAgentsUserInterruptEventParams        ManagedAgentsUserInterruptEventParams
+	SpanHookResultParams                         SpanHookResultParams
 	ManagedAgentsUserToolConfirmationEventParams ManagedAgentsUserToolConfirmationEventParams
 	ManagedAgentsUserToolResultEventParams       ManagedAgentsUserToolResultEventParams
 	ManagedAgentsUserCustomToolResultEventParams ManagedAgentsUserCustomToolResultEventParams
@@ -3309,6 +7501,7 @@ const (
 	ManagedAgentsUserMessageEventParamsManagedAgentsEventParamsSum          ManagedAgentsEventParamsSumType = "user.message"
 	ManagedAgentsSystemMessageEventParamsManagedAgentsEventParamsSum        ManagedAgentsEventParamsSumType = "system.message"
 	ManagedAgentsUserInterruptEventParamsManagedAgentsEventParamsSum        ManagedAgentsEventParamsSumType = "user.interrupt"
+	SpanHookResultParamsManagedAgentsEventParamsSum                         ManagedAgentsEventParamsSumType = "span.hook_result"
 	ManagedAgentsUserToolConfirmationEventParamsManagedAgentsEventParamsSum ManagedAgentsEventParamsSumType = "user.tool_confirmation"
 	ManagedAgentsUserToolResultEventParamsManagedAgentsEventParamsSum       ManagedAgentsEventParamsSumType = "user.tool_result"
 	ManagedAgentsUserCustomToolResultEventParamsManagedAgentsEventParamsSum ManagedAgentsEventParamsSumType = "user.custom_tool_result"
@@ -3328,6 +7521,11 @@ func (s ManagedAgentsEventParamsSum) IsManagedAgentsSystemMessageEventParams() b
 // IsManagedAgentsUserInterruptEventParams reports whether ManagedAgentsEventParamsSum is ManagedAgentsUserInterruptEventParams.
 func (s ManagedAgentsEventParamsSum) IsManagedAgentsUserInterruptEventParams() bool {
 	return s.Type == ManagedAgentsUserInterruptEventParamsManagedAgentsEventParamsSum
+}
+
+// IsSpanHookResultParams reports whether ManagedAgentsEventParamsSum is SpanHookResultParams.
+func (s ManagedAgentsEventParamsSum) IsSpanHookResultParams() bool {
+	return s.Type == SpanHookResultParamsManagedAgentsEventParamsSum
 }
 
 // IsManagedAgentsUserToolConfirmationEventParams reports whether ManagedAgentsEventParamsSum is ManagedAgentsUserToolConfirmationEventParams.
@@ -3410,6 +7608,27 @@ func (s ManagedAgentsEventParamsSum) GetManagedAgentsUserInterruptEventParams() 
 func NewManagedAgentsUserInterruptEventParamsManagedAgentsEventParamsSum(v ManagedAgentsUserInterruptEventParams) ManagedAgentsEventParamsSum {
 	var s ManagedAgentsEventParamsSum
 	s.SetManagedAgentsUserInterruptEventParams(v)
+	return s
+}
+
+// SetSpanHookResultParams sets ManagedAgentsEventParamsSum to SpanHookResultParams.
+func (s *ManagedAgentsEventParamsSum) SetSpanHookResultParams(v SpanHookResultParams) {
+	s.Type = SpanHookResultParamsManagedAgentsEventParamsSum
+	s.SpanHookResultParams = v
+}
+
+// GetSpanHookResultParams returns SpanHookResultParams and true boolean if ManagedAgentsEventParamsSum is SpanHookResultParams.
+func (s ManagedAgentsEventParamsSum) GetSpanHookResultParams() (v SpanHookResultParams, ok bool) {
+	if !s.IsSpanHookResultParams() {
+		return v, false
+	}
+	return s.SpanHookResultParams, true
+}
+
+// NewSpanHookResultParamsManagedAgentsEventParamsSum returns new ManagedAgentsEventParamsSum from SpanHookResultParams.
+func NewSpanHookResultParamsManagedAgentsEventParamsSum(v SpanHookResultParams) ManagedAgentsEventParamsSum {
+	var s ManagedAgentsEventParamsSum
+	s.SetSpanHookResultParams(v)
 	return s
 }
 
@@ -3577,7 +7796,7 @@ func (s *ManagedAgentsImageBlockType) UnmarshalText(data []byte) error {
 }
 
 // `user.message` 的 content 列表元素 tagged union（discriminator = `type`）。
-// 支持 4 种模态：`text` / `image` / `document` / `video`。.
+// 支持 5 种模态：`text` / `image` / `document` / `video` / `audio`。.
 // Ref: #/components/schemas/ManagedAgentsMessageContentBlock
 type ManagedAgentsMessageContentBlock struct {
 	OneOf ManagedAgentsMessageContentBlockSum
@@ -3600,6 +7819,7 @@ type ManagedAgentsMessageContentBlockSum struct {
 	ManagedAgentsImageBlock    ManagedAgentsImageBlock
 	ManagedAgentsDocumentBlock ManagedAgentsDocumentBlock
 	ManagedAgentsVideoBlock    ManagedAgentsVideoBlock
+	ManagedAgentsAudioBlock    ManagedAgentsAudioBlock
 }
 
 // ManagedAgentsMessageContentBlockSumType is oneOf type of ManagedAgentsMessageContentBlockSum.
@@ -3611,6 +7831,7 @@ const (
 	ManagedAgentsImageBlockManagedAgentsMessageContentBlockSum    ManagedAgentsMessageContentBlockSumType = "image"
 	ManagedAgentsDocumentBlockManagedAgentsMessageContentBlockSum ManagedAgentsMessageContentBlockSumType = "document"
 	ManagedAgentsVideoBlockManagedAgentsMessageContentBlockSum    ManagedAgentsMessageContentBlockSumType = "video"
+	ManagedAgentsAudioBlockManagedAgentsMessageContentBlockSum    ManagedAgentsMessageContentBlockSumType = "audio"
 )
 
 // IsManagedAgentsTextBlock reports whether ManagedAgentsMessageContentBlockSum is ManagedAgentsTextBlock.
@@ -3631,6 +7852,11 @@ func (s ManagedAgentsMessageContentBlockSum) IsManagedAgentsDocumentBlock() bool
 // IsManagedAgentsVideoBlock reports whether ManagedAgentsMessageContentBlockSum is ManagedAgentsVideoBlock.
 func (s ManagedAgentsMessageContentBlockSum) IsManagedAgentsVideoBlock() bool {
 	return s.Type == ManagedAgentsVideoBlockManagedAgentsMessageContentBlockSum
+}
+
+// IsManagedAgentsAudioBlock reports whether ManagedAgentsMessageContentBlockSum is ManagedAgentsAudioBlock.
+func (s ManagedAgentsMessageContentBlockSum) IsManagedAgentsAudioBlock() bool {
+	return s.Type == ManagedAgentsAudioBlockManagedAgentsMessageContentBlockSum
 }
 
 // SetManagedAgentsTextBlock sets ManagedAgentsMessageContentBlockSum to ManagedAgentsTextBlock.
@@ -3714,6 +7940,27 @@ func (s ManagedAgentsMessageContentBlockSum) GetManagedAgentsVideoBlock() (v Man
 func NewManagedAgentsVideoBlockManagedAgentsMessageContentBlockSum(v ManagedAgentsVideoBlock) ManagedAgentsMessageContentBlockSum {
 	var s ManagedAgentsMessageContentBlockSum
 	s.SetManagedAgentsVideoBlock(v)
+	return s
+}
+
+// SetManagedAgentsAudioBlock sets ManagedAgentsMessageContentBlockSum to ManagedAgentsAudioBlock.
+func (s *ManagedAgentsMessageContentBlockSum) SetManagedAgentsAudioBlock(v ManagedAgentsAudioBlock) {
+	s.Type = ManagedAgentsAudioBlockManagedAgentsMessageContentBlockSum
+	s.ManagedAgentsAudioBlock = v
+}
+
+// GetManagedAgentsAudioBlock returns ManagedAgentsAudioBlock and true boolean if ManagedAgentsMessageContentBlockSum is ManagedAgentsAudioBlock.
+func (s ManagedAgentsMessageContentBlockSum) GetManagedAgentsAudioBlock() (v ManagedAgentsAudioBlock, ok bool) {
+	if !s.IsManagedAgentsAudioBlock() {
+		return v, false
+	}
+	return s.ManagedAgentsAudioBlock, true
+}
+
+// NewManagedAgentsAudioBlockManagedAgentsMessageContentBlockSum returns new ManagedAgentsMessageContentBlockSum from ManagedAgentsAudioBlock.
+func NewManagedAgentsAudioBlockManagedAgentsMessageContentBlockSum(v ManagedAgentsAudioBlock) ManagedAgentsMessageContentBlockSum {
+	var s ManagedAgentsMessageContentBlockSum
+	s.SetManagedAgentsAudioBlock(v)
 	return s
 }
 
@@ -3899,6 +8146,299 @@ func (s *ManagedAgentsSearchResultBlockType) UnmarshalText(data []byte) error {
 	}
 }
 
+// Agent 自然完成本轮，准备接收下一条用户消息。.
+// Ref: #/components/schemas/ManagedAgentsSessionEndTurn
+type ManagedAgentsSessionEndTurn struct {
+	Type ManagedAgentsSessionEndTurnType `json:"type"`
+}
+
+// GetType returns the value of Type.
+func (s *ManagedAgentsSessionEndTurn) GetType() ManagedAgentsSessionEndTurnType {
+	return s.Type
+}
+
+// SetType sets the value of Type.
+func (s *ManagedAgentsSessionEndTurn) SetType(val ManagedAgentsSessionEndTurnType) {
+	s.Type = val
+}
+
+type ManagedAgentsSessionEndTurnType string
+
+const (
+	ManagedAgentsSessionEndTurnTypeEndTurn ManagedAgentsSessionEndTurnType = "end_turn"
+)
+
+// AllValues returns all ManagedAgentsSessionEndTurnType values.
+func (ManagedAgentsSessionEndTurnType) AllValues() []ManagedAgentsSessionEndTurnType {
+	return []ManagedAgentsSessionEndTurnType{
+		ManagedAgentsSessionEndTurnTypeEndTurn,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s ManagedAgentsSessionEndTurnType) MarshalText() ([]byte, error) {
+	switch s {
+	case ManagedAgentsSessionEndTurnTypeEndTurn:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *ManagedAgentsSessionEndTurnType) UnmarshalText(data []byte) error {
+	switch ManagedAgentsSessionEndTurnType(data) {
+	case ManagedAgentsSessionEndTurnTypeEndTurn:
+		*s = ManagedAgentsSessionEndTurnTypeEndTurn
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Agent 正等待一个或多个阻塞性的用户输入事件。.
+// Ref: #/components/schemas/ManagedAgentsSessionRequiresAction
+type ManagedAgentsSessionRequiresAction struct {
+	Type ManagedAgentsSessionRequiresActionType `json:"type"`
+	// 等待处理的事件 id；部分解决后，idle 事件以剩余 id 重新发出。.
+	EventIds []string `json:"event_ids"`
+}
+
+// GetType returns the value of Type.
+func (s *ManagedAgentsSessionRequiresAction) GetType() ManagedAgentsSessionRequiresActionType {
+	return s.Type
+}
+
+// GetEventIds returns the value of EventIds.
+func (s *ManagedAgentsSessionRequiresAction) GetEventIds() []string {
+	return s.EventIds
+}
+
+// SetType sets the value of Type.
+func (s *ManagedAgentsSessionRequiresAction) SetType(val ManagedAgentsSessionRequiresActionType) {
+	s.Type = val
+}
+
+// SetEventIds sets the value of EventIds.
+func (s *ManagedAgentsSessionRequiresAction) SetEventIds(val []string) {
+	s.EventIds = val
+}
+
+type ManagedAgentsSessionRequiresActionType string
+
+const (
+	ManagedAgentsSessionRequiresActionTypeRequiresAction ManagedAgentsSessionRequiresActionType = "requires_action"
+)
+
+// AllValues returns all ManagedAgentsSessionRequiresActionType values.
+func (ManagedAgentsSessionRequiresActionType) AllValues() []ManagedAgentsSessionRequiresActionType {
+	return []ManagedAgentsSessionRequiresActionType{
+		ManagedAgentsSessionRequiresActionTypeRequiresAction,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s ManagedAgentsSessionRequiresActionType) MarshalText() ([]byte, error) {
+	switch s {
+	case ManagedAgentsSessionRequiresActionTypeRequiresAction:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *ManagedAgentsSessionRequiresActionType) UnmarshalText(data []byte) error {
+	switch ManagedAgentsSessionRequiresActionType(data) {
+	case ManagedAgentsSessionRequiresActionTypeRequiresAction:
+		*s = ManagedAgentsSessionRequiresActionTypeRequiresAction
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// 重试预算用尽导致本轮终止。.
+// Ref: #/components/schemas/ManagedAgentsSessionRetriesExhausted
+type ManagedAgentsSessionRetriesExhausted struct {
+	Type ManagedAgentsSessionRetriesExhaustedType `json:"type"`
+}
+
+// GetType returns the value of Type.
+func (s *ManagedAgentsSessionRetriesExhausted) GetType() ManagedAgentsSessionRetriesExhaustedType {
+	return s.Type
+}
+
+// SetType sets the value of Type.
+func (s *ManagedAgentsSessionRetriesExhausted) SetType(val ManagedAgentsSessionRetriesExhaustedType) {
+	s.Type = val
+}
+
+type ManagedAgentsSessionRetriesExhaustedType string
+
+const (
+	ManagedAgentsSessionRetriesExhaustedTypeRetriesExhausted ManagedAgentsSessionRetriesExhaustedType = "retries_exhausted"
+)
+
+// AllValues returns all ManagedAgentsSessionRetriesExhaustedType values.
+func (ManagedAgentsSessionRetriesExhaustedType) AllValues() []ManagedAgentsSessionRetriesExhaustedType {
+	return []ManagedAgentsSessionRetriesExhaustedType{
+		ManagedAgentsSessionRetriesExhaustedTypeRetriesExhausted,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s ManagedAgentsSessionRetriesExhaustedType) MarshalText() ([]byte, error) {
+	switch s {
+	case ManagedAgentsSessionRetriesExhaustedTypeRetriesExhausted:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *ManagedAgentsSessionRetriesExhaustedType) UnmarshalText(data []byte) error {
+	switch ManagedAgentsSessionRetriesExhaustedType(data) {
+	case ManagedAgentsSessionRetriesExhaustedTypeRetriesExhausted:
+		*s = ManagedAgentsSessionRetriesExhaustedTypeRetriesExhausted
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Session / thread 进入 idle 的原因；仅 requires_action 携带 event_ids。.
+// Ref: #/components/schemas/ManagedAgentsSessionStopReason
+type ManagedAgentsSessionStopReason struct {
+	OneOf ManagedAgentsSessionStopReasonSum
+}
+
+// GetOneOf returns the value of OneOf.
+func (s *ManagedAgentsSessionStopReason) GetOneOf() ManagedAgentsSessionStopReasonSum {
+	return s.OneOf
+}
+
+// SetOneOf sets the value of OneOf.
+func (s *ManagedAgentsSessionStopReason) SetOneOf(val ManagedAgentsSessionStopReasonSum) {
+	s.OneOf = val
+}
+
+// ManagedAgentsSessionStopReasonSum represents sum type.
+type ManagedAgentsSessionStopReasonSum struct {
+	// Only populated for unknown wire variants; no known member is selected.
+	unknownType                          string
+	unknownJSON                          string
+	Type                                 ManagedAgentsSessionStopReasonSumType // switch on this field
+	ManagedAgentsSessionEndTurn          ManagedAgentsSessionEndTurn
+	ManagedAgentsSessionRequiresAction   ManagedAgentsSessionRequiresAction
+	ManagedAgentsSessionRetriesExhausted ManagedAgentsSessionRetriesExhausted
+}
+
+// GetUnknown returns the discriminator and original JSON for an unknown variant.
+// The bool is false for known variants and zero values. Explicit validation
+// remains strict; selecting a known member makes the fallback inactive.
+func (s ManagedAgentsSessionStopReasonSum) GetUnknown() (string, string, bool) {
+	if s.Type != "" || s.unknownType == "" {
+		return "", "", false
+	}
+	return s.unknownType, s.unknownJSON, true
+}
+
+// ManagedAgentsSessionStopReasonSumType is oneOf type of ManagedAgentsSessionStopReasonSum.
+type ManagedAgentsSessionStopReasonSumType string
+
+// Possible values for ManagedAgentsSessionStopReasonSumType.
+const (
+	ManagedAgentsSessionEndTurnManagedAgentsSessionStopReasonSum          ManagedAgentsSessionStopReasonSumType = "end_turn"
+	ManagedAgentsSessionRequiresActionManagedAgentsSessionStopReasonSum   ManagedAgentsSessionStopReasonSumType = "requires_action"
+	ManagedAgentsSessionRetriesExhaustedManagedAgentsSessionStopReasonSum ManagedAgentsSessionStopReasonSumType = "retries_exhausted"
+)
+
+// IsManagedAgentsSessionEndTurn reports whether ManagedAgentsSessionStopReasonSum is ManagedAgentsSessionEndTurn.
+func (s ManagedAgentsSessionStopReasonSum) IsManagedAgentsSessionEndTurn() bool {
+	return s.Type == ManagedAgentsSessionEndTurnManagedAgentsSessionStopReasonSum
+}
+
+// IsManagedAgentsSessionRequiresAction reports whether ManagedAgentsSessionStopReasonSum is ManagedAgentsSessionRequiresAction.
+func (s ManagedAgentsSessionStopReasonSum) IsManagedAgentsSessionRequiresAction() bool {
+	return s.Type == ManagedAgentsSessionRequiresActionManagedAgentsSessionStopReasonSum
+}
+
+// IsManagedAgentsSessionRetriesExhausted reports whether ManagedAgentsSessionStopReasonSum is ManagedAgentsSessionRetriesExhausted.
+func (s ManagedAgentsSessionStopReasonSum) IsManagedAgentsSessionRetriesExhausted() bool {
+	return s.Type == ManagedAgentsSessionRetriesExhaustedManagedAgentsSessionStopReasonSum
+}
+
+// SetManagedAgentsSessionEndTurn sets ManagedAgentsSessionStopReasonSum to ManagedAgentsSessionEndTurn.
+func (s *ManagedAgentsSessionStopReasonSum) SetManagedAgentsSessionEndTurn(v ManagedAgentsSessionEndTurn) {
+	s.Type = ManagedAgentsSessionEndTurnManagedAgentsSessionStopReasonSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.ManagedAgentsSessionEndTurn = v
+}
+
+// GetManagedAgentsSessionEndTurn returns ManagedAgentsSessionEndTurn and true boolean if ManagedAgentsSessionStopReasonSum is ManagedAgentsSessionEndTurn.
+func (s ManagedAgentsSessionStopReasonSum) GetManagedAgentsSessionEndTurn() (v ManagedAgentsSessionEndTurn, ok bool) {
+	if !s.IsManagedAgentsSessionEndTurn() {
+		return v, false
+	}
+	return s.ManagedAgentsSessionEndTurn, true
+}
+
+// NewManagedAgentsSessionEndTurnManagedAgentsSessionStopReasonSum returns new ManagedAgentsSessionStopReasonSum from ManagedAgentsSessionEndTurn.
+func NewManagedAgentsSessionEndTurnManagedAgentsSessionStopReasonSum(v ManagedAgentsSessionEndTurn) ManagedAgentsSessionStopReasonSum {
+	var s ManagedAgentsSessionStopReasonSum
+	s.SetManagedAgentsSessionEndTurn(v)
+	return s
+}
+
+// SetManagedAgentsSessionRequiresAction sets ManagedAgentsSessionStopReasonSum to ManagedAgentsSessionRequiresAction.
+func (s *ManagedAgentsSessionStopReasonSum) SetManagedAgentsSessionRequiresAction(v ManagedAgentsSessionRequiresAction) {
+	s.Type = ManagedAgentsSessionRequiresActionManagedAgentsSessionStopReasonSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.ManagedAgentsSessionRequiresAction = v
+}
+
+// GetManagedAgentsSessionRequiresAction returns ManagedAgentsSessionRequiresAction and true boolean if ManagedAgentsSessionStopReasonSum is ManagedAgentsSessionRequiresAction.
+func (s ManagedAgentsSessionStopReasonSum) GetManagedAgentsSessionRequiresAction() (v ManagedAgentsSessionRequiresAction, ok bool) {
+	if !s.IsManagedAgentsSessionRequiresAction() {
+		return v, false
+	}
+	return s.ManagedAgentsSessionRequiresAction, true
+}
+
+// NewManagedAgentsSessionRequiresActionManagedAgentsSessionStopReasonSum returns new ManagedAgentsSessionStopReasonSum from ManagedAgentsSessionRequiresAction.
+func NewManagedAgentsSessionRequiresActionManagedAgentsSessionStopReasonSum(v ManagedAgentsSessionRequiresAction) ManagedAgentsSessionStopReasonSum {
+	var s ManagedAgentsSessionStopReasonSum
+	s.SetManagedAgentsSessionRequiresAction(v)
+	return s
+}
+
+// SetManagedAgentsSessionRetriesExhausted sets ManagedAgentsSessionStopReasonSum to ManagedAgentsSessionRetriesExhausted.
+func (s *ManagedAgentsSessionStopReasonSum) SetManagedAgentsSessionRetriesExhausted(v ManagedAgentsSessionRetriesExhausted) {
+	s.Type = ManagedAgentsSessionRetriesExhaustedManagedAgentsSessionStopReasonSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.ManagedAgentsSessionRetriesExhausted = v
+}
+
+// GetManagedAgentsSessionRetriesExhausted returns ManagedAgentsSessionRetriesExhausted and true boolean if ManagedAgentsSessionStopReasonSum is ManagedAgentsSessionRetriesExhausted.
+func (s ManagedAgentsSessionStopReasonSum) GetManagedAgentsSessionRetriesExhausted() (v ManagedAgentsSessionRetriesExhausted, ok bool) {
+	if !s.IsManagedAgentsSessionRetriesExhausted() {
+		return v, false
+	}
+	return s.ManagedAgentsSessionRetriesExhausted, true
+}
+
+// NewManagedAgentsSessionRetriesExhaustedManagedAgentsSessionStopReasonSum returns new ManagedAgentsSessionStopReasonSum from ManagedAgentsSessionRetriesExhausted.
+func NewManagedAgentsSessionRetriesExhaustedManagedAgentsSessionStopReasonSum(v ManagedAgentsSessionRetriesExhausted) ManagedAgentsSessionStopReasonSum {
+	var s ManagedAgentsSessionStopReasonSum
+	s.SetManagedAgentsSessionRetriesExhausted(v)
+	return s
+}
+
 // `system.message` 的 content 列表元素——目前仅支持文本块，保留 union 语义以便
 // 未来无破坏性扩展（image / document 等）。.
 // Ref: #/components/schemas/ManagedAgentsSystemContentBlock
@@ -4078,7 +8618,7 @@ func (s *ManagedAgentsTextRubricParams) SetContent(val string) {
 }
 
 // `user.tool_result.content` / `user.custom_tool_result.content` 允许的 block
-// 类型 tagged union：`text` / `image` / `document` / `search_result` / `video`。.
+// 类型 tagged union：`text` / `image` / `document` / `search_result` / `video` / `audio`。.
 // Ref: #/components/schemas/ManagedAgentsToolResultContentBlock
 type ManagedAgentsToolResultContentBlock struct {
 	OneOf ManagedAgentsToolResultContentBlockSum
@@ -4102,6 +8642,7 @@ type ManagedAgentsToolResultContentBlockSum struct {
 	ManagedAgentsDocumentBlock     ManagedAgentsDocumentBlock
 	ManagedAgentsSearchResultBlock ManagedAgentsSearchResultBlock
 	ManagedAgentsVideoBlock        ManagedAgentsVideoBlock
+	ManagedAgentsAudioBlock        ManagedAgentsAudioBlock
 }
 
 // ManagedAgentsToolResultContentBlockSumType is oneOf type of ManagedAgentsToolResultContentBlockSum.
@@ -4114,6 +8655,7 @@ const (
 	ManagedAgentsDocumentBlockManagedAgentsToolResultContentBlockSum     ManagedAgentsToolResultContentBlockSumType = "document"
 	ManagedAgentsSearchResultBlockManagedAgentsToolResultContentBlockSum ManagedAgentsToolResultContentBlockSumType = "search_result"
 	ManagedAgentsVideoBlockManagedAgentsToolResultContentBlockSum        ManagedAgentsToolResultContentBlockSumType = "video"
+	ManagedAgentsAudioBlockManagedAgentsToolResultContentBlockSum        ManagedAgentsToolResultContentBlockSumType = "audio"
 )
 
 // IsManagedAgentsTextBlock reports whether ManagedAgentsToolResultContentBlockSum is ManagedAgentsTextBlock.
@@ -4139,6 +8681,11 @@ func (s ManagedAgentsToolResultContentBlockSum) IsManagedAgentsSearchResultBlock
 // IsManagedAgentsVideoBlock reports whether ManagedAgentsToolResultContentBlockSum is ManagedAgentsVideoBlock.
 func (s ManagedAgentsToolResultContentBlockSum) IsManagedAgentsVideoBlock() bool {
 	return s.Type == ManagedAgentsVideoBlockManagedAgentsToolResultContentBlockSum
+}
+
+// IsManagedAgentsAudioBlock reports whether ManagedAgentsToolResultContentBlockSum is ManagedAgentsAudioBlock.
+func (s ManagedAgentsToolResultContentBlockSum) IsManagedAgentsAudioBlock() bool {
+	return s.Type == ManagedAgentsAudioBlockManagedAgentsToolResultContentBlockSum
 }
 
 // SetManagedAgentsTextBlock sets ManagedAgentsToolResultContentBlockSum to ManagedAgentsTextBlock.
@@ -4246,10 +8793,33 @@ func NewManagedAgentsVideoBlockManagedAgentsToolResultContentBlockSum(v ManagedA
 	return s
 }
 
+// SetManagedAgentsAudioBlock sets ManagedAgentsToolResultContentBlockSum to ManagedAgentsAudioBlock.
+func (s *ManagedAgentsToolResultContentBlockSum) SetManagedAgentsAudioBlock(v ManagedAgentsAudioBlock) {
+	s.Type = ManagedAgentsAudioBlockManagedAgentsToolResultContentBlockSum
+	s.ManagedAgentsAudioBlock = v
+}
+
+// GetManagedAgentsAudioBlock returns ManagedAgentsAudioBlock and true boolean if ManagedAgentsToolResultContentBlockSum is ManagedAgentsAudioBlock.
+func (s ManagedAgentsToolResultContentBlockSum) GetManagedAgentsAudioBlock() (v ManagedAgentsAudioBlock, ok bool) {
+	if !s.IsManagedAgentsAudioBlock() {
+		return v, false
+	}
+	return s.ManagedAgentsAudioBlock, true
+}
+
+// NewManagedAgentsAudioBlockManagedAgentsToolResultContentBlockSum returns new ManagedAgentsToolResultContentBlockSum from ManagedAgentsAudioBlock.
+func NewManagedAgentsAudioBlockManagedAgentsToolResultContentBlockSum(v ManagedAgentsAudioBlock) ManagedAgentsToolResultContentBlockSum {
+	var s ManagedAgentsToolResultContentBlockSum
+	s.SetManagedAgentsAudioBlock(v)
+	return s
+}
+
 // `user.custom_tool_result`：custom tool（非 MCP / 非 builtin）执行结果。
 // `custom_tool_use_id` 由 agent.custom_tool_use 提供，与 tool_use 路径区分。.
 // Ref: #/components/schemas/ManagedAgentsUserCustomToolResultEventParams
 type ManagedAgentsUserCustomToolResultEventParams struct {
+	// 默认 continue。stop 仅限最后一批，同批及同一调用的重试必须保持一致。.
+	AfterResult OptManagedAgentsUserCustomToolResultEventParamsAfterResult `json:"after_result"`
 	// 关联的 custom_tool_use_id。.
 	CustomToolUseID string `json:"custom_tool_use_id"`
 	// 工具输出的多模态 block 列表。.
@@ -4268,6 +8838,11 @@ type ManagedAgentsUserCustomToolResultEventParams struct {
 	// 身份，正确路由不依赖
 	// 本字段。.
 	SessionThreadID OptString `json:"session_thread_id"`
+}
+
+// GetAfterResult returns the value of AfterResult.
+func (s *ManagedAgentsUserCustomToolResultEventParams) GetAfterResult() OptManagedAgentsUserCustomToolResultEventParamsAfterResult {
+	return s.AfterResult
 }
 
 // GetCustomToolUseID returns the value of CustomToolUseID.
@@ -4295,6 +8870,11 @@ func (s *ManagedAgentsUserCustomToolResultEventParams) GetSessionThreadID() OptS
 	return s.SessionThreadID
 }
 
+// SetAfterResult sets the value of AfterResult.
+func (s *ManagedAgentsUserCustomToolResultEventParams) SetAfterResult(val OptManagedAgentsUserCustomToolResultEventParamsAfterResult) {
+	s.AfterResult = val
+}
+
 // SetCustomToolUseID sets the value of CustomToolUseID.
 func (s *ManagedAgentsUserCustomToolResultEventParams) SetCustomToolUseID(val string) {
 	s.CustomToolUseID = val
@@ -4318,6 +8898,48 @@ func (s *ManagedAgentsUserCustomToolResultEventParams) SetSessionID(val OptStrin
 // SetSessionThreadID sets the value of SessionThreadID.
 func (s *ManagedAgentsUserCustomToolResultEventParams) SetSessionThreadID(val OptString) {
 	s.SessionThreadID = val
+}
+
+// 默认 continue。stop 仅限最后一批，同批及同一调用的重试必须保持一致。.
+type ManagedAgentsUserCustomToolResultEventParamsAfterResult string
+
+const (
+	ManagedAgentsUserCustomToolResultEventParamsAfterResultContinue ManagedAgentsUserCustomToolResultEventParamsAfterResult = "continue"
+	ManagedAgentsUserCustomToolResultEventParamsAfterResultStop     ManagedAgentsUserCustomToolResultEventParamsAfterResult = "stop"
+)
+
+// AllValues returns all ManagedAgentsUserCustomToolResultEventParamsAfterResult values.
+func (ManagedAgentsUserCustomToolResultEventParamsAfterResult) AllValues() []ManagedAgentsUserCustomToolResultEventParamsAfterResult {
+	return []ManagedAgentsUserCustomToolResultEventParamsAfterResult{
+		ManagedAgentsUserCustomToolResultEventParamsAfterResultContinue,
+		ManagedAgentsUserCustomToolResultEventParamsAfterResultStop,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s ManagedAgentsUserCustomToolResultEventParamsAfterResult) MarshalText() ([]byte, error) {
+	switch s {
+	case ManagedAgentsUserCustomToolResultEventParamsAfterResultContinue:
+		return []byte(s), nil
+	case ManagedAgentsUserCustomToolResultEventParamsAfterResultStop:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *ManagedAgentsUserCustomToolResultEventParamsAfterResult) UnmarshalText(data []byte) error {
+	switch ManagedAgentsUserCustomToolResultEventParamsAfterResult(data) {
+	case ManagedAgentsUserCustomToolResultEventParamsAfterResultContinue:
+		*s = ManagedAgentsUserCustomToolResultEventParamsAfterResultContinue
+		return nil
+	case ManagedAgentsUserCustomToolResultEventParamsAfterResultStop:
+		*s = ManagedAgentsUserCustomToolResultEventParamsAfterResultStop
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 // `user.define_outcome`：声明本 session 的目标 / 评估 rubric，runtime 终局
@@ -4390,12 +9012,19 @@ func (s *ManagedAgentsUserDefineOutcomeEventParams) SetSessionID(val OptString) 
 // `user.interrupt`：打断当前进行中的 turn。.
 // Ref: #/components/schemas/ManagedAgentsUserInterruptEventParams
 type ManagedAgentsUserInterruptEventParams struct {
+	// Turn 只中断活跃轮次；省略时还会停止目标线程的后台任务。.
+	Scope OptManagedAgentsUserInterruptEventParamsScope `json:"scope"`
 	// 打断原因（可选）。.
 	Reason OptString `json:"reason"`
 	// 目标 session id；SDK 通常从 URL 路径推断。.
 	SessionID OptString `json:"session_id"`
 	// 目标 session_thread_id（可选）。.
 	SessionThreadID OptString `json:"session_thread_id"`
+}
+
+// GetScope returns the value of Scope.
+func (s *ManagedAgentsUserInterruptEventParams) GetScope() OptManagedAgentsUserInterruptEventParamsScope {
+	return s.Scope
 }
 
 // GetReason returns the value of Reason.
@@ -4413,6 +9042,11 @@ func (s *ManagedAgentsUserInterruptEventParams) GetSessionThreadID() OptString {
 	return s.SessionThreadID
 }
 
+// SetScope sets the value of Scope.
+func (s *ManagedAgentsUserInterruptEventParams) SetScope(val OptManagedAgentsUserInterruptEventParamsScope) {
+	s.Scope = val
+}
+
 // SetReason sets the value of Reason.
 func (s *ManagedAgentsUserInterruptEventParams) SetReason(val OptString) {
 	s.Reason = val
@@ -4428,6 +9062,41 @@ func (s *ManagedAgentsUserInterruptEventParams) SetSessionThreadID(val OptString
 	s.SessionThreadID = val
 }
 
+// Turn 只中断活跃轮次；省略时还会停止目标线程的后台任务。.
+type ManagedAgentsUserInterruptEventParamsScope string
+
+const (
+	ManagedAgentsUserInterruptEventParamsScopeTurn ManagedAgentsUserInterruptEventParamsScope = "turn"
+)
+
+// AllValues returns all ManagedAgentsUserInterruptEventParamsScope values.
+func (ManagedAgentsUserInterruptEventParamsScope) AllValues() []ManagedAgentsUserInterruptEventParamsScope {
+	return []ManagedAgentsUserInterruptEventParamsScope{
+		ManagedAgentsUserInterruptEventParamsScopeTurn,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s ManagedAgentsUserInterruptEventParamsScope) MarshalText() ([]byte, error) {
+	switch s {
+	case ManagedAgentsUserInterruptEventParamsScopeTurn:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *ManagedAgentsUserInterruptEventParamsScope) UnmarshalText(data []byte) error {
+	switch ManagedAgentsUserInterruptEventParamsScope(data) {
+	case ManagedAgentsUserInterruptEventParamsScopeTurn:
+		*s = ManagedAgentsUserInterruptEventParamsScopeTurn
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // `user.message`：发一条用户输入到 agent。`content` 是多模态 block 列表。
 // 关于 `content` optional 语义：CMA / utoipa 把 `content` 标 required，但 wire
 // 层实际 sonic.Unmarshal 后 nil slice 与显式 `[]` 等价，服务端把两者都视作
@@ -4435,10 +9104,24 @@ func (s *ManagedAgentsUserInterruptEventParams) SetSessionThreadID(val OptString
 // declare 成 optional，让 SDK 可以 marshal 出不带 `content` 字段的 wire body。.
 // Ref: #/components/schemas/ManagedAgentsUserMessageEventParams
 type ManagedAgentsUserMessageEventParams struct {
-	// 消息 content：多模态 block 列表（text / image / document / video）。.
+	// Codex 后台工具结果标记，形如 `<tool_output name="export"/>`，要求非空 content。.
+	ToolOutput OptString `json:"tool_output"`
+	// Codex 消息的补充上下文，按来源区分。不能与 tool_output 同传。.
+	AdditionalContext OptManagedAgentsUserMessageEventParamsAdditionalContext `json:"additional_context"`
+	// 消息 content：多模态 block 列表（text / image / document / video / audio）。.
 	Content []ManagedAgentsMessageContentBlock `json:"content"`
 	// 目标 session id；SDK 通常从 URL 路径推断，此字段可省。.
 	SessionID OptString `json:"session_id"`
+}
+
+// GetToolOutput returns the value of ToolOutput.
+func (s *ManagedAgentsUserMessageEventParams) GetToolOutput() OptString {
+	return s.ToolOutput
+}
+
+// GetAdditionalContext returns the value of AdditionalContext.
+func (s *ManagedAgentsUserMessageEventParams) GetAdditionalContext() OptManagedAgentsUserMessageEventParamsAdditionalContext {
+	return s.AdditionalContext
 }
 
 // GetContent returns the value of Content.
@@ -4451,6 +9134,16 @@ func (s *ManagedAgentsUserMessageEventParams) GetSessionID() OptString {
 	return s.SessionID
 }
 
+// SetToolOutput sets the value of ToolOutput.
+func (s *ManagedAgentsUserMessageEventParams) SetToolOutput(val OptString) {
+	s.ToolOutput = val
+}
+
+// SetAdditionalContext sets the value of AdditionalContext.
+func (s *ManagedAgentsUserMessageEventParams) SetAdditionalContext(val OptManagedAgentsUserMessageEventParamsAdditionalContext) {
+	s.AdditionalContext = val
+}
+
 // SetContent sets the value of Content.
 func (s *ManagedAgentsUserMessageEventParams) SetContent(val []ManagedAgentsMessageContentBlock) {
 	s.Content = val
@@ -4461,10 +9154,24 @@ func (s *ManagedAgentsUserMessageEventParams) SetSessionID(val OptString) {
 	s.SessionID = val
 }
 
+// Codex 消息的补充上下文，按来源区分。不能与 tool_output 同传。.
+type ManagedAgentsUserMessageEventParamsAdditionalContext map[string]AdditionalContextEntry
+
+func (s *ManagedAgentsUserMessageEventParamsAdditionalContext) init() ManagedAgentsUserMessageEventParamsAdditionalContext {
+	m := *s
+	if m == nil {
+		m = map[string]AdditionalContextEntry{}
+		*s = m
+	}
+	return m
+}
+
 // `user.tool_confirmation`：响应 agent 发起的 tool 调用授权请求；
 // runtime 收到后放行 / 拒绝当前 tool_use。.
 // Ref: #/components/schemas/ManagedAgentsUserToolConfirmationEventParams
 type ManagedAgentsUserToolConfirmationEventParams struct {
+	// 原样回传工具授权请求的确认卡标识。.
+	PermissionRequestID OptString `json:"permission_request_id"`
 	// 授权结果。.
 	Result ToolConfirmationResult `json:"result"`
 	// 关联的 tool_use_id。.
@@ -4484,6 +9191,11 @@ type ManagedAgentsUserToolConfirmationEventParams struct {
 	SessionThreadID OptString `json:"session_thread_id"`
 	// 关联的 turn id。.
 	TurnID OptString `json:"turn_id"`
+}
+
+// GetPermissionRequestID returns the value of PermissionRequestID.
+func (s *ManagedAgentsUserToolConfirmationEventParams) GetPermissionRequestID() OptString {
+	return s.PermissionRequestID
 }
 
 // GetResult returns the value of Result.
@@ -4514,6 +9226,11 @@ func (s *ManagedAgentsUserToolConfirmationEventParams) GetSessionThreadID() OptS
 // GetTurnID returns the value of TurnID.
 func (s *ManagedAgentsUserToolConfirmationEventParams) GetTurnID() OptString {
 	return s.TurnID
+}
+
+// SetPermissionRequestID sets the value of PermissionRequestID.
+func (s *ManagedAgentsUserToolConfirmationEventParams) SetPermissionRequestID(val OptString) {
+	s.PermissionRequestID = val
 }
 
 // SetResult sets the value of Result.
@@ -5011,6 +9728,65 @@ func (s *ModelUpgradesHeaders) init() ModelUpgradesHeaders {
 	return m
 }
 
+// Ref: #/components/schemas/ModelUsage
+type ModelUsage struct {
+	Provider             string `json:"provider"`
+	ModelID              string `json:"model_id"`
+	InputTokens          int64  `json:"input_tokens"`
+	OutputTokens         int64  `json:"output_tokens"`
+	CacheReadInputTokens int64  `json:"cache_read_input_tokens"`
+}
+
+// GetProvider returns the value of Provider.
+func (s *ModelUsage) GetProvider() string {
+	return s.Provider
+}
+
+// GetModelID returns the value of ModelID.
+func (s *ModelUsage) GetModelID() string {
+	return s.ModelID
+}
+
+// GetInputTokens returns the value of InputTokens.
+func (s *ModelUsage) GetInputTokens() int64 {
+	return s.InputTokens
+}
+
+// GetOutputTokens returns the value of OutputTokens.
+func (s *ModelUsage) GetOutputTokens() int64 {
+	return s.OutputTokens
+}
+
+// GetCacheReadInputTokens returns the value of CacheReadInputTokens.
+func (s *ModelUsage) GetCacheReadInputTokens() int64 {
+	return s.CacheReadInputTokens
+}
+
+// SetProvider sets the value of Provider.
+func (s *ModelUsage) SetProvider(val string) {
+	s.Provider = val
+}
+
+// SetModelID sets the value of ModelID.
+func (s *ModelUsage) SetModelID(val string) {
+	s.ModelID = val
+}
+
+// SetInputTokens sets the value of InputTokens.
+func (s *ModelUsage) SetInputTokens(val int64) {
+	s.InputTokens = val
+}
+
+// SetOutputTokens sets the value of OutputTokens.
+func (s *ModelUsage) SetOutputTokens(val int64) {
+	s.OutputTokens = val
+}
+
+// SetCacheReadInputTokens sets the value of CacheReadInputTokens.
+func (s *ModelUsage) SetCacheReadInputTokens(val int64) {
+	s.CacheReadInputTokens = val
+}
+
 // NewOptAgentIdentifier returns new OptAgentIdentifier with value set to v.
 func NewOptAgentIdentifier(v AgentIdentifier) OptAgentIdentifier {
 	return OptAgentIdentifier{
@@ -5235,6 +10011,98 @@ func (o OptArchiveSessionRequest) Get() (v ArchiveSessionRequest, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptArchiveSessionRequest) Or(d ArchiveSessionRequest) ArchiveSessionRequest {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAudioGenerateUsageByTaskSubtype returns new OptAudioGenerateUsageByTaskSubtype with value set to v.
+func NewOptAudioGenerateUsageByTaskSubtype(v AudioGenerateUsageByTaskSubtype) OptAudioGenerateUsageByTaskSubtype {
+	return OptAudioGenerateUsageByTaskSubtype{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAudioGenerateUsageByTaskSubtype is optional AudioGenerateUsageByTaskSubtype.
+type OptAudioGenerateUsageByTaskSubtype struct {
+	Value AudioGenerateUsageByTaskSubtype
+	Set   bool
+}
+
+// IsSet returns true if OptAudioGenerateUsageByTaskSubtype was set.
+func (o OptAudioGenerateUsageByTaskSubtype) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAudioGenerateUsageByTaskSubtype) Reset() {
+	var v AudioGenerateUsageByTaskSubtype
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAudioGenerateUsageByTaskSubtype) SetTo(v AudioGenerateUsageByTaskSubtype) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAudioGenerateUsageByTaskSubtype) Get() (v AudioGenerateUsageByTaskSubtype, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAudioGenerateUsageByTaskSubtype) Or(d AudioGenerateUsageByTaskSubtype) AudioGenerateUsageByTaskSubtype {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptAudioGenerateUsageByTaskType returns new OptAudioGenerateUsageByTaskType with value set to v.
+func NewOptAudioGenerateUsageByTaskType(v AudioGenerateUsageByTaskType) OptAudioGenerateUsageByTaskType {
+	return OptAudioGenerateUsageByTaskType{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptAudioGenerateUsageByTaskType is optional AudioGenerateUsageByTaskType.
+type OptAudioGenerateUsageByTaskType struct {
+	Value AudioGenerateUsageByTaskType
+	Set   bool
+}
+
+// IsSet returns true if OptAudioGenerateUsageByTaskType was set.
+func (o OptAudioGenerateUsageByTaskType) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptAudioGenerateUsageByTaskType) Reset() {
+	var v AudioGenerateUsageByTaskType
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptAudioGenerateUsageByTaskType) SetTo(v AudioGenerateUsageByTaskType) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptAudioGenerateUsageByTaskType) Get() (v AudioGenerateUsageByTaskType, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptAudioGenerateUsageByTaskType) Or(d AudioGenerateUsageByTaskType) AudioGenerateUsageByTaskType {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -5511,6 +10379,52 @@ func (o OptCheckpointSessionSnapshotEnvironment) Get() (v CheckpointSessionSnaps
 
 // Or returns value if set, or given parameter if does not.
 func (o OptCheckpointSessionSnapshotEnvironment) Or(d CheckpointSessionSnapshotEnvironment) CheckpointSessionSnapshotEnvironment {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptCreditUsage returns new OptCreditUsage with value set to v.
+func NewOptCreditUsage(v CreditUsage) OptCreditUsage {
+	return OptCreditUsage{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptCreditUsage is optional CreditUsage.
+type OptCreditUsage struct {
+	Value CreditUsage
+	Set   bool
+}
+
+// IsSet returns true if OptCreditUsage was set.
+func (o OptCreditUsage) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptCreditUsage) Reset() {
+	var v CreditUsage
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptCreditUsage) SetTo(v CreditUsage) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptCreditUsage) Get() (v CreditUsage, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptCreditUsage) Or(d CreditUsage) CreditUsage {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -5885,6 +10799,144 @@ func (o OptEnvironmentWithUpgrades) Or(d EnvironmentWithUpgrades) EnvironmentWit
 	return d
 }
 
+// NewOptEventServerToolUse returns new OptEventServerToolUse with value set to v.
+func NewOptEventServerToolUse(v EventServerToolUse) OptEventServerToolUse {
+	return OptEventServerToolUse{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptEventServerToolUse is optional EventServerToolUse.
+type OptEventServerToolUse struct {
+	Value EventServerToolUse
+	Set   bool
+}
+
+// IsSet returns true if OptEventServerToolUse was set.
+func (o OptEventServerToolUse) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptEventServerToolUse) Reset() {
+	var v EventServerToolUse
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptEventServerToolUse) SetTo(v EventServerToolUse) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptEventServerToolUse) Get() (v EventServerToolUse, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptEventServerToolUse) Or(d EventServerToolUse) EventServerToolUse {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptEventVideoGenerateUsageWithInputVideo returns new OptEventVideoGenerateUsageWithInputVideo with value set to v.
+func NewOptEventVideoGenerateUsageWithInputVideo(v EventVideoGenerateUsageWithInputVideo) OptEventVideoGenerateUsageWithInputVideo {
+	return OptEventVideoGenerateUsageWithInputVideo{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptEventVideoGenerateUsageWithInputVideo is optional EventVideoGenerateUsageWithInputVideo.
+type OptEventVideoGenerateUsageWithInputVideo struct {
+	Value EventVideoGenerateUsageWithInputVideo
+	Set   bool
+}
+
+// IsSet returns true if OptEventVideoGenerateUsageWithInputVideo was set.
+func (o OptEventVideoGenerateUsageWithInputVideo) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptEventVideoGenerateUsageWithInputVideo) Reset() {
+	var v EventVideoGenerateUsageWithInputVideo
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptEventVideoGenerateUsageWithInputVideo) SetTo(v EventVideoGenerateUsageWithInputVideo) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptEventVideoGenerateUsageWithInputVideo) Get() (v EventVideoGenerateUsageWithInputVideo, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptEventVideoGenerateUsageWithInputVideo) Or(d EventVideoGenerateUsageWithInputVideo) EventVideoGenerateUsageWithInputVideo {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptEventVideoGenerateUsageWithoutInputVideo returns new OptEventVideoGenerateUsageWithoutInputVideo with value set to v.
+func NewOptEventVideoGenerateUsageWithoutInputVideo(v EventVideoGenerateUsageWithoutInputVideo) OptEventVideoGenerateUsageWithoutInputVideo {
+	return OptEventVideoGenerateUsageWithoutInputVideo{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptEventVideoGenerateUsageWithoutInputVideo is optional EventVideoGenerateUsageWithoutInputVideo.
+type OptEventVideoGenerateUsageWithoutInputVideo struct {
+	Value EventVideoGenerateUsageWithoutInputVideo
+	Set   bool
+}
+
+// IsSet returns true if OptEventVideoGenerateUsageWithoutInputVideo was set.
+func (o OptEventVideoGenerateUsageWithoutInputVideo) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptEventVideoGenerateUsageWithoutInputVideo) Reset() {
+	var v EventVideoGenerateUsageWithoutInputVideo
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptEventVideoGenerateUsageWithoutInputVideo) SetTo(v EventVideoGenerateUsageWithoutInputVideo) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptEventVideoGenerateUsageWithoutInputVideo) Get() (v EventVideoGenerateUsageWithoutInputVideo, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptEventVideoGenerateUsageWithoutInputVideo) Or(d EventVideoGenerateUsageWithoutInputVideo) EventVideoGenerateUsageWithoutInputVideo {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptFloat64 returns new OptFloat64 with value set to v.
 func NewOptFloat64(v float64) OptFloat64 {
 	return OptFloat64{
@@ -6023,6 +11075,144 @@ func (o OptForkedFrom) Or(d ForkedFrom) ForkedFrom {
 	return d
 }
 
+// NewOptHookError returns new OptHookError with value set to v.
+func NewOptHookError(v HookError) OptHookError {
+	return OptHookError{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptHookError is optional HookError.
+type OptHookError struct {
+	Value HookError
+	Set   bool
+}
+
+// IsSet returns true if OptHookError was set.
+func (o OptHookError) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptHookError) Reset() {
+	var v HookError
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptHookError) SetTo(v HookError) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptHookError) Get() (v HookError, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptHookError) Or(d HookError) HookError {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptImageGenerateUsageImageGeneration returns new OptImageGenerateUsageImageGeneration with value set to v.
+func NewOptImageGenerateUsageImageGeneration(v ImageGenerateUsageImageGeneration) OptImageGenerateUsageImageGeneration {
+	return OptImageGenerateUsageImageGeneration{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptImageGenerateUsageImageGeneration is optional ImageGenerateUsageImageGeneration.
+type OptImageGenerateUsageImageGeneration struct {
+	Value ImageGenerateUsageImageGeneration
+	Set   bool
+}
+
+// IsSet returns true if OptImageGenerateUsageImageGeneration was set.
+func (o OptImageGenerateUsageImageGeneration) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptImageGenerateUsageImageGeneration) Reset() {
+	var v ImageGenerateUsageImageGeneration
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptImageGenerateUsageImageGeneration) SetTo(v ImageGenerateUsageImageGeneration) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptImageGenerateUsageImageGeneration) Get() (v ImageGenerateUsageImageGeneration, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptImageGenerateUsageImageGeneration) Or(d ImageGenerateUsageImageGeneration) ImageGenerateUsageImageGeneration {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptImageGenerateUsageLayerDecomposition returns new OptImageGenerateUsageLayerDecomposition with value set to v.
+func NewOptImageGenerateUsageLayerDecomposition(v ImageGenerateUsageLayerDecomposition) OptImageGenerateUsageLayerDecomposition {
+	return OptImageGenerateUsageLayerDecomposition{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptImageGenerateUsageLayerDecomposition is optional ImageGenerateUsageLayerDecomposition.
+type OptImageGenerateUsageLayerDecomposition struct {
+	Value ImageGenerateUsageLayerDecomposition
+	Set   bool
+}
+
+// IsSet returns true if OptImageGenerateUsageLayerDecomposition was set.
+func (o OptImageGenerateUsageLayerDecomposition) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptImageGenerateUsageLayerDecomposition) Reset() {
+	var v ImageGenerateUsageLayerDecomposition
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptImageGenerateUsageLayerDecomposition) SetTo(v ImageGenerateUsageLayerDecomposition) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptImageGenerateUsageLayerDecomposition) Get() (v ImageGenerateUsageLayerDecomposition, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptImageGenerateUsageLayerDecomposition) Or(d ImageGenerateUsageLayerDecomposition) ImageGenerateUsageLayerDecomposition {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptInt32 returns new OptInt32 with value set to v.
 func NewOptInt32(v int32) OptInt32 {
 	return OptInt32{
@@ -6155,6 +11345,144 @@ func (o OptListSessionsOrder) Get() (v ListSessionsOrder, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptListSessionsOrder) Or(d ListSessionsOrder) ListSessionsOrder {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptManagedAgentsUserCustomToolResultEventParamsAfterResult returns new OptManagedAgentsUserCustomToolResultEventParamsAfterResult with value set to v.
+func NewOptManagedAgentsUserCustomToolResultEventParamsAfterResult(v ManagedAgentsUserCustomToolResultEventParamsAfterResult) OptManagedAgentsUserCustomToolResultEventParamsAfterResult {
+	return OptManagedAgentsUserCustomToolResultEventParamsAfterResult{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptManagedAgentsUserCustomToolResultEventParamsAfterResult is optional ManagedAgentsUserCustomToolResultEventParamsAfterResult.
+type OptManagedAgentsUserCustomToolResultEventParamsAfterResult struct {
+	Value ManagedAgentsUserCustomToolResultEventParamsAfterResult
+	Set   bool
+}
+
+// IsSet returns true if OptManagedAgentsUserCustomToolResultEventParamsAfterResult was set.
+func (o OptManagedAgentsUserCustomToolResultEventParamsAfterResult) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptManagedAgentsUserCustomToolResultEventParamsAfterResult) Reset() {
+	var v ManagedAgentsUserCustomToolResultEventParamsAfterResult
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptManagedAgentsUserCustomToolResultEventParamsAfterResult) SetTo(v ManagedAgentsUserCustomToolResultEventParamsAfterResult) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptManagedAgentsUserCustomToolResultEventParamsAfterResult) Get() (v ManagedAgentsUserCustomToolResultEventParamsAfterResult, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptManagedAgentsUserCustomToolResultEventParamsAfterResult) Or(d ManagedAgentsUserCustomToolResultEventParamsAfterResult) ManagedAgentsUserCustomToolResultEventParamsAfterResult {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptManagedAgentsUserInterruptEventParamsScope returns new OptManagedAgentsUserInterruptEventParamsScope with value set to v.
+func NewOptManagedAgentsUserInterruptEventParamsScope(v ManagedAgentsUserInterruptEventParamsScope) OptManagedAgentsUserInterruptEventParamsScope {
+	return OptManagedAgentsUserInterruptEventParamsScope{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptManagedAgentsUserInterruptEventParamsScope is optional ManagedAgentsUserInterruptEventParamsScope.
+type OptManagedAgentsUserInterruptEventParamsScope struct {
+	Value ManagedAgentsUserInterruptEventParamsScope
+	Set   bool
+}
+
+// IsSet returns true if OptManagedAgentsUserInterruptEventParamsScope was set.
+func (o OptManagedAgentsUserInterruptEventParamsScope) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptManagedAgentsUserInterruptEventParamsScope) Reset() {
+	var v ManagedAgentsUserInterruptEventParamsScope
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptManagedAgentsUserInterruptEventParamsScope) SetTo(v ManagedAgentsUserInterruptEventParamsScope) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptManagedAgentsUserInterruptEventParamsScope) Get() (v ManagedAgentsUserInterruptEventParamsScope, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptManagedAgentsUserInterruptEventParamsScope) Or(d ManagedAgentsUserInterruptEventParamsScope) ManagedAgentsUserInterruptEventParamsScope {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptManagedAgentsUserMessageEventParamsAdditionalContext returns new OptManagedAgentsUserMessageEventParamsAdditionalContext with value set to v.
+func NewOptManagedAgentsUserMessageEventParamsAdditionalContext(v ManagedAgentsUserMessageEventParamsAdditionalContext) OptManagedAgentsUserMessageEventParamsAdditionalContext {
+	return OptManagedAgentsUserMessageEventParamsAdditionalContext{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptManagedAgentsUserMessageEventParamsAdditionalContext is optional ManagedAgentsUserMessageEventParamsAdditionalContext.
+type OptManagedAgentsUserMessageEventParamsAdditionalContext struct {
+	Value ManagedAgentsUserMessageEventParamsAdditionalContext
+	Set   bool
+}
+
+// IsSet returns true if OptManagedAgentsUserMessageEventParamsAdditionalContext was set.
+func (o OptManagedAgentsUserMessageEventParamsAdditionalContext) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptManagedAgentsUserMessageEventParamsAdditionalContext) Reset() {
+	var v ManagedAgentsUserMessageEventParamsAdditionalContext
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptManagedAgentsUserMessageEventParamsAdditionalContext) SetTo(v ManagedAgentsUserMessageEventParamsAdditionalContext) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptManagedAgentsUserMessageEventParamsAdditionalContext) Get() (v ManagedAgentsUserMessageEventParamsAdditionalContext, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptManagedAgentsUserMessageEventParamsAdditionalContext) Or(d ManagedAgentsUserMessageEventParamsAdditionalContext) ManagedAgentsUserMessageEventParamsAdditionalContext {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -6528,6 +11856,69 @@ func (o OptNilAgentContextManagementPolicies) Get() (v AgentContextManagementPol
 
 // Or returns value if set, or given parameter if does not.
 func (o OptNilAgentContextManagementPolicies) Or(d AgentContextManagementPolicies) AgentContextManagementPolicies {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNilBool returns new OptNilBool with value set to v.
+func NewOptNilBool(v bool) OptNilBool {
+	return OptNilBool{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilBool is optional nullable bool.
+type OptNilBool struct {
+	Value bool
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilBool was set.
+func (o OptNilBool) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilBool) Reset() {
+	var v bool
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilBool) SetTo(v bool) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilBool) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilBool) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v bool
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilBool) Get() (v bool, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilBool) Or(d bool) bool {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -6975,6 +12366,52 @@ func (o OptNilTagArray) Or(d []Tag) []Tag {
 	return d
 }
 
+// NewOptOutputSpanHookResultPayload returns new OptOutputSpanHookResultPayload with value set to v.
+func NewOptOutputSpanHookResultPayload(v OutputSpanHookResultPayload) OptOutputSpanHookResultPayload {
+	return OptOutputSpanHookResultPayload{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptOutputSpanHookResultPayload is optional OutputSpanHookResultPayload.
+type OptOutputSpanHookResultPayload struct {
+	Value OutputSpanHookResultPayload
+	Set   bool
+}
+
+// IsSet returns true if OptOutputSpanHookResultPayload was set.
+func (o OptOutputSpanHookResultPayload) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptOutputSpanHookResultPayload) Reset() {
+	var v OutputSpanHookResultPayload
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptOutputSpanHookResultPayload) SetTo(v OutputSpanHookResultPayload) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptOutputSpanHookResultPayload) Get() (v OutputSpanHookResultPayload, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptOutputSpanHookResultPayload) Or(d OutputSpanHookResultPayload) OutputSpanHookResultPayload {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptOverrideTokenLimits returns new OptOverrideTokenLimits with value set to v.
 func NewOptOverrideTokenLimits(v OverrideTokenLimits) OptOverrideTokenLimits {
 	return OptOverrideTokenLimits{
@@ -7205,6 +12642,144 @@ func (o OptSessionStats) Or(d SessionStats) SessionStats {
 	return d
 }
 
+// NewOptSessionUpdatedEventMetadata returns new OptSessionUpdatedEventMetadata with value set to v.
+func NewOptSessionUpdatedEventMetadata(v SessionUpdatedEventMetadata) OptSessionUpdatedEventMetadata {
+	return OptSessionUpdatedEventMetadata{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptSessionUpdatedEventMetadata is optional SessionUpdatedEventMetadata.
+type OptSessionUpdatedEventMetadata struct {
+	Value SessionUpdatedEventMetadata
+	Set   bool
+}
+
+// IsSet returns true if OptSessionUpdatedEventMetadata was set.
+func (o OptSessionUpdatedEventMetadata) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptSessionUpdatedEventMetadata) Reset() {
+	var v SessionUpdatedEventMetadata
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptSessionUpdatedEventMetadata) SetTo(v SessionUpdatedEventMetadata) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptSessionUpdatedEventMetadata) Get() (v SessionUpdatedEventMetadata, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptSessionUpdatedEventMetadata) Or(d SessionUpdatedEventMetadata) SessionUpdatedEventMetadata {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptSpanHookPayload returns new OptSpanHookPayload with value set to v.
+func NewOptSpanHookPayload(v SpanHookPayload) OptSpanHookPayload {
+	return OptSpanHookPayload{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptSpanHookPayload is optional SpanHookPayload.
+type OptSpanHookPayload struct {
+	Value SpanHookPayload
+	Set   bool
+}
+
+// IsSet returns true if OptSpanHookPayload was set.
+func (o OptSpanHookPayload) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptSpanHookPayload) Reset() {
+	var v SpanHookPayload
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptSpanHookPayload) SetTo(v SpanHookPayload) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptSpanHookPayload) Get() (v SpanHookPayload, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptSpanHookPayload) Or(d SpanHookPayload) SpanHookPayload {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptSpanModelUsage returns new OptSpanModelUsage with value set to v.
+func NewOptSpanModelUsage(v SpanModelUsage) OptSpanModelUsage {
+	return OptSpanModelUsage{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptSpanModelUsage is optional SpanModelUsage.
+type OptSpanModelUsage struct {
+	Value SpanModelUsage
+	Set   bool
+}
+
+// IsSet returns true if OptSpanModelUsage was set.
+func (o OptSpanModelUsage) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptSpanModelUsage) Reset() {
+	var v SpanModelUsage
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptSpanModelUsage) SetTo(v SpanModelUsage) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptSpanModelUsage) Get() (v SpanModelUsage, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptSpanModelUsage) Or(d SpanModelUsage) SpanModelUsage {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptString returns new OptString with value set to v.
 func NewOptString(v string) OptString {
 	return OptString{
@@ -7249,6 +12824,2281 @@ func (o OptString) Or(d string) string {
 		return v
 	}
 	return d
+}
+
+// NewOptToolErrorDetail returns new OptToolErrorDetail with value set to v.
+func NewOptToolErrorDetail(v ToolErrorDetail) OptToolErrorDetail {
+	return OptToolErrorDetail{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptToolErrorDetail is optional ToolErrorDetail.
+type OptToolErrorDetail struct {
+	Value ToolErrorDetail
+	Set   bool
+}
+
+// IsSet returns true if OptToolErrorDetail was set.
+func (o OptToolErrorDetail) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptToolErrorDetail) Reset() {
+	var v ToolErrorDetail
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptToolErrorDetail) SetTo(v ToolErrorDetail) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptToolErrorDetail) Get() (v ToolErrorDetail, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptToolErrorDetail) Or(d ToolErrorDetail) ToolErrorDetail {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptToolModelInfo returns new OptToolModelInfo with value set to v.
+func NewOptToolModelInfo(v ToolModelInfo) OptToolModelInfo {
+	return OptToolModelInfo{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptToolModelInfo is optional ToolModelInfo.
+type OptToolModelInfo struct {
+	Value ToolModelInfo
+	Set   bool
+}
+
+// IsSet returns true if OptToolModelInfo was set.
+func (o OptToolModelInfo) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptToolModelInfo) Reset() {
+	var v ToolModelInfo
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptToolModelInfo) SetTo(v ToolModelInfo) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptToolModelInfo) Get() (v ToolModelInfo, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptToolModelInfo) Or(d ToolModelInfo) ToolModelInfo {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptToolResultDetail returns new OptToolResultDetail with value set to v.
+func NewOptToolResultDetail(v ToolResultDetail) OptToolResultDetail {
+	return OptToolResultDetail{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptToolResultDetail is optional ToolResultDetail.
+type OptToolResultDetail struct {
+	Value ToolResultDetail
+	Set   bool
+}
+
+// IsSet returns true if OptToolResultDetail was set.
+func (o OptToolResultDetail) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptToolResultDetail) Reset() {
+	var v ToolResultDetail
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptToolResultDetail) SetTo(v ToolResultDetail) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptToolResultDetail) Get() (v ToolResultDetail, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptToolResultDetail) Or(d ToolResultDetail) ToolResultDetail {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptToolResultDetailUsage returns new OptToolResultDetailUsage with value set to v.
+func NewOptToolResultDetailUsage(v ToolResultDetailUsage) OptToolResultDetailUsage {
+	return OptToolResultDetailUsage{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptToolResultDetailUsage is optional ToolResultDetailUsage.
+type OptToolResultDetailUsage struct {
+	Value ToolResultDetailUsage
+	Set   bool
+}
+
+// IsSet returns true if OptToolResultDetailUsage was set.
+func (o OptToolResultDetailUsage) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptToolResultDetailUsage) Reset() {
+	var v ToolResultDetailUsage
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptToolResultDetailUsage) SetTo(v ToolResultDetailUsage) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptToolResultDetailUsage) Get() (v ToolResultDetailUsage, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptToolResultDetailUsage) Or(d ToolResultDetailUsage) ToolResultDetailUsage {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptToolUseDetail returns new OptToolUseDetail with value set to v.
+func NewOptToolUseDetail(v ToolUseDetail) OptToolUseDetail {
+	return OptToolUseDetail{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptToolUseDetail is optional ToolUseDetail.
+type OptToolUseDetail struct {
+	Value ToolUseDetail
+	Set   bool
+}
+
+// IsSet returns true if OptToolUseDetail was set.
+func (o OptToolUseDetail) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptToolUseDetail) Reset() {
+	var v ToolUseDetail
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptToolUseDetail) SetTo(v ToolUseDetail) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptToolUseDetail) Get() (v ToolUseDetail, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptToolUseDetail) Or(d ToolUseDetail) ToolUseDetail {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptUserMessageEventAdditionalContext returns new OptUserMessageEventAdditionalContext with value set to v.
+func NewOptUserMessageEventAdditionalContext(v UserMessageEventAdditionalContext) OptUserMessageEventAdditionalContext {
+	return OptUserMessageEventAdditionalContext{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptUserMessageEventAdditionalContext is optional UserMessageEventAdditionalContext.
+type OptUserMessageEventAdditionalContext struct {
+	Value UserMessageEventAdditionalContext
+	Set   bool
+}
+
+// IsSet returns true if OptUserMessageEventAdditionalContext was set.
+func (o OptUserMessageEventAdditionalContext) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptUserMessageEventAdditionalContext) Reset() {
+	var v UserMessageEventAdditionalContext
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptUserMessageEventAdditionalContext) SetTo(v UserMessageEventAdditionalContext) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptUserMessageEventAdditionalContext) Get() (v UserMessageEventAdditionalContext, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptUserMessageEventAdditionalContext) Or(d UserMessageEventAdditionalContext) UserMessageEventAdditionalContext {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// Ref: #/components/schemas/OutputAudioSource
+type OutputAudioSource struct {
+	OneOf OutputAudioSourceSum
+}
+
+// GetOneOf returns the value of OneOf.
+func (s *OutputAudioSource) GetOneOf() OutputAudioSourceSum {
+	return s.OneOf
+}
+
+// SetOneOf sets the value of OneOf.
+func (s *OutputAudioSource) SetOneOf(val OutputAudioSourceSum) {
+	s.OneOf = val
+}
+
+// OutputAudioSourceSum represents sum type.
+type OutputAudioSourceSum struct {
+	// Only populated for unknown wire variants; no known member is selected.
+	unknownType       string
+	unknownJSON       string
+	Type              OutputAudioSourceSumType // switch on this field
+	Base64AudioSource Base64AudioSource
+	UrlAudioSource    UrlAudioSource
+	FileAudioSource   FileAudioSource
+}
+
+// GetUnknown returns the discriminator and original JSON for an unknown variant.
+// The bool is false for known variants and zero values. Explicit validation
+// remains strict; selecting a known member makes the fallback inactive.
+func (s OutputAudioSourceSum) GetUnknown() (string, string, bool) {
+	if s.Type != "" || s.unknownType == "" {
+		return "", "", false
+	}
+	return s.unknownType, s.unknownJSON, true
+}
+
+// OutputAudioSourceSumType is oneOf type of OutputAudioSourceSum.
+type OutputAudioSourceSumType string
+
+// Possible values for OutputAudioSourceSumType.
+const (
+	Base64AudioSourceOutputAudioSourceSum OutputAudioSourceSumType = "base64"
+	UrlAudioSourceOutputAudioSourceSum    OutputAudioSourceSumType = "url"
+	FileAudioSourceOutputAudioSourceSum   OutputAudioSourceSumType = "file"
+)
+
+// IsBase64AudioSource reports whether OutputAudioSourceSum is Base64AudioSource.
+func (s OutputAudioSourceSum) IsBase64AudioSource() bool {
+	return s.Type == Base64AudioSourceOutputAudioSourceSum
+}
+
+// IsUrlAudioSource reports whether OutputAudioSourceSum is UrlAudioSource.
+func (s OutputAudioSourceSum) IsUrlAudioSource() bool {
+	return s.Type == UrlAudioSourceOutputAudioSourceSum
+}
+
+// IsFileAudioSource reports whether OutputAudioSourceSum is FileAudioSource.
+func (s OutputAudioSourceSum) IsFileAudioSource() bool {
+	return s.Type == FileAudioSourceOutputAudioSourceSum
+}
+
+// SetBase64AudioSource sets OutputAudioSourceSum to Base64AudioSource.
+func (s *OutputAudioSourceSum) SetBase64AudioSource(v Base64AudioSource) {
+	s.Type = Base64AudioSourceOutputAudioSourceSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.Base64AudioSource = v
+}
+
+// GetBase64AudioSource returns Base64AudioSource and true boolean if OutputAudioSourceSum is Base64AudioSource.
+func (s OutputAudioSourceSum) GetBase64AudioSource() (v Base64AudioSource, ok bool) {
+	if !s.IsBase64AudioSource() {
+		return v, false
+	}
+	return s.Base64AudioSource, true
+}
+
+// NewBase64AudioSourceOutputAudioSourceSum returns new OutputAudioSourceSum from Base64AudioSource.
+func NewBase64AudioSourceOutputAudioSourceSum(v Base64AudioSource) OutputAudioSourceSum {
+	var s OutputAudioSourceSum
+	s.SetBase64AudioSource(v)
+	return s
+}
+
+// SetUrlAudioSource sets OutputAudioSourceSum to UrlAudioSource.
+func (s *OutputAudioSourceSum) SetUrlAudioSource(v UrlAudioSource) {
+	s.Type = UrlAudioSourceOutputAudioSourceSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.UrlAudioSource = v
+}
+
+// GetUrlAudioSource returns UrlAudioSource and true boolean if OutputAudioSourceSum is UrlAudioSource.
+func (s OutputAudioSourceSum) GetUrlAudioSource() (v UrlAudioSource, ok bool) {
+	if !s.IsUrlAudioSource() {
+		return v, false
+	}
+	return s.UrlAudioSource, true
+}
+
+// NewUrlAudioSourceOutputAudioSourceSum returns new OutputAudioSourceSum from UrlAudioSource.
+func NewUrlAudioSourceOutputAudioSourceSum(v UrlAudioSource) OutputAudioSourceSum {
+	var s OutputAudioSourceSum
+	s.SetUrlAudioSource(v)
+	return s
+}
+
+// SetFileAudioSource sets OutputAudioSourceSum to FileAudioSource.
+func (s *OutputAudioSourceSum) SetFileAudioSource(v FileAudioSource) {
+	s.Type = FileAudioSourceOutputAudioSourceSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.FileAudioSource = v
+}
+
+// GetFileAudioSource returns FileAudioSource and true boolean if OutputAudioSourceSum is FileAudioSource.
+func (s OutputAudioSourceSum) GetFileAudioSource() (v FileAudioSource, ok bool) {
+	if !s.IsFileAudioSource() {
+		return v, false
+	}
+	return s.FileAudioSource, true
+}
+
+// NewFileAudioSourceOutputAudioSourceSum returns new OutputAudioSourceSum from FileAudioSource.
+func NewFileAudioSourceOutputAudioSourceSum(v FileAudioSource) OutputAudioSourceSum {
+	var s OutputAudioSourceSum
+	s.SetFileAudioSource(v)
+	return s
+}
+
+// 文档来源 tagged union：`base64` / `text` / `url` / `file`。
+// 用于 ManagedAgentsDocumentBlock.source。.
+// Ref: #/components/schemas/OutputDocumentSource
+type OutputDocumentSource struct {
+	OneOf OutputDocumentSourceSum
+}
+
+// GetOneOf returns the value of OneOf.
+func (s *OutputDocumentSource) GetOneOf() OutputDocumentSourceSum {
+	return s.OneOf
+}
+
+// SetOneOf sets the value of OneOf.
+func (s *OutputDocumentSource) SetOneOf(val OutputDocumentSourceSum) {
+	s.OneOf = val
+}
+
+// OutputDocumentSourceSum represents sum type.
+type OutputDocumentSourceSum struct {
+	// Only populated for unknown wire variants; no known member is selected.
+	unknownType             string
+	unknownJSON             string
+	Type                    OutputDocumentSourceSumType // switch on this field
+	Base64DocumentSource    Base64DocumentSource
+	PlainTextDocumentSource PlainTextDocumentSource
+	UrlDocumentSource       UrlDocumentSource
+	FileDocumentSource      FileDocumentSource
+}
+
+// GetUnknown returns the discriminator and original JSON for an unknown variant.
+// The bool is false for known variants and zero values. Explicit validation
+// remains strict; selecting a known member makes the fallback inactive.
+func (s OutputDocumentSourceSum) GetUnknown() (string, string, bool) {
+	if s.Type != "" || s.unknownType == "" {
+		return "", "", false
+	}
+	return s.unknownType, s.unknownJSON, true
+}
+
+// OutputDocumentSourceSumType is oneOf type of OutputDocumentSourceSum.
+type OutputDocumentSourceSumType string
+
+// Possible values for OutputDocumentSourceSumType.
+const (
+	Base64DocumentSourceOutputDocumentSourceSum    OutputDocumentSourceSumType = "base64"
+	PlainTextDocumentSourceOutputDocumentSourceSum OutputDocumentSourceSumType = "text"
+	UrlDocumentSourceOutputDocumentSourceSum       OutputDocumentSourceSumType = "url"
+	FileDocumentSourceOutputDocumentSourceSum      OutputDocumentSourceSumType = "file"
+)
+
+// IsBase64DocumentSource reports whether OutputDocumentSourceSum is Base64DocumentSource.
+func (s OutputDocumentSourceSum) IsBase64DocumentSource() bool {
+	return s.Type == Base64DocumentSourceOutputDocumentSourceSum
+}
+
+// IsPlainTextDocumentSource reports whether OutputDocumentSourceSum is PlainTextDocumentSource.
+func (s OutputDocumentSourceSum) IsPlainTextDocumentSource() bool {
+	return s.Type == PlainTextDocumentSourceOutputDocumentSourceSum
+}
+
+// IsUrlDocumentSource reports whether OutputDocumentSourceSum is UrlDocumentSource.
+func (s OutputDocumentSourceSum) IsUrlDocumentSource() bool {
+	return s.Type == UrlDocumentSourceOutputDocumentSourceSum
+}
+
+// IsFileDocumentSource reports whether OutputDocumentSourceSum is FileDocumentSource.
+func (s OutputDocumentSourceSum) IsFileDocumentSource() bool {
+	return s.Type == FileDocumentSourceOutputDocumentSourceSum
+}
+
+// SetBase64DocumentSource sets OutputDocumentSourceSum to Base64DocumentSource.
+func (s *OutputDocumentSourceSum) SetBase64DocumentSource(v Base64DocumentSource) {
+	s.Type = Base64DocumentSourceOutputDocumentSourceSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.Base64DocumentSource = v
+}
+
+// GetBase64DocumentSource returns Base64DocumentSource and true boolean if OutputDocumentSourceSum is Base64DocumentSource.
+func (s OutputDocumentSourceSum) GetBase64DocumentSource() (v Base64DocumentSource, ok bool) {
+	if !s.IsBase64DocumentSource() {
+		return v, false
+	}
+	return s.Base64DocumentSource, true
+}
+
+// NewBase64DocumentSourceOutputDocumentSourceSum returns new OutputDocumentSourceSum from Base64DocumentSource.
+func NewBase64DocumentSourceOutputDocumentSourceSum(v Base64DocumentSource) OutputDocumentSourceSum {
+	var s OutputDocumentSourceSum
+	s.SetBase64DocumentSource(v)
+	return s
+}
+
+// SetPlainTextDocumentSource sets OutputDocumentSourceSum to PlainTextDocumentSource.
+func (s *OutputDocumentSourceSum) SetPlainTextDocumentSource(v PlainTextDocumentSource) {
+	s.Type = PlainTextDocumentSourceOutputDocumentSourceSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.PlainTextDocumentSource = v
+}
+
+// GetPlainTextDocumentSource returns PlainTextDocumentSource and true boolean if OutputDocumentSourceSum is PlainTextDocumentSource.
+func (s OutputDocumentSourceSum) GetPlainTextDocumentSource() (v PlainTextDocumentSource, ok bool) {
+	if !s.IsPlainTextDocumentSource() {
+		return v, false
+	}
+	return s.PlainTextDocumentSource, true
+}
+
+// NewPlainTextDocumentSourceOutputDocumentSourceSum returns new OutputDocumentSourceSum from PlainTextDocumentSource.
+func NewPlainTextDocumentSourceOutputDocumentSourceSum(v PlainTextDocumentSource) OutputDocumentSourceSum {
+	var s OutputDocumentSourceSum
+	s.SetPlainTextDocumentSource(v)
+	return s
+}
+
+// SetUrlDocumentSource sets OutputDocumentSourceSum to UrlDocumentSource.
+func (s *OutputDocumentSourceSum) SetUrlDocumentSource(v UrlDocumentSource) {
+	s.Type = UrlDocumentSourceOutputDocumentSourceSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.UrlDocumentSource = v
+}
+
+// GetUrlDocumentSource returns UrlDocumentSource and true boolean if OutputDocumentSourceSum is UrlDocumentSource.
+func (s OutputDocumentSourceSum) GetUrlDocumentSource() (v UrlDocumentSource, ok bool) {
+	if !s.IsUrlDocumentSource() {
+		return v, false
+	}
+	return s.UrlDocumentSource, true
+}
+
+// NewUrlDocumentSourceOutputDocumentSourceSum returns new OutputDocumentSourceSum from UrlDocumentSource.
+func NewUrlDocumentSourceOutputDocumentSourceSum(v UrlDocumentSource) OutputDocumentSourceSum {
+	var s OutputDocumentSourceSum
+	s.SetUrlDocumentSource(v)
+	return s
+}
+
+// SetFileDocumentSource sets OutputDocumentSourceSum to FileDocumentSource.
+func (s *OutputDocumentSourceSum) SetFileDocumentSource(v FileDocumentSource) {
+	s.Type = FileDocumentSourceOutputDocumentSourceSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.FileDocumentSource = v
+}
+
+// GetFileDocumentSource returns FileDocumentSource and true boolean if OutputDocumentSourceSum is FileDocumentSource.
+func (s OutputDocumentSourceSum) GetFileDocumentSource() (v FileDocumentSource, ok bool) {
+	if !s.IsFileDocumentSource() {
+		return v, false
+	}
+	return s.FileDocumentSource, true
+}
+
+// NewFileDocumentSourceOutputDocumentSourceSum returns new OutputDocumentSourceSum from FileDocumentSource.
+func NewFileDocumentSourceOutputDocumentSourceSum(v FileDocumentSource) OutputDocumentSourceSum {
+	var s OutputDocumentSourceSum
+	s.SetFileDocumentSource(v)
+	return s
+}
+
+// 图片来源 tagged union：`base64` / `url` / `file`。
+// 用于 ManagedAgentsImageBlock.source。.
+// Ref: #/components/schemas/OutputImageSource
+type OutputImageSource struct {
+	OneOf OutputImageSourceSum
+}
+
+// GetOneOf returns the value of OneOf.
+func (s *OutputImageSource) GetOneOf() OutputImageSourceSum {
+	return s.OneOf
+}
+
+// SetOneOf sets the value of OneOf.
+func (s *OutputImageSource) SetOneOf(val OutputImageSourceSum) {
+	s.OneOf = val
+}
+
+// OutputImageSourceSum represents sum type.
+type OutputImageSourceSum struct {
+	// Only populated for unknown wire variants; no known member is selected.
+	unknownType       string
+	unknownJSON       string
+	Type              OutputImageSourceSumType // switch on this field
+	Base64ImageSource Base64ImageSource
+	UrlImageSource    UrlImageSource
+	FileImageSource   FileImageSource
+}
+
+// GetUnknown returns the discriminator and original JSON for an unknown variant.
+// The bool is false for known variants and zero values. Explicit validation
+// remains strict; selecting a known member makes the fallback inactive.
+func (s OutputImageSourceSum) GetUnknown() (string, string, bool) {
+	if s.Type != "" || s.unknownType == "" {
+		return "", "", false
+	}
+	return s.unknownType, s.unknownJSON, true
+}
+
+// OutputImageSourceSumType is oneOf type of OutputImageSourceSum.
+type OutputImageSourceSumType string
+
+// Possible values for OutputImageSourceSumType.
+const (
+	Base64ImageSourceOutputImageSourceSum OutputImageSourceSumType = "base64"
+	UrlImageSourceOutputImageSourceSum    OutputImageSourceSumType = "url"
+	FileImageSourceOutputImageSourceSum   OutputImageSourceSumType = "file"
+)
+
+// IsBase64ImageSource reports whether OutputImageSourceSum is Base64ImageSource.
+func (s OutputImageSourceSum) IsBase64ImageSource() bool {
+	return s.Type == Base64ImageSourceOutputImageSourceSum
+}
+
+// IsUrlImageSource reports whether OutputImageSourceSum is UrlImageSource.
+func (s OutputImageSourceSum) IsUrlImageSource() bool {
+	return s.Type == UrlImageSourceOutputImageSourceSum
+}
+
+// IsFileImageSource reports whether OutputImageSourceSum is FileImageSource.
+func (s OutputImageSourceSum) IsFileImageSource() bool {
+	return s.Type == FileImageSourceOutputImageSourceSum
+}
+
+// SetBase64ImageSource sets OutputImageSourceSum to Base64ImageSource.
+func (s *OutputImageSourceSum) SetBase64ImageSource(v Base64ImageSource) {
+	s.Type = Base64ImageSourceOutputImageSourceSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.Base64ImageSource = v
+}
+
+// GetBase64ImageSource returns Base64ImageSource and true boolean if OutputImageSourceSum is Base64ImageSource.
+func (s OutputImageSourceSum) GetBase64ImageSource() (v Base64ImageSource, ok bool) {
+	if !s.IsBase64ImageSource() {
+		return v, false
+	}
+	return s.Base64ImageSource, true
+}
+
+// NewBase64ImageSourceOutputImageSourceSum returns new OutputImageSourceSum from Base64ImageSource.
+func NewBase64ImageSourceOutputImageSourceSum(v Base64ImageSource) OutputImageSourceSum {
+	var s OutputImageSourceSum
+	s.SetBase64ImageSource(v)
+	return s
+}
+
+// SetUrlImageSource sets OutputImageSourceSum to UrlImageSource.
+func (s *OutputImageSourceSum) SetUrlImageSource(v UrlImageSource) {
+	s.Type = UrlImageSourceOutputImageSourceSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.UrlImageSource = v
+}
+
+// GetUrlImageSource returns UrlImageSource and true boolean if OutputImageSourceSum is UrlImageSource.
+func (s OutputImageSourceSum) GetUrlImageSource() (v UrlImageSource, ok bool) {
+	if !s.IsUrlImageSource() {
+		return v, false
+	}
+	return s.UrlImageSource, true
+}
+
+// NewUrlImageSourceOutputImageSourceSum returns new OutputImageSourceSum from UrlImageSource.
+func NewUrlImageSourceOutputImageSourceSum(v UrlImageSource) OutputImageSourceSum {
+	var s OutputImageSourceSum
+	s.SetUrlImageSource(v)
+	return s
+}
+
+// SetFileImageSource sets OutputImageSourceSum to FileImageSource.
+func (s *OutputImageSourceSum) SetFileImageSource(v FileImageSource) {
+	s.Type = FileImageSourceOutputImageSourceSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.FileImageSource = v
+}
+
+// GetFileImageSource returns FileImageSource and true boolean if OutputImageSourceSum is FileImageSource.
+func (s OutputImageSourceSum) GetFileImageSource() (v FileImageSource, ok bool) {
+	if !s.IsFileImageSource() {
+		return v, false
+	}
+	return s.FileImageSource, true
+}
+
+// NewFileImageSourceOutputImageSourceSum returns new OutputImageSourceSum from FileImageSource.
+func NewFileImageSourceOutputImageSourceSum(v FileImageSource) OutputImageSourceSum {
+	var s OutputImageSourceSum
+	s.SetFileImageSource(v)
+	return s
+}
+
+// `agent.message` 的流式预览标识。`id` 同时关联后续 `event_delta.event_id`
+// 与最终完整 `agent.message.id`。.
+// Ref: #/components/schemas/OutputManagedAgentsAgentMessagePreview
+type OutputManagedAgentsAgentMessagePreview struct {
+	// 被预览事件的 id。.
+	ID string `json:"id"`
+	// 固定 `"agent.message"`。.
+	Type OutputManagedAgentsAgentMessagePreviewType `json:"type"`
+}
+
+// GetID returns the value of ID.
+func (s *OutputManagedAgentsAgentMessagePreview) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *OutputManagedAgentsAgentMessagePreview) GetType() OutputManagedAgentsAgentMessagePreviewType {
+	return s.Type
+}
+
+// SetID sets the value of ID.
+func (s *OutputManagedAgentsAgentMessagePreview) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *OutputManagedAgentsAgentMessagePreview) SetType(val OutputManagedAgentsAgentMessagePreviewType) {
+	s.Type = val
+}
+
+// 固定 `"agent.message"`。.
+type OutputManagedAgentsAgentMessagePreviewType string
+
+const (
+	OutputManagedAgentsAgentMessagePreviewTypeAgentMessage OutputManagedAgentsAgentMessagePreviewType = "agent.message"
+)
+
+// AllValues returns all OutputManagedAgentsAgentMessagePreviewType values.
+func (OutputManagedAgentsAgentMessagePreviewType) AllValues() []OutputManagedAgentsAgentMessagePreviewType {
+	return []OutputManagedAgentsAgentMessagePreviewType{
+		OutputManagedAgentsAgentMessagePreviewTypeAgentMessage,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s OutputManagedAgentsAgentMessagePreviewType) MarshalText() ([]byte, error) {
+	switch s {
+	case OutputManagedAgentsAgentMessagePreviewTypeAgentMessage:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *OutputManagedAgentsAgentMessagePreviewType) UnmarshalText(data []byte) error {
+	switch OutputManagedAgentsAgentMessagePreviewType(data) {
+	case OutputManagedAgentsAgentMessagePreviewTypeAgentMessage:
+		*s = OutputManagedAgentsAgentMessagePreviewTypeAgentMessage
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// `agent.thinking` 的流式预览标识。`id` 同时关联后续 `event_delta.event_id`
+// 与最终完整 `agent.thinking.id`。.
+// Ref: #/components/schemas/OutputManagedAgentsAgentThinkingPreview
+type OutputManagedAgentsAgentThinkingPreview struct {
+	// 被预览事件的 id。.
+	ID string `json:"id"`
+	// 固定 `"agent.thinking"`。.
+	Type OutputManagedAgentsAgentThinkingPreviewType `json:"type"`
+}
+
+// GetID returns the value of ID.
+func (s *OutputManagedAgentsAgentThinkingPreview) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *OutputManagedAgentsAgentThinkingPreview) GetType() OutputManagedAgentsAgentThinkingPreviewType {
+	return s.Type
+}
+
+// SetID sets the value of ID.
+func (s *OutputManagedAgentsAgentThinkingPreview) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *OutputManagedAgentsAgentThinkingPreview) SetType(val OutputManagedAgentsAgentThinkingPreviewType) {
+	s.Type = val
+}
+
+// 固定 `"agent.thinking"`。.
+type OutputManagedAgentsAgentThinkingPreviewType string
+
+const (
+	OutputManagedAgentsAgentThinkingPreviewTypeAgentThinking OutputManagedAgentsAgentThinkingPreviewType = "agent.thinking"
+)
+
+// AllValues returns all OutputManagedAgentsAgentThinkingPreviewType values.
+func (OutputManagedAgentsAgentThinkingPreviewType) AllValues() []OutputManagedAgentsAgentThinkingPreviewType {
+	return []OutputManagedAgentsAgentThinkingPreviewType{
+		OutputManagedAgentsAgentThinkingPreviewTypeAgentThinking,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s OutputManagedAgentsAgentThinkingPreviewType) MarshalText() ([]byte, error) {
+	switch s {
+	case OutputManagedAgentsAgentThinkingPreviewTypeAgentThinking:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *OutputManagedAgentsAgentThinkingPreviewType) UnmarshalText(data []byte) error {
+	switch OutputManagedAgentsAgentThinkingPreviewType(data) {
+	case OutputManagedAgentsAgentThinkingPreviewTypeAgentThinking:
+		*s = OutputManagedAgentsAgentThinkingPreviewTypeAgentThinking
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/OutputManagedAgentsAudioBlock
+type OutputManagedAgentsAudioBlock struct {
+	Type   OutputManagedAgentsAudioBlockType `json:"type"`
+	Source OutputAudioSource                 `json:"source"`
+}
+
+// GetType returns the value of Type.
+func (s *OutputManagedAgentsAudioBlock) GetType() OutputManagedAgentsAudioBlockType {
+	return s.Type
+}
+
+// GetSource returns the value of Source.
+func (s *OutputManagedAgentsAudioBlock) GetSource() OutputAudioSource {
+	return s.Source
+}
+
+// SetType sets the value of Type.
+func (s *OutputManagedAgentsAudioBlock) SetType(val OutputManagedAgentsAudioBlockType) {
+	s.Type = val
+}
+
+// SetSource sets the value of Source.
+func (s *OutputManagedAgentsAudioBlock) SetSource(val OutputAudioSource) {
+	s.Source = val
+}
+
+type OutputManagedAgentsAudioBlockType string
+
+const (
+	OutputManagedAgentsAudioBlockTypeAudio OutputManagedAgentsAudioBlockType = "audio"
+)
+
+// AllValues returns all OutputManagedAgentsAudioBlockType values.
+func (OutputManagedAgentsAudioBlockType) AllValues() []OutputManagedAgentsAudioBlockType {
+	return []OutputManagedAgentsAudioBlockType{
+		OutputManagedAgentsAudioBlockTypeAudio,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s OutputManagedAgentsAudioBlockType) MarshalText() ([]byte, error) {
+	switch s {
+	case OutputManagedAgentsAudioBlockTypeAudio:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *OutputManagedAgentsAudioBlockType) UnmarshalText(data []byte) error {
+	switch OutputManagedAgentsAudioBlockType(data) {
+	case OutputManagedAgentsAudioBlockTypeAudio:
+		*s = OutputManagedAgentsAudioBlockTypeAudio
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// `event_delta.delta` 的 `content_delta` 载荷。`content` 是一个文本片段，
+// `index` 指定它落到最终事件 `content[]` 的位置。.
+// Ref: #/components/schemas/OutputManagedAgentsDeltaContent
+type OutputManagedAgentsDeltaContent struct {
+	// 固定 `"content_delta"`，区别于 Messages API 的 `content_block_delta`。.
+	Type OutputManagedAgentsDeltaContentType `json:"type"`
+	// 与最终 `agent.message.content[]` / `agent.thinking.content[]` 元素同形的文本片段。.
+	Content OutputManagedAgentsDeltaTextBlock `json:"content"`
+	// 最终 `content[]` 的下标。新 index 插入条目，已见过的 index 追加文本。
+	// 当前 agent-loop 总会写出该字段；公开层保留 optional 以兼容历史帧。.
+	Index OptInt32 `json:"index"`
+}
+
+// GetType returns the value of Type.
+func (s *OutputManagedAgentsDeltaContent) GetType() OutputManagedAgentsDeltaContentType {
+	return s.Type
+}
+
+// GetContent returns the value of Content.
+func (s *OutputManagedAgentsDeltaContent) GetContent() OutputManagedAgentsDeltaTextBlock {
+	return s.Content
+}
+
+// GetIndex returns the value of Index.
+func (s *OutputManagedAgentsDeltaContent) GetIndex() OptInt32 {
+	return s.Index
+}
+
+// SetType sets the value of Type.
+func (s *OutputManagedAgentsDeltaContent) SetType(val OutputManagedAgentsDeltaContentType) {
+	s.Type = val
+}
+
+// SetContent sets the value of Content.
+func (s *OutputManagedAgentsDeltaContent) SetContent(val OutputManagedAgentsDeltaTextBlock) {
+	s.Content = val
+}
+
+// SetIndex sets the value of Index.
+func (s *OutputManagedAgentsDeltaContent) SetIndex(val OptInt32) {
+	s.Index = val
+}
+
+// 固定 `"content_delta"`，区别于 Messages API 的 `content_block_delta`。.
+type OutputManagedAgentsDeltaContentType string
+
+const (
+	OutputManagedAgentsDeltaContentTypeContentDelta OutputManagedAgentsDeltaContentType = "content_delta"
+)
+
+// AllValues returns all OutputManagedAgentsDeltaContentType values.
+func (OutputManagedAgentsDeltaContentType) AllValues() []OutputManagedAgentsDeltaContentType {
+	return []OutputManagedAgentsDeltaContentType{
+		OutputManagedAgentsDeltaContentTypeContentDelta,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s OutputManagedAgentsDeltaContentType) MarshalText() ([]byte, error) {
+	switch s {
+	case OutputManagedAgentsDeltaContentTypeContentDelta:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *OutputManagedAgentsDeltaContentType) UnmarshalText(data []byte) error {
+	switch OutputManagedAgentsDeltaContentType(data) {
+	case OutputManagedAgentsDeltaContentTypeContentDelta:
+		*s = OutputManagedAgentsDeltaContentTypeContentDelta
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// `content_delta.content` 的文本片段。wire 形态与 buffered 事件中的 text block
+// 相同；单独建模可在直接引用时保留必需的 `type: "text"` discriminator。.
+// Ref: #/components/schemas/OutputManagedAgentsDeltaTextBlock
+type OutputManagedAgentsDeltaTextBlock struct {
+	// 固定 `"text"`。.
+	Type OutputManagedAgentsDeltaTextBlockType `json:"type"`
+	// 本帧新增的文本。.
+	Text string `json:"text"`
+}
+
+// GetType returns the value of Type.
+func (s *OutputManagedAgentsDeltaTextBlock) GetType() OutputManagedAgentsDeltaTextBlockType {
+	return s.Type
+}
+
+// GetText returns the value of Text.
+func (s *OutputManagedAgentsDeltaTextBlock) GetText() string {
+	return s.Text
+}
+
+// SetType sets the value of Type.
+func (s *OutputManagedAgentsDeltaTextBlock) SetType(val OutputManagedAgentsDeltaTextBlockType) {
+	s.Type = val
+}
+
+// SetText sets the value of Text.
+func (s *OutputManagedAgentsDeltaTextBlock) SetText(val string) {
+	s.Text = val
+}
+
+// 固定 `"text"`。.
+type OutputManagedAgentsDeltaTextBlockType string
+
+const (
+	OutputManagedAgentsDeltaTextBlockTypeText OutputManagedAgentsDeltaTextBlockType = "text"
+)
+
+// AllValues returns all OutputManagedAgentsDeltaTextBlockType values.
+func (OutputManagedAgentsDeltaTextBlockType) AllValues() []OutputManagedAgentsDeltaTextBlockType {
+	return []OutputManagedAgentsDeltaTextBlockType{
+		OutputManagedAgentsDeltaTextBlockTypeText,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s OutputManagedAgentsDeltaTextBlockType) MarshalText() ([]byte, error) {
+	switch s {
+	case OutputManagedAgentsDeltaTextBlockTypeText:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *OutputManagedAgentsDeltaTextBlockType) UnmarshalText(data []byte) error {
+	switch OutputManagedAgentsDeltaTextBlockType(data) {
+	case OutputManagedAgentsDeltaTextBlockTypeText:
+		*s = OutputManagedAgentsDeltaTextBlockTypeText
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// 文档块。.
+// Ref: #/components/schemas/OutputManagedAgentsDocumentBlock
+type OutputManagedAgentsDocumentBlock struct {
+	Type OutputManagedAgentsDocumentBlockType `json:"type"`
+	// 文档来源。.
+	Source OutputDocumentSource `json:"source"`
+	// 文档标题。.
+	Title OptString `json:"title"`
+	// 上下文说明。.
+	Context OptString `json:"context"`
+}
+
+// GetType returns the value of Type.
+func (s *OutputManagedAgentsDocumentBlock) GetType() OutputManagedAgentsDocumentBlockType {
+	return s.Type
+}
+
+// GetSource returns the value of Source.
+func (s *OutputManagedAgentsDocumentBlock) GetSource() OutputDocumentSource {
+	return s.Source
+}
+
+// GetTitle returns the value of Title.
+func (s *OutputManagedAgentsDocumentBlock) GetTitle() OptString {
+	return s.Title
+}
+
+// GetContext returns the value of Context.
+func (s *OutputManagedAgentsDocumentBlock) GetContext() OptString {
+	return s.Context
+}
+
+// SetType sets the value of Type.
+func (s *OutputManagedAgentsDocumentBlock) SetType(val OutputManagedAgentsDocumentBlockType) {
+	s.Type = val
+}
+
+// SetSource sets the value of Source.
+func (s *OutputManagedAgentsDocumentBlock) SetSource(val OutputDocumentSource) {
+	s.Source = val
+}
+
+// SetTitle sets the value of Title.
+func (s *OutputManagedAgentsDocumentBlock) SetTitle(val OptString) {
+	s.Title = val
+}
+
+// SetContext sets the value of Context.
+func (s *OutputManagedAgentsDocumentBlock) SetContext(val OptString) {
+	s.Context = val
+}
+
+type OutputManagedAgentsDocumentBlockType string
+
+const (
+	OutputManagedAgentsDocumentBlockTypeDocument OutputManagedAgentsDocumentBlockType = "document"
+)
+
+// AllValues returns all OutputManagedAgentsDocumentBlockType values.
+func (OutputManagedAgentsDocumentBlockType) AllValues() []OutputManagedAgentsDocumentBlockType {
+	return []OutputManagedAgentsDocumentBlockType{
+		OutputManagedAgentsDocumentBlockTypeDocument,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s OutputManagedAgentsDocumentBlockType) MarshalText() ([]byte, error) {
+	switch s {
+	case OutputManagedAgentsDocumentBlockTypeDocument:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *OutputManagedAgentsDocumentBlockType) UnmarshalText(data []byte) error {
+	switch OutputManagedAgentsDocumentBlockType(data) {
+	case OutputManagedAgentsDocumentBlockTypeDocument:
+		*s = OutputManagedAgentsDocumentBlockTypeDocument
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// 图片块。.
+// Ref: #/components/schemas/OutputManagedAgentsImageBlock
+type OutputManagedAgentsImageBlock struct {
+	Type OutputManagedAgentsImageBlockType `json:"type"`
+	// 图片来源。.
+	Source OutputImageSource `json:"source"`
+}
+
+// GetType returns the value of Type.
+func (s *OutputManagedAgentsImageBlock) GetType() OutputManagedAgentsImageBlockType {
+	return s.Type
+}
+
+// GetSource returns the value of Source.
+func (s *OutputManagedAgentsImageBlock) GetSource() OutputImageSource {
+	return s.Source
+}
+
+// SetType sets the value of Type.
+func (s *OutputManagedAgentsImageBlock) SetType(val OutputManagedAgentsImageBlockType) {
+	s.Type = val
+}
+
+// SetSource sets the value of Source.
+func (s *OutputManagedAgentsImageBlock) SetSource(val OutputImageSource) {
+	s.Source = val
+}
+
+type OutputManagedAgentsImageBlockType string
+
+const (
+	OutputManagedAgentsImageBlockTypeImage OutputManagedAgentsImageBlockType = "image"
+)
+
+// AllValues returns all OutputManagedAgentsImageBlockType values.
+func (OutputManagedAgentsImageBlockType) AllValues() []OutputManagedAgentsImageBlockType {
+	return []OutputManagedAgentsImageBlockType{
+		OutputManagedAgentsImageBlockTypeImage,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s OutputManagedAgentsImageBlockType) MarshalText() ([]byte, error) {
+	switch s {
+	case OutputManagedAgentsImageBlockTypeImage:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *OutputManagedAgentsImageBlockType) UnmarshalText(data []byte) error {
+	switch OutputManagedAgentsImageBlockType(data) {
+	case OutputManagedAgentsImageBlockTypeImage:
+		*s = OutputManagedAgentsImageBlockTypeImage
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// `user.message` 的 content 列表元素 tagged union（discriminator = `type`）。
+// 支持 5 种模态：`text` / `image` / `document` / `video` / `audio`。.
+// Ref: #/components/schemas/OutputManagedAgentsMessageContentBlock
+type OutputManagedAgentsMessageContentBlock struct {
+	OneOf OutputManagedAgentsMessageContentBlockSum
+}
+
+// GetOneOf returns the value of OneOf.
+func (s *OutputManagedAgentsMessageContentBlock) GetOneOf() OutputManagedAgentsMessageContentBlockSum {
+	return s.OneOf
+}
+
+// SetOneOf sets the value of OneOf.
+func (s *OutputManagedAgentsMessageContentBlock) SetOneOf(val OutputManagedAgentsMessageContentBlockSum) {
+	s.OneOf = val
+}
+
+// OutputManagedAgentsMessageContentBlockSum represents sum type.
+type OutputManagedAgentsMessageContentBlockSum struct {
+	// Only populated for unknown wire variants; no known member is selected.
+	unknownType                      string
+	unknownJSON                      string
+	Type                             OutputManagedAgentsMessageContentBlockSumType // switch on this field
+	ManagedAgentsTextBlock           ManagedAgentsTextBlock
+	OutputManagedAgentsImageBlock    OutputManagedAgentsImageBlock
+	OutputManagedAgentsDocumentBlock OutputManagedAgentsDocumentBlock
+	OutputManagedAgentsVideoBlock    OutputManagedAgentsVideoBlock
+	OutputManagedAgentsAudioBlock    OutputManagedAgentsAudioBlock
+}
+
+// GetUnknown returns the discriminator and original JSON for an unknown variant.
+// The bool is false for known variants and zero values. Explicit validation
+// remains strict; selecting a known member makes the fallback inactive.
+func (s OutputManagedAgentsMessageContentBlockSum) GetUnknown() (string, string, bool) {
+	if s.Type != "" || s.unknownType == "" {
+		return "", "", false
+	}
+	return s.unknownType, s.unknownJSON, true
+}
+
+// OutputManagedAgentsMessageContentBlockSumType is oneOf type of OutputManagedAgentsMessageContentBlockSum.
+type OutputManagedAgentsMessageContentBlockSumType string
+
+// Possible values for OutputManagedAgentsMessageContentBlockSumType.
+const (
+	ManagedAgentsTextBlockOutputManagedAgentsMessageContentBlockSum           OutputManagedAgentsMessageContentBlockSumType = "text"
+	OutputManagedAgentsImageBlockOutputManagedAgentsMessageContentBlockSum    OutputManagedAgentsMessageContentBlockSumType = "image"
+	OutputManagedAgentsDocumentBlockOutputManagedAgentsMessageContentBlockSum OutputManagedAgentsMessageContentBlockSumType = "document"
+	OutputManagedAgentsVideoBlockOutputManagedAgentsMessageContentBlockSum    OutputManagedAgentsMessageContentBlockSumType = "video"
+	OutputManagedAgentsAudioBlockOutputManagedAgentsMessageContentBlockSum    OutputManagedAgentsMessageContentBlockSumType = "audio"
+)
+
+// IsManagedAgentsTextBlock reports whether OutputManagedAgentsMessageContentBlockSum is ManagedAgentsTextBlock.
+func (s OutputManagedAgentsMessageContentBlockSum) IsManagedAgentsTextBlock() bool {
+	return s.Type == ManagedAgentsTextBlockOutputManagedAgentsMessageContentBlockSum
+}
+
+// IsOutputManagedAgentsImageBlock reports whether OutputManagedAgentsMessageContentBlockSum is OutputManagedAgentsImageBlock.
+func (s OutputManagedAgentsMessageContentBlockSum) IsOutputManagedAgentsImageBlock() bool {
+	return s.Type == OutputManagedAgentsImageBlockOutputManagedAgentsMessageContentBlockSum
+}
+
+// IsOutputManagedAgentsDocumentBlock reports whether OutputManagedAgentsMessageContentBlockSum is OutputManagedAgentsDocumentBlock.
+func (s OutputManagedAgentsMessageContentBlockSum) IsOutputManagedAgentsDocumentBlock() bool {
+	return s.Type == OutputManagedAgentsDocumentBlockOutputManagedAgentsMessageContentBlockSum
+}
+
+// IsOutputManagedAgentsVideoBlock reports whether OutputManagedAgentsMessageContentBlockSum is OutputManagedAgentsVideoBlock.
+func (s OutputManagedAgentsMessageContentBlockSum) IsOutputManagedAgentsVideoBlock() bool {
+	return s.Type == OutputManagedAgentsVideoBlockOutputManagedAgentsMessageContentBlockSum
+}
+
+// IsOutputManagedAgentsAudioBlock reports whether OutputManagedAgentsMessageContentBlockSum is OutputManagedAgentsAudioBlock.
+func (s OutputManagedAgentsMessageContentBlockSum) IsOutputManagedAgentsAudioBlock() bool {
+	return s.Type == OutputManagedAgentsAudioBlockOutputManagedAgentsMessageContentBlockSum
+}
+
+// SetManagedAgentsTextBlock sets OutputManagedAgentsMessageContentBlockSum to ManagedAgentsTextBlock.
+func (s *OutputManagedAgentsMessageContentBlockSum) SetManagedAgentsTextBlock(v ManagedAgentsTextBlock) {
+	s.Type = ManagedAgentsTextBlockOutputManagedAgentsMessageContentBlockSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.ManagedAgentsTextBlock = v
+}
+
+// GetManagedAgentsTextBlock returns ManagedAgentsTextBlock and true boolean if OutputManagedAgentsMessageContentBlockSum is ManagedAgentsTextBlock.
+func (s OutputManagedAgentsMessageContentBlockSum) GetManagedAgentsTextBlock() (v ManagedAgentsTextBlock, ok bool) {
+	if !s.IsManagedAgentsTextBlock() {
+		return v, false
+	}
+	return s.ManagedAgentsTextBlock, true
+}
+
+// NewManagedAgentsTextBlockOutputManagedAgentsMessageContentBlockSum returns new OutputManagedAgentsMessageContentBlockSum from ManagedAgentsTextBlock.
+func NewManagedAgentsTextBlockOutputManagedAgentsMessageContentBlockSum(v ManagedAgentsTextBlock) OutputManagedAgentsMessageContentBlockSum {
+	var s OutputManagedAgentsMessageContentBlockSum
+	s.SetManagedAgentsTextBlock(v)
+	return s
+}
+
+// SetOutputManagedAgentsImageBlock sets OutputManagedAgentsMessageContentBlockSum to OutputManagedAgentsImageBlock.
+func (s *OutputManagedAgentsMessageContentBlockSum) SetOutputManagedAgentsImageBlock(v OutputManagedAgentsImageBlock) {
+	s.Type = OutputManagedAgentsImageBlockOutputManagedAgentsMessageContentBlockSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.OutputManagedAgentsImageBlock = v
+}
+
+// GetOutputManagedAgentsImageBlock returns OutputManagedAgentsImageBlock and true boolean if OutputManagedAgentsMessageContentBlockSum is OutputManagedAgentsImageBlock.
+func (s OutputManagedAgentsMessageContentBlockSum) GetOutputManagedAgentsImageBlock() (v OutputManagedAgentsImageBlock, ok bool) {
+	if !s.IsOutputManagedAgentsImageBlock() {
+		return v, false
+	}
+	return s.OutputManagedAgentsImageBlock, true
+}
+
+// NewOutputManagedAgentsImageBlockOutputManagedAgentsMessageContentBlockSum returns new OutputManagedAgentsMessageContentBlockSum from OutputManagedAgentsImageBlock.
+func NewOutputManagedAgentsImageBlockOutputManagedAgentsMessageContentBlockSum(v OutputManagedAgentsImageBlock) OutputManagedAgentsMessageContentBlockSum {
+	var s OutputManagedAgentsMessageContentBlockSum
+	s.SetOutputManagedAgentsImageBlock(v)
+	return s
+}
+
+// SetOutputManagedAgentsDocumentBlock sets OutputManagedAgentsMessageContentBlockSum to OutputManagedAgentsDocumentBlock.
+func (s *OutputManagedAgentsMessageContentBlockSum) SetOutputManagedAgentsDocumentBlock(v OutputManagedAgentsDocumentBlock) {
+	s.Type = OutputManagedAgentsDocumentBlockOutputManagedAgentsMessageContentBlockSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.OutputManagedAgentsDocumentBlock = v
+}
+
+// GetOutputManagedAgentsDocumentBlock returns OutputManagedAgentsDocumentBlock and true boolean if OutputManagedAgentsMessageContentBlockSum is OutputManagedAgentsDocumentBlock.
+func (s OutputManagedAgentsMessageContentBlockSum) GetOutputManagedAgentsDocumentBlock() (v OutputManagedAgentsDocumentBlock, ok bool) {
+	if !s.IsOutputManagedAgentsDocumentBlock() {
+		return v, false
+	}
+	return s.OutputManagedAgentsDocumentBlock, true
+}
+
+// NewOutputManagedAgentsDocumentBlockOutputManagedAgentsMessageContentBlockSum returns new OutputManagedAgentsMessageContentBlockSum from OutputManagedAgentsDocumentBlock.
+func NewOutputManagedAgentsDocumentBlockOutputManagedAgentsMessageContentBlockSum(v OutputManagedAgentsDocumentBlock) OutputManagedAgentsMessageContentBlockSum {
+	var s OutputManagedAgentsMessageContentBlockSum
+	s.SetOutputManagedAgentsDocumentBlock(v)
+	return s
+}
+
+// SetOutputManagedAgentsVideoBlock sets OutputManagedAgentsMessageContentBlockSum to OutputManagedAgentsVideoBlock.
+func (s *OutputManagedAgentsMessageContentBlockSum) SetOutputManagedAgentsVideoBlock(v OutputManagedAgentsVideoBlock) {
+	s.Type = OutputManagedAgentsVideoBlockOutputManagedAgentsMessageContentBlockSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.OutputManagedAgentsVideoBlock = v
+}
+
+// GetOutputManagedAgentsVideoBlock returns OutputManagedAgentsVideoBlock and true boolean if OutputManagedAgentsMessageContentBlockSum is OutputManagedAgentsVideoBlock.
+func (s OutputManagedAgentsMessageContentBlockSum) GetOutputManagedAgentsVideoBlock() (v OutputManagedAgentsVideoBlock, ok bool) {
+	if !s.IsOutputManagedAgentsVideoBlock() {
+		return v, false
+	}
+	return s.OutputManagedAgentsVideoBlock, true
+}
+
+// NewOutputManagedAgentsVideoBlockOutputManagedAgentsMessageContentBlockSum returns new OutputManagedAgentsMessageContentBlockSum from OutputManagedAgentsVideoBlock.
+func NewOutputManagedAgentsVideoBlockOutputManagedAgentsMessageContentBlockSum(v OutputManagedAgentsVideoBlock) OutputManagedAgentsMessageContentBlockSum {
+	var s OutputManagedAgentsMessageContentBlockSum
+	s.SetOutputManagedAgentsVideoBlock(v)
+	return s
+}
+
+// SetOutputManagedAgentsAudioBlock sets OutputManagedAgentsMessageContentBlockSum to OutputManagedAgentsAudioBlock.
+func (s *OutputManagedAgentsMessageContentBlockSum) SetOutputManagedAgentsAudioBlock(v OutputManagedAgentsAudioBlock) {
+	s.Type = OutputManagedAgentsAudioBlockOutputManagedAgentsMessageContentBlockSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.OutputManagedAgentsAudioBlock = v
+}
+
+// GetOutputManagedAgentsAudioBlock returns OutputManagedAgentsAudioBlock and true boolean if OutputManagedAgentsMessageContentBlockSum is OutputManagedAgentsAudioBlock.
+func (s OutputManagedAgentsMessageContentBlockSum) GetOutputManagedAgentsAudioBlock() (v OutputManagedAgentsAudioBlock, ok bool) {
+	if !s.IsOutputManagedAgentsAudioBlock() {
+		return v, false
+	}
+	return s.OutputManagedAgentsAudioBlock, true
+}
+
+// NewOutputManagedAgentsAudioBlockOutputManagedAgentsMessageContentBlockSum returns new OutputManagedAgentsMessageContentBlockSum from OutputManagedAgentsAudioBlock.
+func NewOutputManagedAgentsAudioBlockOutputManagedAgentsMessageContentBlockSum(v OutputManagedAgentsAudioBlock) OutputManagedAgentsMessageContentBlockSum {
+	var s OutputManagedAgentsMessageContentBlockSum
+	s.SetOutputManagedAgentsAudioBlock(v)
+	return s
+}
+
+// 评测 rubric tagged union——`file` 引用 / 内联 `text`。.
+// Ref: #/components/schemas/OutputManagedAgentsRubric
+type OutputManagedAgentsRubric struct {
+	OneOf OutputManagedAgentsRubricSum
+}
+
+// GetOneOf returns the value of OneOf.
+func (s *OutputManagedAgentsRubric) GetOneOf() OutputManagedAgentsRubricSum {
+	return s.OneOf
+}
+
+// SetOneOf sets the value of OneOf.
+func (s *OutputManagedAgentsRubric) SetOneOf(val OutputManagedAgentsRubricSum) {
+	s.OneOf = val
+}
+
+// OutputManagedAgentsRubricSum represents sum type.
+type OutputManagedAgentsRubricSum struct {
+	// Only populated for unknown wire variants; no known member is selected.
+	unknownType                   string
+	unknownJSON                   string
+	Type                          OutputManagedAgentsRubricSumType // switch on this field
+	ManagedAgentsFileRubricParams ManagedAgentsFileRubricParams
+	ManagedAgentsTextRubricParams ManagedAgentsTextRubricParams
+}
+
+// GetUnknown returns the discriminator and original JSON for an unknown variant.
+// The bool is false for known variants and zero values. Explicit validation
+// remains strict; selecting a known member makes the fallback inactive.
+func (s OutputManagedAgentsRubricSum) GetUnknown() (string, string, bool) {
+	if s.Type != "" || s.unknownType == "" {
+		return "", "", false
+	}
+	return s.unknownType, s.unknownJSON, true
+}
+
+// OutputManagedAgentsRubricSumType is oneOf type of OutputManagedAgentsRubricSum.
+type OutputManagedAgentsRubricSumType string
+
+// Possible values for OutputManagedAgentsRubricSumType.
+const (
+	ManagedAgentsFileRubricParamsOutputManagedAgentsRubricSum OutputManagedAgentsRubricSumType = "file"
+	ManagedAgentsTextRubricParamsOutputManagedAgentsRubricSum OutputManagedAgentsRubricSumType = "text"
+)
+
+// IsManagedAgentsFileRubricParams reports whether OutputManagedAgentsRubricSum is ManagedAgentsFileRubricParams.
+func (s OutputManagedAgentsRubricSum) IsManagedAgentsFileRubricParams() bool {
+	return s.Type == ManagedAgentsFileRubricParamsOutputManagedAgentsRubricSum
+}
+
+// IsManagedAgentsTextRubricParams reports whether OutputManagedAgentsRubricSum is ManagedAgentsTextRubricParams.
+func (s OutputManagedAgentsRubricSum) IsManagedAgentsTextRubricParams() bool {
+	return s.Type == ManagedAgentsTextRubricParamsOutputManagedAgentsRubricSum
+}
+
+// SetManagedAgentsFileRubricParams sets OutputManagedAgentsRubricSum to ManagedAgentsFileRubricParams.
+func (s *OutputManagedAgentsRubricSum) SetManagedAgentsFileRubricParams(v ManagedAgentsFileRubricParams) {
+	s.Type = ManagedAgentsFileRubricParamsOutputManagedAgentsRubricSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.ManagedAgentsFileRubricParams = v
+}
+
+// GetManagedAgentsFileRubricParams returns ManagedAgentsFileRubricParams and true boolean if OutputManagedAgentsRubricSum is ManagedAgentsFileRubricParams.
+func (s OutputManagedAgentsRubricSum) GetManagedAgentsFileRubricParams() (v ManagedAgentsFileRubricParams, ok bool) {
+	if !s.IsManagedAgentsFileRubricParams() {
+		return v, false
+	}
+	return s.ManagedAgentsFileRubricParams, true
+}
+
+// NewManagedAgentsFileRubricParamsOutputManagedAgentsRubricSum returns new OutputManagedAgentsRubricSum from ManagedAgentsFileRubricParams.
+func NewManagedAgentsFileRubricParamsOutputManagedAgentsRubricSum(v ManagedAgentsFileRubricParams) OutputManagedAgentsRubricSum {
+	var s OutputManagedAgentsRubricSum
+	s.SetManagedAgentsFileRubricParams(v)
+	return s
+}
+
+// SetManagedAgentsTextRubricParams sets OutputManagedAgentsRubricSum to ManagedAgentsTextRubricParams.
+func (s *OutputManagedAgentsRubricSum) SetManagedAgentsTextRubricParams(v ManagedAgentsTextRubricParams) {
+	s.Type = ManagedAgentsTextRubricParamsOutputManagedAgentsRubricSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.ManagedAgentsTextRubricParams = v
+}
+
+// GetManagedAgentsTextRubricParams returns ManagedAgentsTextRubricParams and true boolean if OutputManagedAgentsRubricSum is ManagedAgentsTextRubricParams.
+func (s OutputManagedAgentsRubricSum) GetManagedAgentsTextRubricParams() (v ManagedAgentsTextRubricParams, ok bool) {
+	if !s.IsManagedAgentsTextRubricParams() {
+		return v, false
+	}
+	return s.ManagedAgentsTextRubricParams, true
+}
+
+// NewManagedAgentsTextRubricParamsOutputManagedAgentsRubricSum returns new OutputManagedAgentsRubricSum from ManagedAgentsTextRubricParams.
+func NewManagedAgentsTextRubricParamsOutputManagedAgentsRubricSum(v ManagedAgentsTextRubricParams) OutputManagedAgentsRubricSum {
+	var s OutputManagedAgentsRubricSum
+	s.SetManagedAgentsTextRubricParams(v)
+	return s
+}
+
+// `event_start.event` 的 tagged union。目标事件的 `type` 决定后续
+// `event_delta` 应累积到 `agent.message` 还是 `agent.thinking`。.
+// Ref: #/components/schemas/OutputManagedAgentsStartEventPreview
+type OutputManagedAgentsStartEventPreview struct {
+	OneOf OutputManagedAgentsStartEventPreviewSum
+}
+
+// GetOneOf returns the value of OneOf.
+func (s *OutputManagedAgentsStartEventPreview) GetOneOf() OutputManagedAgentsStartEventPreviewSum {
+	return s.OneOf
+}
+
+// SetOneOf sets the value of OneOf.
+func (s *OutputManagedAgentsStartEventPreview) SetOneOf(val OutputManagedAgentsStartEventPreviewSum) {
+	s.OneOf = val
+}
+
+// OutputManagedAgentsStartEventPreviewSum represents sum type.
+type OutputManagedAgentsStartEventPreviewSum struct {
+	// Only populated for unknown wire variants; no known member is selected.
+	unknownType                             string
+	unknownJSON                             string
+	Type                                    OutputManagedAgentsStartEventPreviewSumType // switch on this field
+	OutputManagedAgentsAgentMessagePreview  OutputManagedAgentsAgentMessagePreview
+	OutputManagedAgentsAgentThinkingPreview OutputManagedAgentsAgentThinkingPreview
+}
+
+// GetUnknown returns the discriminator and original JSON for an unknown variant.
+// The bool is false for known variants and zero values. Explicit validation
+// remains strict; selecting a known member makes the fallback inactive.
+func (s OutputManagedAgentsStartEventPreviewSum) GetUnknown() (string, string, bool) {
+	if s.Type != "" || s.unknownType == "" {
+		return "", "", false
+	}
+	return s.unknownType, s.unknownJSON, true
+}
+
+// OutputManagedAgentsStartEventPreviewSumType is oneOf type of OutputManagedAgentsStartEventPreviewSum.
+type OutputManagedAgentsStartEventPreviewSumType string
+
+// Possible values for OutputManagedAgentsStartEventPreviewSumType.
+const (
+	OutputManagedAgentsAgentMessagePreviewOutputManagedAgentsStartEventPreviewSum  OutputManagedAgentsStartEventPreviewSumType = "agent.message"
+	OutputManagedAgentsAgentThinkingPreviewOutputManagedAgentsStartEventPreviewSum OutputManagedAgentsStartEventPreviewSumType = "agent.thinking"
+)
+
+// IsOutputManagedAgentsAgentMessagePreview reports whether OutputManagedAgentsStartEventPreviewSum is OutputManagedAgentsAgentMessagePreview.
+func (s OutputManagedAgentsStartEventPreviewSum) IsOutputManagedAgentsAgentMessagePreview() bool {
+	return s.Type == OutputManagedAgentsAgentMessagePreviewOutputManagedAgentsStartEventPreviewSum
+}
+
+// IsOutputManagedAgentsAgentThinkingPreview reports whether OutputManagedAgentsStartEventPreviewSum is OutputManagedAgentsAgentThinkingPreview.
+func (s OutputManagedAgentsStartEventPreviewSum) IsOutputManagedAgentsAgentThinkingPreview() bool {
+	return s.Type == OutputManagedAgentsAgentThinkingPreviewOutputManagedAgentsStartEventPreviewSum
+}
+
+// SetOutputManagedAgentsAgentMessagePreview sets OutputManagedAgentsStartEventPreviewSum to OutputManagedAgentsAgentMessagePreview.
+func (s *OutputManagedAgentsStartEventPreviewSum) SetOutputManagedAgentsAgentMessagePreview(v OutputManagedAgentsAgentMessagePreview) {
+	s.Type = OutputManagedAgentsAgentMessagePreviewOutputManagedAgentsStartEventPreviewSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.OutputManagedAgentsAgentMessagePreview = v
+}
+
+// GetOutputManagedAgentsAgentMessagePreview returns OutputManagedAgentsAgentMessagePreview and true boolean if OutputManagedAgentsStartEventPreviewSum is OutputManagedAgentsAgentMessagePreview.
+func (s OutputManagedAgentsStartEventPreviewSum) GetOutputManagedAgentsAgentMessagePreview() (v OutputManagedAgentsAgentMessagePreview, ok bool) {
+	if !s.IsOutputManagedAgentsAgentMessagePreview() {
+		return v, false
+	}
+	return s.OutputManagedAgentsAgentMessagePreview, true
+}
+
+// NewOutputManagedAgentsAgentMessagePreviewOutputManagedAgentsStartEventPreviewSum returns new OutputManagedAgentsStartEventPreviewSum from OutputManagedAgentsAgentMessagePreview.
+func NewOutputManagedAgentsAgentMessagePreviewOutputManagedAgentsStartEventPreviewSum(v OutputManagedAgentsAgentMessagePreview) OutputManagedAgentsStartEventPreviewSum {
+	var s OutputManagedAgentsStartEventPreviewSum
+	s.SetOutputManagedAgentsAgentMessagePreview(v)
+	return s
+}
+
+// SetOutputManagedAgentsAgentThinkingPreview sets OutputManagedAgentsStartEventPreviewSum to OutputManagedAgentsAgentThinkingPreview.
+func (s *OutputManagedAgentsStartEventPreviewSum) SetOutputManagedAgentsAgentThinkingPreview(v OutputManagedAgentsAgentThinkingPreview) {
+	s.Type = OutputManagedAgentsAgentThinkingPreviewOutputManagedAgentsStartEventPreviewSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.OutputManagedAgentsAgentThinkingPreview = v
+}
+
+// GetOutputManagedAgentsAgentThinkingPreview returns OutputManagedAgentsAgentThinkingPreview and true boolean if OutputManagedAgentsStartEventPreviewSum is OutputManagedAgentsAgentThinkingPreview.
+func (s OutputManagedAgentsStartEventPreviewSum) GetOutputManagedAgentsAgentThinkingPreview() (v OutputManagedAgentsAgentThinkingPreview, ok bool) {
+	if !s.IsOutputManagedAgentsAgentThinkingPreview() {
+		return v, false
+	}
+	return s.OutputManagedAgentsAgentThinkingPreview, true
+}
+
+// NewOutputManagedAgentsAgentThinkingPreviewOutputManagedAgentsStartEventPreviewSum returns new OutputManagedAgentsStartEventPreviewSum from OutputManagedAgentsAgentThinkingPreview.
+func NewOutputManagedAgentsAgentThinkingPreviewOutputManagedAgentsStartEventPreviewSum(v OutputManagedAgentsAgentThinkingPreview) OutputManagedAgentsStartEventPreviewSum {
+	var s OutputManagedAgentsStartEventPreviewSum
+	s.SetOutputManagedAgentsAgentThinkingPreview(v)
+	return s
+}
+
+// `user.tool_result.content` / `user.custom_tool_result.content` 允许的 block
+// 类型 tagged union：`text` / `image` / `document` / `search_result` / `video` / `audio`。.
+// Ref: #/components/schemas/OutputManagedAgentsToolResultContentBlock
+type OutputManagedAgentsToolResultContentBlock struct {
+	OneOf OutputManagedAgentsToolResultContentBlockSum
+}
+
+// GetOneOf returns the value of OneOf.
+func (s *OutputManagedAgentsToolResultContentBlock) GetOneOf() OutputManagedAgentsToolResultContentBlockSum {
+	return s.OneOf
+}
+
+// SetOneOf sets the value of OneOf.
+func (s *OutputManagedAgentsToolResultContentBlock) SetOneOf(val OutputManagedAgentsToolResultContentBlockSum) {
+	s.OneOf = val
+}
+
+// OutputManagedAgentsToolResultContentBlockSum represents sum type.
+type OutputManagedAgentsToolResultContentBlockSum struct {
+	// Only populated for unknown wire variants; no known member is selected.
+	unknownType                      string
+	unknownJSON                      string
+	Type                             OutputManagedAgentsToolResultContentBlockSumType // switch on this field
+	ManagedAgentsTextBlock           ManagedAgentsTextBlock
+	OutputManagedAgentsImageBlock    OutputManagedAgentsImageBlock
+	OutputManagedAgentsDocumentBlock OutputManagedAgentsDocumentBlock
+	ManagedAgentsSearchResultBlock   ManagedAgentsSearchResultBlock
+	OutputManagedAgentsVideoBlock    OutputManagedAgentsVideoBlock
+	OutputManagedAgentsAudioBlock    OutputManagedAgentsAudioBlock
+}
+
+// GetUnknown returns the discriminator and original JSON for an unknown variant.
+// The bool is false for known variants and zero values. Explicit validation
+// remains strict; selecting a known member makes the fallback inactive.
+func (s OutputManagedAgentsToolResultContentBlockSum) GetUnknown() (string, string, bool) {
+	if s.Type != "" || s.unknownType == "" {
+		return "", "", false
+	}
+	return s.unknownType, s.unknownJSON, true
+}
+
+// OutputManagedAgentsToolResultContentBlockSumType is oneOf type of OutputManagedAgentsToolResultContentBlockSum.
+type OutputManagedAgentsToolResultContentBlockSumType string
+
+// Possible values for OutputManagedAgentsToolResultContentBlockSumType.
+const (
+	ManagedAgentsTextBlockOutputManagedAgentsToolResultContentBlockSum           OutputManagedAgentsToolResultContentBlockSumType = "text"
+	OutputManagedAgentsImageBlockOutputManagedAgentsToolResultContentBlockSum    OutputManagedAgentsToolResultContentBlockSumType = "image"
+	OutputManagedAgentsDocumentBlockOutputManagedAgentsToolResultContentBlockSum OutputManagedAgentsToolResultContentBlockSumType = "document"
+	ManagedAgentsSearchResultBlockOutputManagedAgentsToolResultContentBlockSum   OutputManagedAgentsToolResultContentBlockSumType = "search_result"
+	OutputManagedAgentsVideoBlockOutputManagedAgentsToolResultContentBlockSum    OutputManagedAgentsToolResultContentBlockSumType = "video"
+	OutputManagedAgentsAudioBlockOutputManagedAgentsToolResultContentBlockSum    OutputManagedAgentsToolResultContentBlockSumType = "audio"
+)
+
+// IsManagedAgentsTextBlock reports whether OutputManagedAgentsToolResultContentBlockSum is ManagedAgentsTextBlock.
+func (s OutputManagedAgentsToolResultContentBlockSum) IsManagedAgentsTextBlock() bool {
+	return s.Type == ManagedAgentsTextBlockOutputManagedAgentsToolResultContentBlockSum
+}
+
+// IsOutputManagedAgentsImageBlock reports whether OutputManagedAgentsToolResultContentBlockSum is OutputManagedAgentsImageBlock.
+func (s OutputManagedAgentsToolResultContentBlockSum) IsOutputManagedAgentsImageBlock() bool {
+	return s.Type == OutputManagedAgentsImageBlockOutputManagedAgentsToolResultContentBlockSum
+}
+
+// IsOutputManagedAgentsDocumentBlock reports whether OutputManagedAgentsToolResultContentBlockSum is OutputManagedAgentsDocumentBlock.
+func (s OutputManagedAgentsToolResultContentBlockSum) IsOutputManagedAgentsDocumentBlock() bool {
+	return s.Type == OutputManagedAgentsDocumentBlockOutputManagedAgentsToolResultContentBlockSum
+}
+
+// IsManagedAgentsSearchResultBlock reports whether OutputManagedAgentsToolResultContentBlockSum is ManagedAgentsSearchResultBlock.
+func (s OutputManagedAgentsToolResultContentBlockSum) IsManagedAgentsSearchResultBlock() bool {
+	return s.Type == ManagedAgentsSearchResultBlockOutputManagedAgentsToolResultContentBlockSum
+}
+
+// IsOutputManagedAgentsVideoBlock reports whether OutputManagedAgentsToolResultContentBlockSum is OutputManagedAgentsVideoBlock.
+func (s OutputManagedAgentsToolResultContentBlockSum) IsOutputManagedAgentsVideoBlock() bool {
+	return s.Type == OutputManagedAgentsVideoBlockOutputManagedAgentsToolResultContentBlockSum
+}
+
+// IsOutputManagedAgentsAudioBlock reports whether OutputManagedAgentsToolResultContentBlockSum is OutputManagedAgentsAudioBlock.
+func (s OutputManagedAgentsToolResultContentBlockSum) IsOutputManagedAgentsAudioBlock() bool {
+	return s.Type == OutputManagedAgentsAudioBlockOutputManagedAgentsToolResultContentBlockSum
+}
+
+// SetManagedAgentsTextBlock sets OutputManagedAgentsToolResultContentBlockSum to ManagedAgentsTextBlock.
+func (s *OutputManagedAgentsToolResultContentBlockSum) SetManagedAgentsTextBlock(v ManagedAgentsTextBlock) {
+	s.Type = ManagedAgentsTextBlockOutputManagedAgentsToolResultContentBlockSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.ManagedAgentsTextBlock = v
+}
+
+// GetManagedAgentsTextBlock returns ManagedAgentsTextBlock and true boolean if OutputManagedAgentsToolResultContentBlockSum is ManagedAgentsTextBlock.
+func (s OutputManagedAgentsToolResultContentBlockSum) GetManagedAgentsTextBlock() (v ManagedAgentsTextBlock, ok bool) {
+	if !s.IsManagedAgentsTextBlock() {
+		return v, false
+	}
+	return s.ManagedAgentsTextBlock, true
+}
+
+// NewManagedAgentsTextBlockOutputManagedAgentsToolResultContentBlockSum returns new OutputManagedAgentsToolResultContentBlockSum from ManagedAgentsTextBlock.
+func NewManagedAgentsTextBlockOutputManagedAgentsToolResultContentBlockSum(v ManagedAgentsTextBlock) OutputManagedAgentsToolResultContentBlockSum {
+	var s OutputManagedAgentsToolResultContentBlockSum
+	s.SetManagedAgentsTextBlock(v)
+	return s
+}
+
+// SetOutputManagedAgentsImageBlock sets OutputManagedAgentsToolResultContentBlockSum to OutputManagedAgentsImageBlock.
+func (s *OutputManagedAgentsToolResultContentBlockSum) SetOutputManagedAgentsImageBlock(v OutputManagedAgentsImageBlock) {
+	s.Type = OutputManagedAgentsImageBlockOutputManagedAgentsToolResultContentBlockSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.OutputManagedAgentsImageBlock = v
+}
+
+// GetOutputManagedAgentsImageBlock returns OutputManagedAgentsImageBlock and true boolean if OutputManagedAgentsToolResultContentBlockSum is OutputManagedAgentsImageBlock.
+func (s OutputManagedAgentsToolResultContentBlockSum) GetOutputManagedAgentsImageBlock() (v OutputManagedAgentsImageBlock, ok bool) {
+	if !s.IsOutputManagedAgentsImageBlock() {
+		return v, false
+	}
+	return s.OutputManagedAgentsImageBlock, true
+}
+
+// NewOutputManagedAgentsImageBlockOutputManagedAgentsToolResultContentBlockSum returns new OutputManagedAgentsToolResultContentBlockSum from OutputManagedAgentsImageBlock.
+func NewOutputManagedAgentsImageBlockOutputManagedAgentsToolResultContentBlockSum(v OutputManagedAgentsImageBlock) OutputManagedAgentsToolResultContentBlockSum {
+	var s OutputManagedAgentsToolResultContentBlockSum
+	s.SetOutputManagedAgentsImageBlock(v)
+	return s
+}
+
+// SetOutputManagedAgentsDocumentBlock sets OutputManagedAgentsToolResultContentBlockSum to OutputManagedAgentsDocumentBlock.
+func (s *OutputManagedAgentsToolResultContentBlockSum) SetOutputManagedAgentsDocumentBlock(v OutputManagedAgentsDocumentBlock) {
+	s.Type = OutputManagedAgentsDocumentBlockOutputManagedAgentsToolResultContentBlockSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.OutputManagedAgentsDocumentBlock = v
+}
+
+// GetOutputManagedAgentsDocumentBlock returns OutputManagedAgentsDocumentBlock and true boolean if OutputManagedAgentsToolResultContentBlockSum is OutputManagedAgentsDocumentBlock.
+func (s OutputManagedAgentsToolResultContentBlockSum) GetOutputManagedAgentsDocumentBlock() (v OutputManagedAgentsDocumentBlock, ok bool) {
+	if !s.IsOutputManagedAgentsDocumentBlock() {
+		return v, false
+	}
+	return s.OutputManagedAgentsDocumentBlock, true
+}
+
+// NewOutputManagedAgentsDocumentBlockOutputManagedAgentsToolResultContentBlockSum returns new OutputManagedAgentsToolResultContentBlockSum from OutputManagedAgentsDocumentBlock.
+func NewOutputManagedAgentsDocumentBlockOutputManagedAgentsToolResultContentBlockSum(v OutputManagedAgentsDocumentBlock) OutputManagedAgentsToolResultContentBlockSum {
+	var s OutputManagedAgentsToolResultContentBlockSum
+	s.SetOutputManagedAgentsDocumentBlock(v)
+	return s
+}
+
+// SetManagedAgentsSearchResultBlock sets OutputManagedAgentsToolResultContentBlockSum to ManagedAgentsSearchResultBlock.
+func (s *OutputManagedAgentsToolResultContentBlockSum) SetManagedAgentsSearchResultBlock(v ManagedAgentsSearchResultBlock) {
+	s.Type = ManagedAgentsSearchResultBlockOutputManagedAgentsToolResultContentBlockSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.ManagedAgentsSearchResultBlock = v
+}
+
+// GetManagedAgentsSearchResultBlock returns ManagedAgentsSearchResultBlock and true boolean if OutputManagedAgentsToolResultContentBlockSum is ManagedAgentsSearchResultBlock.
+func (s OutputManagedAgentsToolResultContentBlockSum) GetManagedAgentsSearchResultBlock() (v ManagedAgentsSearchResultBlock, ok bool) {
+	if !s.IsManagedAgentsSearchResultBlock() {
+		return v, false
+	}
+	return s.ManagedAgentsSearchResultBlock, true
+}
+
+// NewManagedAgentsSearchResultBlockOutputManagedAgentsToolResultContentBlockSum returns new OutputManagedAgentsToolResultContentBlockSum from ManagedAgentsSearchResultBlock.
+func NewManagedAgentsSearchResultBlockOutputManagedAgentsToolResultContentBlockSum(v ManagedAgentsSearchResultBlock) OutputManagedAgentsToolResultContentBlockSum {
+	var s OutputManagedAgentsToolResultContentBlockSum
+	s.SetManagedAgentsSearchResultBlock(v)
+	return s
+}
+
+// SetOutputManagedAgentsVideoBlock sets OutputManagedAgentsToolResultContentBlockSum to OutputManagedAgentsVideoBlock.
+func (s *OutputManagedAgentsToolResultContentBlockSum) SetOutputManagedAgentsVideoBlock(v OutputManagedAgentsVideoBlock) {
+	s.Type = OutputManagedAgentsVideoBlockOutputManagedAgentsToolResultContentBlockSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.OutputManagedAgentsVideoBlock = v
+}
+
+// GetOutputManagedAgentsVideoBlock returns OutputManagedAgentsVideoBlock and true boolean if OutputManagedAgentsToolResultContentBlockSum is OutputManagedAgentsVideoBlock.
+func (s OutputManagedAgentsToolResultContentBlockSum) GetOutputManagedAgentsVideoBlock() (v OutputManagedAgentsVideoBlock, ok bool) {
+	if !s.IsOutputManagedAgentsVideoBlock() {
+		return v, false
+	}
+	return s.OutputManagedAgentsVideoBlock, true
+}
+
+// NewOutputManagedAgentsVideoBlockOutputManagedAgentsToolResultContentBlockSum returns new OutputManagedAgentsToolResultContentBlockSum from OutputManagedAgentsVideoBlock.
+func NewOutputManagedAgentsVideoBlockOutputManagedAgentsToolResultContentBlockSum(v OutputManagedAgentsVideoBlock) OutputManagedAgentsToolResultContentBlockSum {
+	var s OutputManagedAgentsToolResultContentBlockSum
+	s.SetOutputManagedAgentsVideoBlock(v)
+	return s
+}
+
+// SetOutputManagedAgentsAudioBlock sets OutputManagedAgentsToolResultContentBlockSum to OutputManagedAgentsAudioBlock.
+func (s *OutputManagedAgentsToolResultContentBlockSum) SetOutputManagedAgentsAudioBlock(v OutputManagedAgentsAudioBlock) {
+	s.Type = OutputManagedAgentsAudioBlockOutputManagedAgentsToolResultContentBlockSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.OutputManagedAgentsAudioBlock = v
+}
+
+// GetOutputManagedAgentsAudioBlock returns OutputManagedAgentsAudioBlock and true boolean if OutputManagedAgentsToolResultContentBlockSum is OutputManagedAgentsAudioBlock.
+func (s OutputManagedAgentsToolResultContentBlockSum) GetOutputManagedAgentsAudioBlock() (v OutputManagedAgentsAudioBlock, ok bool) {
+	if !s.IsOutputManagedAgentsAudioBlock() {
+		return v, false
+	}
+	return s.OutputManagedAgentsAudioBlock, true
+}
+
+// NewOutputManagedAgentsAudioBlockOutputManagedAgentsToolResultContentBlockSum returns new OutputManagedAgentsToolResultContentBlockSum from OutputManagedAgentsAudioBlock.
+func NewOutputManagedAgentsAudioBlockOutputManagedAgentsToolResultContentBlockSum(v OutputManagedAgentsAudioBlock) OutputManagedAgentsToolResultContentBlockSum {
+	var s OutputManagedAgentsToolResultContentBlockSum
+	s.SetOutputManagedAgentsAudioBlock(v)
+	return s
+}
+
+// 视频块；支持 base64 / URL / file 来源。.
+// Ref: #/components/schemas/OutputManagedAgentsVideoBlock
+type OutputManagedAgentsVideoBlock struct {
+	Type OutputManagedAgentsVideoBlockType `json:"type"`
+	// 视频来源。.
+	Source OutputVideoSource `json:"source"`
+}
+
+// GetType returns the value of Type.
+func (s *OutputManagedAgentsVideoBlock) GetType() OutputManagedAgentsVideoBlockType {
+	return s.Type
+}
+
+// GetSource returns the value of Source.
+func (s *OutputManagedAgentsVideoBlock) GetSource() OutputVideoSource {
+	return s.Source
+}
+
+// SetType sets the value of Type.
+func (s *OutputManagedAgentsVideoBlock) SetType(val OutputManagedAgentsVideoBlockType) {
+	s.Type = val
+}
+
+// SetSource sets the value of Source.
+func (s *OutputManagedAgentsVideoBlock) SetSource(val OutputVideoSource) {
+	s.Source = val
+}
+
+type OutputManagedAgentsVideoBlockType string
+
+const (
+	OutputManagedAgentsVideoBlockTypeVideo OutputManagedAgentsVideoBlockType = "video"
+)
+
+// AllValues returns all OutputManagedAgentsVideoBlockType values.
+func (OutputManagedAgentsVideoBlockType) AllValues() []OutputManagedAgentsVideoBlockType {
+	return []OutputManagedAgentsVideoBlockType{
+		OutputManagedAgentsVideoBlockTypeVideo,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s OutputManagedAgentsVideoBlockType) MarshalText() ([]byte, error) {
+	switch s {
+	case OutputManagedAgentsVideoBlockTypeVideo:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *OutputManagedAgentsVideoBlockType) UnmarshalText(data []byte) error {
+	switch OutputManagedAgentsVideoBlockType(data) {
+	case OutputManagedAgentsVideoBlockTypeVideo:
+		*s = OutputManagedAgentsVideoBlockTypeVideo
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Pre_tool_use 可放行、替换或拒绝；turn_start 可放行或阻止；turn_end
+// 可放行或继续。
+// user_input、pre_model_call、post_model_call 可放行、替换或阻止。
+// input 和 chat_history 是原始 JSON，调用方无需预先序列化。.
+// Ref: #/components/schemas/OutputSpanHookDecision
+type OutputSpanHookDecision struct {
+	Type        OutputSpanHookDecisionType                  `json:"type"`
+	Input       jx.Raw                                      `json:"input"`
+	Reason      OptString                                   `json:"reason"`
+	Code        OptString                                   `json:"code"`
+	Content     []OutputManagedAgentsToolResultContentBlock `json:"content"`
+	ChatHistory jx.Raw                                      `json:"chat_history"`
+	ToolUses    []HookToolUse                               `json:"tool_uses"`
+	ModelUsage  OptSpanModelUsage                           `json:"model_usage"`
+}
+
+// GetType returns the value of Type.
+func (s *OutputSpanHookDecision) GetType() OutputSpanHookDecisionType {
+	return s.Type
+}
+
+// GetInput returns the value of Input.
+func (s *OutputSpanHookDecision) GetInput() jx.Raw {
+	return s.Input
+}
+
+// GetReason returns the value of Reason.
+func (s *OutputSpanHookDecision) GetReason() OptString {
+	return s.Reason
+}
+
+// GetCode returns the value of Code.
+func (s *OutputSpanHookDecision) GetCode() OptString {
+	return s.Code
+}
+
+// GetContent returns the value of Content.
+func (s *OutputSpanHookDecision) GetContent() []OutputManagedAgentsToolResultContentBlock {
+	return s.Content
+}
+
+// GetChatHistory returns the value of ChatHistory.
+func (s *OutputSpanHookDecision) GetChatHistory() jx.Raw {
+	return s.ChatHistory
+}
+
+// GetToolUses returns the value of ToolUses.
+func (s *OutputSpanHookDecision) GetToolUses() []HookToolUse {
+	return s.ToolUses
+}
+
+// GetModelUsage returns the value of ModelUsage.
+func (s *OutputSpanHookDecision) GetModelUsage() OptSpanModelUsage {
+	return s.ModelUsage
+}
+
+// SetType sets the value of Type.
+func (s *OutputSpanHookDecision) SetType(val OutputSpanHookDecisionType) {
+	s.Type = val
+}
+
+// SetInput sets the value of Input.
+func (s *OutputSpanHookDecision) SetInput(val jx.Raw) {
+	s.Input = val
+}
+
+// SetReason sets the value of Reason.
+func (s *OutputSpanHookDecision) SetReason(val OptString) {
+	s.Reason = val
+}
+
+// SetCode sets the value of Code.
+func (s *OutputSpanHookDecision) SetCode(val OptString) {
+	s.Code = val
+}
+
+// SetContent sets the value of Content.
+func (s *OutputSpanHookDecision) SetContent(val []OutputManagedAgentsToolResultContentBlock) {
+	s.Content = val
+}
+
+// SetChatHistory sets the value of ChatHistory.
+func (s *OutputSpanHookDecision) SetChatHistory(val jx.Raw) {
+	s.ChatHistory = val
+}
+
+// SetToolUses sets the value of ToolUses.
+func (s *OutputSpanHookDecision) SetToolUses(val []HookToolUse) {
+	s.ToolUses = val
+}
+
+// SetModelUsage sets the value of ModelUsage.
+func (s *OutputSpanHookDecision) SetModelUsage(val OptSpanModelUsage) {
+	s.ModelUsage = val
+}
+
+type OutputSpanHookDecisionType string
+
+const (
+	OutputSpanHookDecisionTypePassthrough OutputSpanHookDecisionType = "passthrough"
+	OutputSpanHookDecisionTypeReplace     OutputSpanHookDecisionType = "replace"
+	OutputSpanHookDecisionTypeBlock       OutputSpanHookDecisionType = "block"
+	OutputSpanHookDecisionTypeContinue    OutputSpanHookDecisionType = "continue"
+	OutputSpanHookDecisionTypeDeny        OutputSpanHookDecisionType = "deny"
+)
+
+// AllValues returns all OutputSpanHookDecisionType values.
+func (OutputSpanHookDecisionType) AllValues() []OutputSpanHookDecisionType {
+	return []OutputSpanHookDecisionType{
+		OutputSpanHookDecisionTypePassthrough,
+		OutputSpanHookDecisionTypeReplace,
+		OutputSpanHookDecisionTypeBlock,
+		OutputSpanHookDecisionTypeContinue,
+		OutputSpanHookDecisionTypeDeny,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s OutputSpanHookDecisionType) MarshalText() ([]byte, error) {
+	switch s {
+	case OutputSpanHookDecisionTypePassthrough:
+		return []byte(s), nil
+	case OutputSpanHookDecisionTypeReplace:
+		return []byte(s), nil
+	case OutputSpanHookDecisionTypeBlock:
+		return []byte(s), nil
+	case OutputSpanHookDecisionTypeContinue:
+		return []byte(s), nil
+	case OutputSpanHookDecisionTypeDeny:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *OutputSpanHookDecisionType) UnmarshalText(data []byte) error {
+	switch OutputSpanHookDecisionType(data) {
+	case OutputSpanHookDecisionTypePassthrough:
+		*s = OutputSpanHookDecisionTypePassthrough
+		return nil
+	case OutputSpanHookDecisionTypeReplace:
+		*s = OutputSpanHookDecisionTypeReplace
+		return nil
+	case OutputSpanHookDecisionTypeBlock:
+		*s = OutputSpanHookDecisionTypeBlock
+		return nil
+	case OutputSpanHookDecisionTypeContinue:
+		*s = OutputSpanHookDecisionTypeContinue
+		return nil
+	case OutputSpanHookDecisionTypeDeny:
+		*s = OutputSpanHookDecisionTypeDeny
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/OutputSpanHookResultPayload
+type OutputSpanHookResultPayload struct {
+	Attempt  int32                             `json:"attempt"`
+	Status   OutputSpanHookResultPayloadStatus `json:"status"`
+	Decision OutputSpanHookDecision            `json:"decision"`
+	// 没有插件结果时也必须发送空数组。.
+	PluginResults []HookPluginResult `json:"plugin_results"`
+	LatencyMs     int64              `json:"latency_ms"`
+	Error         OptHookError       `json:"error"`
+}
+
+// GetAttempt returns the value of Attempt.
+func (s *OutputSpanHookResultPayload) GetAttempt() int32 {
+	return s.Attempt
+}
+
+// GetStatus returns the value of Status.
+func (s *OutputSpanHookResultPayload) GetStatus() OutputSpanHookResultPayloadStatus {
+	return s.Status
+}
+
+// GetDecision returns the value of Decision.
+func (s *OutputSpanHookResultPayload) GetDecision() OutputSpanHookDecision {
+	return s.Decision
+}
+
+// GetPluginResults returns the value of PluginResults.
+func (s *OutputSpanHookResultPayload) GetPluginResults() []HookPluginResult {
+	return s.PluginResults
+}
+
+// GetLatencyMs returns the value of LatencyMs.
+func (s *OutputSpanHookResultPayload) GetLatencyMs() int64 {
+	return s.LatencyMs
+}
+
+// GetError returns the value of Error.
+func (s *OutputSpanHookResultPayload) GetError() OptHookError {
+	return s.Error
+}
+
+// SetAttempt sets the value of Attempt.
+func (s *OutputSpanHookResultPayload) SetAttempt(val int32) {
+	s.Attempt = val
+}
+
+// SetStatus sets the value of Status.
+func (s *OutputSpanHookResultPayload) SetStatus(val OutputSpanHookResultPayloadStatus) {
+	s.Status = val
+}
+
+// SetDecision sets the value of Decision.
+func (s *OutputSpanHookResultPayload) SetDecision(val OutputSpanHookDecision) {
+	s.Decision = val
+}
+
+// SetPluginResults sets the value of PluginResults.
+func (s *OutputSpanHookResultPayload) SetPluginResults(val []HookPluginResult) {
+	s.PluginResults = val
+}
+
+// SetLatencyMs sets the value of LatencyMs.
+func (s *OutputSpanHookResultPayload) SetLatencyMs(val int64) {
+	s.LatencyMs = val
+}
+
+// SetError sets the value of Error.
+func (s *OutputSpanHookResultPayload) SetError(val OptHookError) {
+	s.Error = val
+}
+
+type OutputSpanHookResultPayloadStatus string
+
+const (
+	OutputSpanHookResultPayloadStatusOk       OutputSpanHookResultPayloadStatus = "ok"
+	OutputSpanHookResultPayloadStatusError    OutputSpanHookResultPayloadStatus = "error"
+	OutputSpanHookResultPayloadStatusTimeout  OutputSpanHookResultPayloadStatus = "timeout"
+	OutputSpanHookResultPayloadStatusCanceled OutputSpanHookResultPayloadStatus = "canceled"
+)
+
+// AllValues returns all OutputSpanHookResultPayloadStatus values.
+func (OutputSpanHookResultPayloadStatus) AllValues() []OutputSpanHookResultPayloadStatus {
+	return []OutputSpanHookResultPayloadStatus{
+		OutputSpanHookResultPayloadStatusOk,
+		OutputSpanHookResultPayloadStatusError,
+		OutputSpanHookResultPayloadStatusTimeout,
+		OutputSpanHookResultPayloadStatusCanceled,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s OutputSpanHookResultPayloadStatus) MarshalText() ([]byte, error) {
+	switch s {
+	case OutputSpanHookResultPayloadStatusOk:
+		return []byte(s), nil
+	case OutputSpanHookResultPayloadStatusError:
+		return []byte(s), nil
+	case OutputSpanHookResultPayloadStatusTimeout:
+		return []byte(s), nil
+	case OutputSpanHookResultPayloadStatusCanceled:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *OutputSpanHookResultPayloadStatus) UnmarshalText(data []byte) error {
+	switch OutputSpanHookResultPayloadStatus(data) {
+	case OutputSpanHookResultPayloadStatusOk:
+		*s = OutputSpanHookResultPayloadStatusOk
+		return nil
+	case OutputSpanHookResultPayloadStatusError:
+		*s = OutputSpanHookResultPayloadStatusError
+		return nil
+	case OutputSpanHookResultPayloadStatusTimeout:
+		*s = OutputSpanHookResultPayloadStatusTimeout
+		return nil
+	case OutputSpanHookResultPayloadStatusCanceled:
+		*s = OutputSpanHookResultPayloadStatusCanceled
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// 视频来源 tagged union：`base64` / `url` / `file`。.
+// Ref: #/components/schemas/OutputVideoSource
+type OutputVideoSource struct {
+	OneOf OutputVideoSourceSum
+}
+
+// GetOneOf returns the value of OneOf.
+func (s *OutputVideoSource) GetOneOf() OutputVideoSourceSum {
+	return s.OneOf
+}
+
+// SetOneOf sets the value of OneOf.
+func (s *OutputVideoSource) SetOneOf(val OutputVideoSourceSum) {
+	s.OneOf = val
+}
+
+// OutputVideoSourceSum represents sum type.
+type OutputVideoSourceSum struct {
+	// Only populated for unknown wire variants; no known member is selected.
+	unknownType       string
+	unknownJSON       string
+	Type              OutputVideoSourceSumType // switch on this field
+	Base64VideoSource Base64VideoSource
+	UrlVideoSource    UrlVideoSource
+	FileVideoSource   FileVideoSource
+}
+
+// GetUnknown returns the discriminator and original JSON for an unknown variant.
+// The bool is false for known variants and zero values. Explicit validation
+// remains strict; selecting a known member makes the fallback inactive.
+func (s OutputVideoSourceSum) GetUnknown() (string, string, bool) {
+	if s.Type != "" || s.unknownType == "" {
+		return "", "", false
+	}
+	return s.unknownType, s.unknownJSON, true
+}
+
+// OutputVideoSourceSumType is oneOf type of OutputVideoSourceSum.
+type OutputVideoSourceSumType string
+
+// Possible values for OutputVideoSourceSumType.
+const (
+	Base64VideoSourceOutputVideoSourceSum OutputVideoSourceSumType = "base64"
+	UrlVideoSourceOutputVideoSourceSum    OutputVideoSourceSumType = "url"
+	FileVideoSourceOutputVideoSourceSum   OutputVideoSourceSumType = "file"
+)
+
+// IsBase64VideoSource reports whether OutputVideoSourceSum is Base64VideoSource.
+func (s OutputVideoSourceSum) IsBase64VideoSource() bool {
+	return s.Type == Base64VideoSourceOutputVideoSourceSum
+}
+
+// IsUrlVideoSource reports whether OutputVideoSourceSum is UrlVideoSource.
+func (s OutputVideoSourceSum) IsUrlVideoSource() bool {
+	return s.Type == UrlVideoSourceOutputVideoSourceSum
+}
+
+// IsFileVideoSource reports whether OutputVideoSourceSum is FileVideoSource.
+func (s OutputVideoSourceSum) IsFileVideoSource() bool {
+	return s.Type == FileVideoSourceOutputVideoSourceSum
+}
+
+// SetBase64VideoSource sets OutputVideoSourceSum to Base64VideoSource.
+func (s *OutputVideoSourceSum) SetBase64VideoSource(v Base64VideoSource) {
+	s.Type = Base64VideoSourceOutputVideoSourceSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.Base64VideoSource = v
+}
+
+// GetBase64VideoSource returns Base64VideoSource and true boolean if OutputVideoSourceSum is Base64VideoSource.
+func (s OutputVideoSourceSum) GetBase64VideoSource() (v Base64VideoSource, ok bool) {
+	if !s.IsBase64VideoSource() {
+		return v, false
+	}
+	return s.Base64VideoSource, true
+}
+
+// NewBase64VideoSourceOutputVideoSourceSum returns new OutputVideoSourceSum from Base64VideoSource.
+func NewBase64VideoSourceOutputVideoSourceSum(v Base64VideoSource) OutputVideoSourceSum {
+	var s OutputVideoSourceSum
+	s.SetBase64VideoSource(v)
+	return s
+}
+
+// SetUrlVideoSource sets OutputVideoSourceSum to UrlVideoSource.
+func (s *OutputVideoSourceSum) SetUrlVideoSource(v UrlVideoSource) {
+	s.Type = UrlVideoSourceOutputVideoSourceSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.UrlVideoSource = v
+}
+
+// GetUrlVideoSource returns UrlVideoSource and true boolean if OutputVideoSourceSum is UrlVideoSource.
+func (s OutputVideoSourceSum) GetUrlVideoSource() (v UrlVideoSource, ok bool) {
+	if !s.IsUrlVideoSource() {
+		return v, false
+	}
+	return s.UrlVideoSource, true
+}
+
+// NewUrlVideoSourceOutputVideoSourceSum returns new OutputVideoSourceSum from UrlVideoSource.
+func NewUrlVideoSourceOutputVideoSourceSum(v UrlVideoSource) OutputVideoSourceSum {
+	var s OutputVideoSourceSum
+	s.SetUrlVideoSource(v)
+	return s
+}
+
+// SetFileVideoSource sets OutputVideoSourceSum to FileVideoSource.
+func (s *OutputVideoSourceSum) SetFileVideoSource(v FileVideoSource) {
+	s.Type = FileVideoSourceOutputVideoSourceSum
+	s.unknownType = ""
+	s.unknownJSON = ""
+	s.FileVideoSource = v
+}
+
+// GetFileVideoSource returns FileVideoSource and true boolean if OutputVideoSourceSum is FileVideoSource.
+func (s OutputVideoSourceSum) GetFileVideoSource() (v FileVideoSource, ok bool) {
+	if !s.IsFileVideoSource() {
+		return v, false
+	}
+	return s.FileVideoSource, true
+}
+
+// NewFileVideoSourceOutputVideoSourceSum returns new OutputVideoSourceSum from FileVideoSource.
+func NewFileVideoSourceOutputVideoSourceSum(v FileVideoSource) OutputVideoSourceSum {
+	var s OutputVideoSourceSum
+	s.SetFileVideoSource(v)
+	return s
 }
 
 // Session 创建期模型覆写使用的 token 限制。
@@ -7370,6 +15220,43 @@ func (s *PlainTextDocumentSourceType) UnmarshalText(data []byte) error {
 	}
 }
 
+// Ref: #/components/schemas/RuntimeUsage
+type RuntimeUsage struct {
+	CPUMilli   int64 `json:"cpu_milli"`
+	MemoryMB   int64 `json:"memory_mb"`
+	DurationMs int64 `json:"duration_ms"`
+}
+
+// GetCPUMilli returns the value of CPUMilli.
+func (s *RuntimeUsage) GetCPUMilli() int64 {
+	return s.CPUMilli
+}
+
+// GetMemoryMB returns the value of MemoryMB.
+func (s *RuntimeUsage) GetMemoryMB() int64 {
+	return s.MemoryMB
+}
+
+// GetDurationMs returns the value of DurationMs.
+func (s *RuntimeUsage) GetDurationMs() int64 {
+	return s.DurationMs
+}
+
+// SetCPUMilli sets the value of CPUMilli.
+func (s *RuntimeUsage) SetCPUMilli(val int64) {
+	s.CPUMilli = val
+}
+
+// SetMemoryMB sets the value of MemoryMB.
+func (s *RuntimeUsage) SetMemoryMB(val int64) {
+	s.MemoryMB = val
+}
+
+// SetDurationMs sets the value of DurationMs.
+func (s *RuntimeUsage) SetDurationMs(val int64) {
+	s.DurationMs = val
+}
+
 // 独立沙箱绑定不拥有 Session 私有挂载或生命周期。.
 // Ref: #/components/schemas/SandboxBinding
 type SandboxBinding struct {
@@ -7468,13 +15355,25 @@ func (s *SearchResultContentType) UnmarshalText(data []byte) error {
 // SendSessionEvents 请求体。.
 // Ref: #/components/schemas/SendSessionEventsRequest
 type SendSessionEventsRequest struct {
+	// 仅校验本批事件。.
+	DryRun OptBool `json:"dry_run"`
 	// 事件列表；按 `type` 路由到具体事件类型。.
 	Events []ManagedAgentsEventParams `json:"events"`
+}
+
+// GetDryRun returns the value of DryRun.
+func (s *SendSessionEventsRequest) GetDryRun() OptBool {
+	return s.DryRun
 }
 
 // GetEvents returns the value of Events.
 func (s *SendSessionEventsRequest) GetEvents() []ManagedAgentsEventParams {
 	return s.Events
+}
+
+// SetDryRun sets the value of DryRun.
+func (s *SendSessionEventsRequest) SetDryRun(val OptBool) {
+	s.DryRun = val
 }
 
 // SetEvents sets the value of Events.
@@ -7485,13 +15384,25 @@ func (s *SendSessionEventsRequest) SetEvents(val []ManagedAgentsEventParams) {
 // SendSessionEvents 响应体（回执）。.
 // Ref: #/components/schemas/SendSessionEventsResponse
 type SendSessionEventsResponse struct {
+	// 运行时确认已持久化的 Fork 初始输入 ID。.
+	AcceptedEventIds []string `json:"accepted_event_ids"`
 	// 服务端落库 / 转发完成后的事件回声。.
 	Data []SendSessionEventsResponseDataItem `json:"data"`
+}
+
+// GetAcceptedEventIds returns the value of AcceptedEventIds.
+func (s *SendSessionEventsResponse) GetAcceptedEventIds() []string {
+	return s.AcceptedEventIds
 }
 
 // GetData returns the value of Data.
 func (s *SendSessionEventsResponse) GetData() []SendSessionEventsResponseDataItem {
 	return s.Data
+}
+
+// SetAcceptedEventIds sets the value of AcceptedEventIds.
+func (s *SendSessionEventsResponse) SetAcceptedEventIds(val []string) {
+	s.AcceptedEventIds = val
 }
 
 // SetData sets the value of Data.
@@ -7968,6 +15879,163 @@ func (s *SessionCheckpoint) SetComponents(val []CheckpointComponent) {
 	s.Components = val
 }
 
+// Ref: #/components/schemas/SessionDeletedEvent
+type SessionDeletedEvent struct {
+	ID          string                  `json:"id"`
+	Type        SessionDeletedEventType `json:"type"`
+	ProcessedAt string                  `json:"processed_at"`
+	CreatedAt   OptString               `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *SessionDeletedEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SessionDeletedEvent) GetType() SessionDeletedEventType {
+	return s.Type
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SessionDeletedEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SessionDeletedEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *SessionDeletedEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SessionDeletedEvent) SetType(val SessionDeletedEventType) {
+	s.Type = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SessionDeletedEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SessionDeletedEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type SessionDeletedEventType string
+
+const (
+	SessionDeletedEventTypeSessionDeleted SessionDeletedEventType = "session.deleted"
+)
+
+// AllValues returns all SessionDeletedEventType values.
+func (SessionDeletedEventType) AllValues() []SessionDeletedEventType {
+	return []SessionDeletedEventType{
+		SessionDeletedEventTypeSessionDeleted,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SessionDeletedEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SessionDeletedEventTypeSessionDeleted:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SessionDeletedEventType) UnmarshalText(data []byte) error {
+	switch SessionDeletedEventType(data) {
+	case SessionDeletedEventTypeSessionDeleted:
+		*s = SessionDeletedEventTypeSessionDeleted
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/SessionDeltaFrame
+type SessionDeltaFrame struct {
+	// 固定 `"event_delta"`。.
+	Type SessionDeltaFrameType `json:"type"`
+	// 被预览事件的一个内容增量。.
+	Delta OutputManagedAgentsDeltaContent `json:"delta"`
+	// 对应 `event_start.event.id`，也与最终完整 buffered 事件的 id 一致。.
+	EventID string `json:"event_id"`
+}
+
+// GetType returns the value of Type.
+func (s *SessionDeltaFrame) GetType() SessionDeltaFrameType {
+	return s.Type
+}
+
+// GetDelta returns the value of Delta.
+func (s *SessionDeltaFrame) GetDelta() OutputManagedAgentsDeltaContent {
+	return s.Delta
+}
+
+// GetEventID returns the value of EventID.
+func (s *SessionDeltaFrame) GetEventID() string {
+	return s.EventID
+}
+
+// SetType sets the value of Type.
+func (s *SessionDeltaFrame) SetType(val SessionDeltaFrameType) {
+	s.Type = val
+}
+
+// SetDelta sets the value of Delta.
+func (s *SessionDeltaFrame) SetDelta(val OutputManagedAgentsDeltaContent) {
+	s.Delta = val
+}
+
+// SetEventID sets the value of EventID.
+func (s *SessionDeltaFrame) SetEventID(val string) {
+	s.EventID = val
+}
+
+// 固定 `"event_delta"`。.
+type SessionDeltaFrameType string
+
+const (
+	SessionDeltaFrameTypeEventDelta SessionDeltaFrameType = "event_delta"
+)
+
+// AllValues returns all SessionDeltaFrameType values.
+func (SessionDeltaFrameType) AllValues() []SessionDeltaFrameType {
+	return []SessionDeltaFrameType{
+		SessionDeltaFrameTypeEventDelta,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SessionDeltaFrameType) MarshalText() ([]byte, error) {
+	switch s {
+	case SessionDeltaFrameTypeEventDelta:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SessionDeltaFrameType) UnmarshalText(data []byte) error {
+	switch SessionDeltaFrameType(data) {
+	case SessionDeltaFrameTypeEventDelta:
+		*s = SessionDeltaFrameTypeEventDelta
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 type SessionEnvironment map[string]jx.Raw
 
 func (s *SessionEnvironment) init() SessionEnvironment {
@@ -7977,6 +16045,121 @@ func (s *SessionEnvironment) init() SessionEnvironment {
 		*s = m
 	}
 	return m
+}
+
+// Ref: #/components/schemas/SessionErrorEvent
+type SessionErrorEvent struct {
+	ID              string                `json:"id"`
+	Type            SessionErrorEventType `json:"type"`
+	Error           EventError            `json:"error"`
+	ProcessedAt     string                `json:"processed_at"`
+	SessionThreadID OptString             `json:"session_thread_id"`
+	TurnID          OptNilString          `json:"turn_id"`
+	CreatedAt       OptString             `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *SessionErrorEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SessionErrorEvent) GetType() SessionErrorEventType {
+	return s.Type
+}
+
+// GetError returns the value of Error.
+func (s *SessionErrorEvent) GetError() EventError {
+	return s.Error
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SessionErrorEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *SessionErrorEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *SessionErrorEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SessionErrorEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *SessionErrorEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SessionErrorEvent) SetType(val SessionErrorEventType) {
+	s.Type = val
+}
+
+// SetError sets the value of Error.
+func (s *SessionErrorEvent) SetError(val EventError) {
+	s.Error = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SessionErrorEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *SessionErrorEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *SessionErrorEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SessionErrorEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type SessionErrorEventType string
+
+const (
+	SessionErrorEventTypeSessionError SessionErrorEventType = "session.error"
+)
+
+// AllValues returns all SessionErrorEventType values.
+func (SessionErrorEventType) AllValues() []SessionErrorEventType {
+	return []SessionErrorEventType{
+		SessionErrorEventTypeSessionError,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SessionErrorEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SessionErrorEventTypeSessionError:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SessionErrorEventType) UnmarshalText(data []byte) error {
+	switch SessionErrorEventType(data) {
+	case SessionErrorEventTypeSessionError:
+		*s = SessionErrorEventTypeSessionError
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 // Ref: #/components/schemas/SessionInitialEvent
@@ -8063,6 +16246,121 @@ func NewInitialDefineOutcomeSessionInitialEventSum(v InitialDefineOutcome) Sessi
 }
 
 type SessionInitialEvents []SessionInitialEvent
+
+// Ref: #/components/schemas/SessionInputAssignedEvent
+type SessionInputAssignedEvent struct {
+	ID              string                        `json:"id"`
+	Type            SessionInputAssignedEventType `json:"type"`
+	InputEventID    string                        `json:"input_event_id"`
+	SessionThreadID string                        `json:"session_thread_id"`
+	TurnID          string                        `json:"turn_id"`
+	ProcessedAt     string                        `json:"processed_at"`
+	CreatedAt       OptString                     `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *SessionInputAssignedEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SessionInputAssignedEvent) GetType() SessionInputAssignedEventType {
+	return s.Type
+}
+
+// GetInputEventID returns the value of InputEventID.
+func (s *SessionInputAssignedEvent) GetInputEventID() string {
+	return s.InputEventID
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *SessionInputAssignedEvent) GetSessionThreadID() string {
+	return s.SessionThreadID
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *SessionInputAssignedEvent) GetTurnID() string {
+	return s.TurnID
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SessionInputAssignedEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SessionInputAssignedEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *SessionInputAssignedEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SessionInputAssignedEvent) SetType(val SessionInputAssignedEventType) {
+	s.Type = val
+}
+
+// SetInputEventID sets the value of InputEventID.
+func (s *SessionInputAssignedEvent) SetInputEventID(val string) {
+	s.InputEventID = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *SessionInputAssignedEvent) SetSessionThreadID(val string) {
+	s.SessionThreadID = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *SessionInputAssignedEvent) SetTurnID(val string) {
+	s.TurnID = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SessionInputAssignedEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SessionInputAssignedEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type SessionInputAssignedEventType string
+
+const (
+	SessionInputAssignedEventTypeSessionInputAssigned SessionInputAssignedEventType = "session.input_assigned"
+)
+
+// AllValues returns all SessionInputAssignedEventType values.
+func (SessionInputAssignedEventType) AllValues() []SessionInputAssignedEventType {
+	return []SessionInputAssignedEventType{
+		SessionInputAssignedEventTypeSessionInputAssigned,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SessionInputAssignedEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SessionInputAssignedEventTypeSessionInputAssigned:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SessionInputAssignedEventType) UnmarshalText(data []byte) error {
+	switch SessionInputAssignedEventType(data) {
+	case SessionInputAssignedEventTypeSessionInputAssigned:
+		*s = SessionInputAssignedEventTypeSessionInputAssigned
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
 
 // 会话挂载的资源。按 `type` 决定字段：
 // - `file` → `file_id`
@@ -8341,6 +16639,69 @@ type SessionResourcesGetSessionResourceUnauthorized ArkControlErrorsErrorRespons
 
 func (*SessionResourcesGetSessionResourceUnauthorized) sessionResourcesGetSessionResourceRes() {}
 
+// Ref: #/components/schemas/SessionStartFrame
+type SessionStartFrame struct {
+	// 固定 `"event_start"`。.
+	Type SessionStartFrameType `json:"type"`
+	// 被预览的 `agent.message` 或 `agent.thinking`。.
+	Event OutputManagedAgentsStartEventPreview `json:"event"`
+}
+
+// GetType returns the value of Type.
+func (s *SessionStartFrame) GetType() SessionStartFrameType {
+	return s.Type
+}
+
+// GetEvent returns the value of Event.
+func (s *SessionStartFrame) GetEvent() OutputManagedAgentsStartEventPreview {
+	return s.Event
+}
+
+// SetType sets the value of Type.
+func (s *SessionStartFrame) SetType(val SessionStartFrameType) {
+	s.Type = val
+}
+
+// SetEvent sets the value of Event.
+func (s *SessionStartFrame) SetEvent(val OutputManagedAgentsStartEventPreview) {
+	s.Event = val
+}
+
+// 固定 `"event_start"`。.
+type SessionStartFrameType string
+
+const (
+	SessionStartFrameTypeEventStart SessionStartFrameType = "event_start"
+)
+
+// AllValues returns all SessionStartFrameType values.
+func (SessionStartFrameType) AllValues() []SessionStartFrameType {
+	return []SessionStartFrameType{
+		SessionStartFrameTypeEventStart,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SessionStartFrameType) MarshalText() ([]byte, error) {
+	switch s {
+	case SessionStartFrameTypeEventStart:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SessionStartFrameType) UnmarshalText(data []byte) error {
+	switch SessionStartFrameType(data) {
+	case SessionStartFrameTypeEventStart:
+		*s = SessionStartFrameTypeEventStart
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // Ref: #/components/schemas/SessionStats
 type SessionStats struct {
 	ActiveSeconds   float64 `json:"active_seconds"`
@@ -8439,6 +16800,411 @@ func (s *SessionStatus) UnmarshalText(data []byte) error {
 		return nil
 	case SessionStatusUpgrading:
 		*s = SessionStatusUpgrading
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/SessionStatusIdleEvent
+type SessionStatusIdleEvent struct {
+	ID              string                         `json:"id"`
+	Type            SessionStatusIdleEventType     `json:"type"`
+	StopReason      ManagedAgentsSessionStopReason `json:"stop_reason"`
+	ProcessedAt     string                         `json:"processed_at"`
+	SessionThreadID OptString                      `json:"session_thread_id"`
+	TurnID          OptNilString                   `json:"turn_id"`
+	CreatedAt       OptString                      `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *SessionStatusIdleEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SessionStatusIdleEvent) GetType() SessionStatusIdleEventType {
+	return s.Type
+}
+
+// GetStopReason returns the value of StopReason.
+func (s *SessionStatusIdleEvent) GetStopReason() ManagedAgentsSessionStopReason {
+	return s.StopReason
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SessionStatusIdleEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *SessionStatusIdleEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *SessionStatusIdleEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SessionStatusIdleEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *SessionStatusIdleEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SessionStatusIdleEvent) SetType(val SessionStatusIdleEventType) {
+	s.Type = val
+}
+
+// SetStopReason sets the value of StopReason.
+func (s *SessionStatusIdleEvent) SetStopReason(val ManagedAgentsSessionStopReason) {
+	s.StopReason = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SessionStatusIdleEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *SessionStatusIdleEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *SessionStatusIdleEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SessionStatusIdleEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type SessionStatusIdleEventType string
+
+const (
+	SessionStatusIdleEventTypeSessionStatusIdle SessionStatusIdleEventType = "session.status_idle"
+)
+
+// AllValues returns all SessionStatusIdleEventType values.
+func (SessionStatusIdleEventType) AllValues() []SessionStatusIdleEventType {
+	return []SessionStatusIdleEventType{
+		SessionStatusIdleEventTypeSessionStatusIdle,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SessionStatusIdleEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SessionStatusIdleEventTypeSessionStatusIdle:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SessionStatusIdleEventType) UnmarshalText(data []byte) error {
+	switch SessionStatusIdleEventType(data) {
+	case SessionStatusIdleEventTypeSessionStatusIdle:
+		*s = SessionStatusIdleEventTypeSessionStatusIdle
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/SessionStatusRescheduledEvent
+type SessionStatusRescheduledEvent struct {
+	ID              string                            `json:"id"`
+	Type            SessionStatusRescheduledEventType `json:"type"`
+	ProcessedAt     string                            `json:"processed_at"`
+	SessionThreadID OptString                         `json:"session_thread_id"`
+	TurnID          OptNilString                      `json:"turn_id"`
+	CreatedAt       OptString                         `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *SessionStatusRescheduledEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SessionStatusRescheduledEvent) GetType() SessionStatusRescheduledEventType {
+	return s.Type
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SessionStatusRescheduledEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *SessionStatusRescheduledEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *SessionStatusRescheduledEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SessionStatusRescheduledEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *SessionStatusRescheduledEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SessionStatusRescheduledEvent) SetType(val SessionStatusRescheduledEventType) {
+	s.Type = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SessionStatusRescheduledEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *SessionStatusRescheduledEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *SessionStatusRescheduledEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SessionStatusRescheduledEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type SessionStatusRescheduledEventType string
+
+const (
+	SessionStatusRescheduledEventTypeSessionStatusRescheduled SessionStatusRescheduledEventType = "session.status_rescheduled"
+)
+
+// AllValues returns all SessionStatusRescheduledEventType values.
+func (SessionStatusRescheduledEventType) AllValues() []SessionStatusRescheduledEventType {
+	return []SessionStatusRescheduledEventType{
+		SessionStatusRescheduledEventTypeSessionStatusRescheduled,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SessionStatusRescheduledEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SessionStatusRescheduledEventTypeSessionStatusRescheduled:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SessionStatusRescheduledEventType) UnmarshalText(data []byte) error {
+	switch SessionStatusRescheduledEventType(data) {
+	case SessionStatusRescheduledEventTypeSessionStatusRescheduled:
+		*s = SessionStatusRescheduledEventTypeSessionStatusRescheduled
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/SessionStatusRunningEvent
+type SessionStatusRunningEvent struct {
+	ID              string                        `json:"id"`
+	Type            SessionStatusRunningEventType `json:"type"`
+	ProcessedAt     string                        `json:"processed_at"`
+	SessionThreadID OptString                     `json:"session_thread_id"`
+	TurnID          OptNilString                  `json:"turn_id"`
+	CreatedAt       OptString                     `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *SessionStatusRunningEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SessionStatusRunningEvent) GetType() SessionStatusRunningEventType {
+	return s.Type
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SessionStatusRunningEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *SessionStatusRunningEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *SessionStatusRunningEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SessionStatusRunningEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *SessionStatusRunningEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SessionStatusRunningEvent) SetType(val SessionStatusRunningEventType) {
+	s.Type = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SessionStatusRunningEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *SessionStatusRunningEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *SessionStatusRunningEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SessionStatusRunningEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type SessionStatusRunningEventType string
+
+const (
+	SessionStatusRunningEventTypeSessionStatusRunning SessionStatusRunningEventType = "session.status_running"
+)
+
+// AllValues returns all SessionStatusRunningEventType values.
+func (SessionStatusRunningEventType) AllValues() []SessionStatusRunningEventType {
+	return []SessionStatusRunningEventType{
+		SessionStatusRunningEventTypeSessionStatusRunning,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SessionStatusRunningEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SessionStatusRunningEventTypeSessionStatusRunning:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SessionStatusRunningEventType) UnmarshalText(data []byte) error {
+	switch SessionStatusRunningEventType(data) {
+	case SessionStatusRunningEventTypeSessionStatusRunning:
+		*s = SessionStatusRunningEventTypeSessionStatusRunning
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/SessionStatusTerminatedEvent
+type SessionStatusTerminatedEvent struct {
+	ID          string                           `json:"id"`
+	Type        SessionStatusTerminatedEventType `json:"type"`
+	ProcessedAt string                           `json:"processed_at"`
+	CreatedAt   OptString                        `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *SessionStatusTerminatedEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SessionStatusTerminatedEvent) GetType() SessionStatusTerminatedEventType {
+	return s.Type
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SessionStatusTerminatedEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SessionStatusTerminatedEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *SessionStatusTerminatedEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SessionStatusTerminatedEvent) SetType(val SessionStatusTerminatedEventType) {
+	s.Type = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SessionStatusTerminatedEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SessionStatusTerminatedEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type SessionStatusTerminatedEventType string
+
+const (
+	SessionStatusTerminatedEventTypeSessionStatusTerminated SessionStatusTerminatedEventType = "session.status_terminated"
+)
+
+// AllValues returns all SessionStatusTerminatedEventType values.
+func (SessionStatusTerminatedEventType) AllValues() []SessionStatusTerminatedEventType {
+	return []SessionStatusTerminatedEventType{
+		SessionStatusTerminatedEventTypeSessionStatusTerminated,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SessionStatusTerminatedEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SessionStatusTerminatedEventTypeSessionStatusTerminated:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SessionStatusTerminatedEventType) UnmarshalText(data []byte) error {
+	switch SessionStatusTerminatedEventType(data) {
+	case SessionStatusTerminatedEventTypeSessionStatusTerminated:
+		*s = SessionStatusTerminatedEventTypeSessionStatusTerminated
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -8549,6 +17315,121 @@ func (s *SessionThread) SetUpdatedAt(val string) {
 	s.UpdatedAt = val
 }
 
+// Ref: #/components/schemas/SessionThreadCreatedEvent
+type SessionThreadCreatedEvent struct {
+	ID              string                        `json:"id"`
+	Type            SessionThreadCreatedEventType `json:"type"`
+	AgentName       string                        `json:"agent_name"`
+	SessionThreadID string                        `json:"session_thread_id"`
+	ProcessedAt     string                        `json:"processed_at"`
+	ParentThreadID  OptString                     `json:"parent_thread_id"`
+	CreatedAt       OptString                     `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *SessionThreadCreatedEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SessionThreadCreatedEvent) GetType() SessionThreadCreatedEventType {
+	return s.Type
+}
+
+// GetAgentName returns the value of AgentName.
+func (s *SessionThreadCreatedEvent) GetAgentName() string {
+	return s.AgentName
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *SessionThreadCreatedEvent) GetSessionThreadID() string {
+	return s.SessionThreadID
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SessionThreadCreatedEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetParentThreadID returns the value of ParentThreadID.
+func (s *SessionThreadCreatedEvent) GetParentThreadID() OptString {
+	return s.ParentThreadID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SessionThreadCreatedEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *SessionThreadCreatedEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SessionThreadCreatedEvent) SetType(val SessionThreadCreatedEventType) {
+	s.Type = val
+}
+
+// SetAgentName sets the value of AgentName.
+func (s *SessionThreadCreatedEvent) SetAgentName(val string) {
+	s.AgentName = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *SessionThreadCreatedEvent) SetSessionThreadID(val string) {
+	s.SessionThreadID = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SessionThreadCreatedEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetParentThreadID sets the value of ParentThreadID.
+func (s *SessionThreadCreatedEvent) SetParentThreadID(val OptString) {
+	s.ParentThreadID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SessionThreadCreatedEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type SessionThreadCreatedEventType string
+
+const (
+	SessionThreadCreatedEventTypeSessionThreadCreated SessionThreadCreatedEventType = "session.thread_created"
+)
+
+// AllValues returns all SessionThreadCreatedEventType values.
+func (SessionThreadCreatedEventType) AllValues() []SessionThreadCreatedEventType {
+	return []SessionThreadCreatedEventType{
+		SessionThreadCreatedEventTypeSessionThreadCreated,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SessionThreadCreatedEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SessionThreadCreatedEventTypeSessionThreadCreated:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SessionThreadCreatedEventType) UnmarshalText(data []byte) error {
+	switch SessionThreadCreatedEventType(data) {
+	case SessionThreadCreatedEventTypeSessionThreadCreated:
+		*s = SessionThreadCreatedEventTypeSessionThreadCreated
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // SessionThread 运行时状态。视图从 events collection 派生。.
 // Ref: #/components/schemas/SessionThreadStatus
 type SessionThreadStatus string
@@ -8606,6 +17487,466 @@ func (s *SessionThreadStatus) UnmarshalText(data []byte) error {
 	}
 }
 
+// Ref: #/components/schemas/SessionThreadStatusIdleEvent
+type SessionThreadStatusIdleEvent struct {
+	ID              string                           `json:"id"`
+	Type            SessionThreadStatusIdleEventType `json:"type"`
+	AgentName       string                           `json:"agent_name"`
+	SessionThreadID string                           `json:"session_thread_id"`
+	StopReason      ManagedAgentsSessionStopReason   `json:"stop_reason"`
+	ProcessedAt     string                           `json:"processed_at"`
+	TurnID          OptNilString                     `json:"turn_id"`
+	CreatedAt       OptString                        `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *SessionThreadStatusIdleEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SessionThreadStatusIdleEvent) GetType() SessionThreadStatusIdleEventType {
+	return s.Type
+}
+
+// GetAgentName returns the value of AgentName.
+func (s *SessionThreadStatusIdleEvent) GetAgentName() string {
+	return s.AgentName
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *SessionThreadStatusIdleEvent) GetSessionThreadID() string {
+	return s.SessionThreadID
+}
+
+// GetStopReason returns the value of StopReason.
+func (s *SessionThreadStatusIdleEvent) GetStopReason() ManagedAgentsSessionStopReason {
+	return s.StopReason
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SessionThreadStatusIdleEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *SessionThreadStatusIdleEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SessionThreadStatusIdleEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *SessionThreadStatusIdleEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SessionThreadStatusIdleEvent) SetType(val SessionThreadStatusIdleEventType) {
+	s.Type = val
+}
+
+// SetAgentName sets the value of AgentName.
+func (s *SessionThreadStatusIdleEvent) SetAgentName(val string) {
+	s.AgentName = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *SessionThreadStatusIdleEvent) SetSessionThreadID(val string) {
+	s.SessionThreadID = val
+}
+
+// SetStopReason sets the value of StopReason.
+func (s *SessionThreadStatusIdleEvent) SetStopReason(val ManagedAgentsSessionStopReason) {
+	s.StopReason = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SessionThreadStatusIdleEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *SessionThreadStatusIdleEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SessionThreadStatusIdleEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type SessionThreadStatusIdleEventType string
+
+const (
+	SessionThreadStatusIdleEventTypeSessionThreadStatusIdle SessionThreadStatusIdleEventType = "session.thread_status_idle"
+)
+
+// AllValues returns all SessionThreadStatusIdleEventType values.
+func (SessionThreadStatusIdleEventType) AllValues() []SessionThreadStatusIdleEventType {
+	return []SessionThreadStatusIdleEventType{
+		SessionThreadStatusIdleEventTypeSessionThreadStatusIdle,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SessionThreadStatusIdleEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SessionThreadStatusIdleEventTypeSessionThreadStatusIdle:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SessionThreadStatusIdleEventType) UnmarshalText(data []byte) error {
+	switch SessionThreadStatusIdleEventType(data) {
+	case SessionThreadStatusIdleEventTypeSessionThreadStatusIdle:
+		*s = SessionThreadStatusIdleEventTypeSessionThreadStatusIdle
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/SessionThreadStatusRescheduledEvent
+type SessionThreadStatusRescheduledEvent struct {
+	ID              string                                  `json:"id"`
+	Type            SessionThreadStatusRescheduledEventType `json:"type"`
+	AgentName       string                                  `json:"agent_name"`
+	SessionThreadID string                                  `json:"session_thread_id"`
+	ProcessedAt     string                                  `json:"processed_at"`
+	TurnID          OptNilString                            `json:"turn_id"`
+	CreatedAt       OptString                               `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *SessionThreadStatusRescheduledEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SessionThreadStatusRescheduledEvent) GetType() SessionThreadStatusRescheduledEventType {
+	return s.Type
+}
+
+// GetAgentName returns the value of AgentName.
+func (s *SessionThreadStatusRescheduledEvent) GetAgentName() string {
+	return s.AgentName
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *SessionThreadStatusRescheduledEvent) GetSessionThreadID() string {
+	return s.SessionThreadID
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SessionThreadStatusRescheduledEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *SessionThreadStatusRescheduledEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SessionThreadStatusRescheduledEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *SessionThreadStatusRescheduledEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SessionThreadStatusRescheduledEvent) SetType(val SessionThreadStatusRescheduledEventType) {
+	s.Type = val
+}
+
+// SetAgentName sets the value of AgentName.
+func (s *SessionThreadStatusRescheduledEvent) SetAgentName(val string) {
+	s.AgentName = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *SessionThreadStatusRescheduledEvent) SetSessionThreadID(val string) {
+	s.SessionThreadID = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SessionThreadStatusRescheduledEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *SessionThreadStatusRescheduledEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SessionThreadStatusRescheduledEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type SessionThreadStatusRescheduledEventType string
+
+const (
+	SessionThreadStatusRescheduledEventTypeSessionThreadStatusRescheduled SessionThreadStatusRescheduledEventType = "session.thread_status_rescheduled"
+)
+
+// AllValues returns all SessionThreadStatusRescheduledEventType values.
+func (SessionThreadStatusRescheduledEventType) AllValues() []SessionThreadStatusRescheduledEventType {
+	return []SessionThreadStatusRescheduledEventType{
+		SessionThreadStatusRescheduledEventTypeSessionThreadStatusRescheduled,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SessionThreadStatusRescheduledEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SessionThreadStatusRescheduledEventTypeSessionThreadStatusRescheduled:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SessionThreadStatusRescheduledEventType) UnmarshalText(data []byte) error {
+	switch SessionThreadStatusRescheduledEventType(data) {
+	case SessionThreadStatusRescheduledEventTypeSessionThreadStatusRescheduled:
+		*s = SessionThreadStatusRescheduledEventTypeSessionThreadStatusRescheduled
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/SessionThreadStatusRunningEvent
+type SessionThreadStatusRunningEvent struct {
+	ID              string                              `json:"id"`
+	Type            SessionThreadStatusRunningEventType `json:"type"`
+	AgentName       string                              `json:"agent_name"`
+	SessionThreadID string                              `json:"session_thread_id"`
+	ProcessedAt     string                              `json:"processed_at"`
+	TurnID          OptNilString                        `json:"turn_id"`
+	CreatedAt       OptString                           `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *SessionThreadStatusRunningEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SessionThreadStatusRunningEvent) GetType() SessionThreadStatusRunningEventType {
+	return s.Type
+}
+
+// GetAgentName returns the value of AgentName.
+func (s *SessionThreadStatusRunningEvent) GetAgentName() string {
+	return s.AgentName
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *SessionThreadStatusRunningEvent) GetSessionThreadID() string {
+	return s.SessionThreadID
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SessionThreadStatusRunningEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *SessionThreadStatusRunningEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SessionThreadStatusRunningEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *SessionThreadStatusRunningEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SessionThreadStatusRunningEvent) SetType(val SessionThreadStatusRunningEventType) {
+	s.Type = val
+}
+
+// SetAgentName sets the value of AgentName.
+func (s *SessionThreadStatusRunningEvent) SetAgentName(val string) {
+	s.AgentName = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *SessionThreadStatusRunningEvent) SetSessionThreadID(val string) {
+	s.SessionThreadID = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SessionThreadStatusRunningEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *SessionThreadStatusRunningEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SessionThreadStatusRunningEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type SessionThreadStatusRunningEventType string
+
+const (
+	SessionThreadStatusRunningEventTypeSessionThreadStatusRunning SessionThreadStatusRunningEventType = "session.thread_status_running"
+)
+
+// AllValues returns all SessionThreadStatusRunningEventType values.
+func (SessionThreadStatusRunningEventType) AllValues() []SessionThreadStatusRunningEventType {
+	return []SessionThreadStatusRunningEventType{
+		SessionThreadStatusRunningEventTypeSessionThreadStatusRunning,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SessionThreadStatusRunningEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SessionThreadStatusRunningEventTypeSessionThreadStatusRunning:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SessionThreadStatusRunningEventType) UnmarshalText(data []byte) error {
+	switch SessionThreadStatusRunningEventType(data) {
+	case SessionThreadStatusRunningEventTypeSessionThreadStatusRunning:
+		*s = SessionThreadStatusRunningEventTypeSessionThreadStatusRunning
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/SessionThreadStatusTerminatedEvent
+type SessionThreadStatusTerminatedEvent struct {
+	ID              string                                 `json:"id"`
+	Type            SessionThreadStatusTerminatedEventType `json:"type"`
+	AgentName       string                                 `json:"agent_name"`
+	SessionThreadID string                                 `json:"session_thread_id"`
+	ProcessedAt     string                                 `json:"processed_at"`
+	CreatedAt       OptString                              `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *SessionThreadStatusTerminatedEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SessionThreadStatusTerminatedEvent) GetType() SessionThreadStatusTerminatedEventType {
+	return s.Type
+}
+
+// GetAgentName returns the value of AgentName.
+func (s *SessionThreadStatusTerminatedEvent) GetAgentName() string {
+	return s.AgentName
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *SessionThreadStatusTerminatedEvent) GetSessionThreadID() string {
+	return s.SessionThreadID
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SessionThreadStatusTerminatedEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SessionThreadStatusTerminatedEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *SessionThreadStatusTerminatedEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SessionThreadStatusTerminatedEvent) SetType(val SessionThreadStatusTerminatedEventType) {
+	s.Type = val
+}
+
+// SetAgentName sets the value of AgentName.
+func (s *SessionThreadStatusTerminatedEvent) SetAgentName(val string) {
+	s.AgentName = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *SessionThreadStatusTerminatedEvent) SetSessionThreadID(val string) {
+	s.SessionThreadID = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SessionThreadStatusTerminatedEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SessionThreadStatusTerminatedEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type SessionThreadStatusTerminatedEventType string
+
+const (
+	SessionThreadStatusTerminatedEventTypeSessionThreadStatusTerminated SessionThreadStatusTerminatedEventType = "session.thread_status_terminated"
+)
+
+// AllValues returns all SessionThreadStatusTerminatedEventType values.
+func (SessionThreadStatusTerminatedEventType) AllValues() []SessionThreadStatusTerminatedEventType {
+	return []SessionThreadStatusTerminatedEventType{
+		SessionThreadStatusTerminatedEventTypeSessionThreadStatusTerminated,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SessionThreadStatusTerminatedEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SessionThreadStatusTerminatedEventTypeSessionThreadStatusTerminated:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SessionThreadStatusTerminatedEventType) UnmarshalText(data []byte) error {
+	switch SessionThreadStatusTerminatedEventType(data) {
+	case SessionThreadStatusTerminatedEventTypeSessionThreadStatusTerminated:
+		*s = SessionThreadStatusTerminatedEventTypeSessionThreadStatusTerminated
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // 固定 `"session_thread"`。.
 type SessionThreadType string
 
@@ -8641,6 +17982,165 @@ func (s *SessionThreadType) UnmarshalText(data []byte) error {
 	}
 }
 
+// Ref: #/components/schemas/SessionTurnUsageEvent
+type SessionTurnUsageEvent struct {
+	ID           string                    `json:"id"`
+	Type         SessionTurnUsageEventType `json:"type"`
+	ProcessedAt  string                    `json:"processed_at"`
+	TurnID       string                    `json:"turn_id"`
+	ModelUsage   []ModelUsage              `json:"model_usage"`
+	ToolUsage    []ToolUsage               `json:"tool_usage"`
+	ImageUsage   []ImageUsage              `json:"image_usage"`
+	VideoUsage   []VideoUsage              `json:"video_usage"`
+	RuntimeUsage []RuntimeUsage            `json:"runtime_usage"`
+	CreditUsage  OptCreditUsage            `json:"credit_usage"`
+	CreatedAt    OptString                 `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *SessionTurnUsageEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SessionTurnUsageEvent) GetType() SessionTurnUsageEventType {
+	return s.Type
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SessionTurnUsageEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *SessionTurnUsageEvent) GetTurnID() string {
+	return s.TurnID
+}
+
+// GetModelUsage returns the value of ModelUsage.
+func (s *SessionTurnUsageEvent) GetModelUsage() []ModelUsage {
+	return s.ModelUsage
+}
+
+// GetToolUsage returns the value of ToolUsage.
+func (s *SessionTurnUsageEvent) GetToolUsage() []ToolUsage {
+	return s.ToolUsage
+}
+
+// GetImageUsage returns the value of ImageUsage.
+func (s *SessionTurnUsageEvent) GetImageUsage() []ImageUsage {
+	return s.ImageUsage
+}
+
+// GetVideoUsage returns the value of VideoUsage.
+func (s *SessionTurnUsageEvent) GetVideoUsage() []VideoUsage {
+	return s.VideoUsage
+}
+
+// GetRuntimeUsage returns the value of RuntimeUsage.
+func (s *SessionTurnUsageEvent) GetRuntimeUsage() []RuntimeUsage {
+	return s.RuntimeUsage
+}
+
+// GetCreditUsage returns the value of CreditUsage.
+func (s *SessionTurnUsageEvent) GetCreditUsage() OptCreditUsage {
+	return s.CreditUsage
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SessionTurnUsageEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *SessionTurnUsageEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SessionTurnUsageEvent) SetType(val SessionTurnUsageEventType) {
+	s.Type = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SessionTurnUsageEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *SessionTurnUsageEvent) SetTurnID(val string) {
+	s.TurnID = val
+}
+
+// SetModelUsage sets the value of ModelUsage.
+func (s *SessionTurnUsageEvent) SetModelUsage(val []ModelUsage) {
+	s.ModelUsage = val
+}
+
+// SetToolUsage sets the value of ToolUsage.
+func (s *SessionTurnUsageEvent) SetToolUsage(val []ToolUsage) {
+	s.ToolUsage = val
+}
+
+// SetImageUsage sets the value of ImageUsage.
+func (s *SessionTurnUsageEvent) SetImageUsage(val []ImageUsage) {
+	s.ImageUsage = val
+}
+
+// SetVideoUsage sets the value of VideoUsage.
+func (s *SessionTurnUsageEvent) SetVideoUsage(val []VideoUsage) {
+	s.VideoUsage = val
+}
+
+// SetRuntimeUsage sets the value of RuntimeUsage.
+func (s *SessionTurnUsageEvent) SetRuntimeUsage(val []RuntimeUsage) {
+	s.RuntimeUsage = val
+}
+
+// SetCreditUsage sets the value of CreditUsage.
+func (s *SessionTurnUsageEvent) SetCreditUsage(val OptCreditUsage) {
+	s.CreditUsage = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SessionTurnUsageEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type SessionTurnUsageEventType string
+
+const (
+	SessionTurnUsageEventTypeSessionTurnUsage SessionTurnUsageEventType = "session.turn_usage"
+)
+
+// AllValues returns all SessionTurnUsageEventType values.
+func (SessionTurnUsageEventType) AllValues() []SessionTurnUsageEventType {
+	return []SessionTurnUsageEventType{
+		SessionTurnUsageEventTypeSessionTurnUsage,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SessionTurnUsageEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SessionTurnUsageEventTypeSessionTurnUsage:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SessionTurnUsageEventType) UnmarshalText(data []byte) error {
+	switch SessionTurnUsageEventType(data) {
+	case SessionTurnUsageEventTypeSessionTurnUsage:
+		*s = SessionTurnUsageEventTypeSessionTurnUsage
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // 固定 `"session"`。.
 type SessionType string
 
@@ -8670,6 +18170,132 @@ func (s *SessionType) UnmarshalText(data []byte) error {
 	switch SessionType(data) {
 	case SessionTypeSession:
 		*s = SessionTypeSession
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/SessionUpdatedEvent
+type SessionUpdatedEvent struct {
+	ID          string                         `json:"id"`
+	Type        SessionUpdatedEventType        `json:"type"`
+	ProcessedAt string                         `json:"processed_at"`
+	Agent       jx.Raw                         `json:"agent"`
+	Metadata    OptSessionUpdatedEventMetadata `json:"metadata"`
+	Title       OptString                      `json:"title"`
+	CreatedAt   OptString                      `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *SessionUpdatedEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SessionUpdatedEvent) GetType() SessionUpdatedEventType {
+	return s.Type
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SessionUpdatedEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetAgent returns the value of Agent.
+func (s *SessionUpdatedEvent) GetAgent() jx.Raw {
+	return s.Agent
+}
+
+// GetMetadata returns the value of Metadata.
+func (s *SessionUpdatedEvent) GetMetadata() OptSessionUpdatedEventMetadata {
+	return s.Metadata
+}
+
+// GetTitle returns the value of Title.
+func (s *SessionUpdatedEvent) GetTitle() OptString {
+	return s.Title
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SessionUpdatedEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *SessionUpdatedEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SessionUpdatedEvent) SetType(val SessionUpdatedEventType) {
+	s.Type = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SessionUpdatedEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetAgent sets the value of Agent.
+func (s *SessionUpdatedEvent) SetAgent(val jx.Raw) {
+	s.Agent = val
+}
+
+// SetMetadata sets the value of Metadata.
+func (s *SessionUpdatedEvent) SetMetadata(val OptSessionUpdatedEventMetadata) {
+	s.Metadata = val
+}
+
+// SetTitle sets the value of Title.
+func (s *SessionUpdatedEvent) SetTitle(val OptString) {
+	s.Title = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SessionUpdatedEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type SessionUpdatedEventMetadata map[string]string
+
+func (s *SessionUpdatedEventMetadata) init() SessionUpdatedEventMetadata {
+	m := *s
+	if m == nil {
+		m = map[string]string{}
+		*s = m
+	}
+	return m
+}
+
+type SessionUpdatedEventType string
+
+const (
+	SessionUpdatedEventTypeSessionUpdated SessionUpdatedEventType = "session.updated"
+)
+
+// AllValues returns all SessionUpdatedEventType values.
+func (SessionUpdatedEventType) AllValues() []SessionUpdatedEventType {
+	return []SessionUpdatedEventType{
+		SessionUpdatedEventTypeSessionUpdated,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SessionUpdatedEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SessionUpdatedEventTypeSessionUpdated:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SessionUpdatedEventType) UnmarshalText(data []byte) error {
+	switch SessionUpdatedEventType(data) {
+	case SessionUpdatedEventTypeSessionUpdated:
+		*s = SessionUpdatedEventTypeSessionUpdated
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -8777,6 +18403,99 @@ func (s *SessionUsage) SetActiveSeconds(val OptFloat64) {
 // SetServerToolUse sets the value of ServerToolUse.
 func (s *SessionUsage) SetServerToolUse(val OptServerToolUse) {
 	s.ServerToolUse = val
+}
+
+// Ref: #/components/schemas/SessionUsageEvent
+type SessionUsageEvent struct {
+	ID          string                `json:"id"`
+	Type        SessionUsageEventType `json:"type"`
+	ProcessedAt string                `json:"processed_at"`
+	Usage       EventSessionUsage     `json:"usage"`
+	CreatedAt   OptString             `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *SessionUsageEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SessionUsageEvent) GetType() SessionUsageEventType {
+	return s.Type
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SessionUsageEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetUsage returns the value of Usage.
+func (s *SessionUsageEvent) GetUsage() EventSessionUsage {
+	return s.Usage
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SessionUsageEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *SessionUsageEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SessionUsageEvent) SetType(val SessionUsageEventType) {
+	s.Type = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SessionUsageEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetUsage sets the value of Usage.
+func (s *SessionUsageEvent) SetUsage(val EventSessionUsage) {
+	s.Usage = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SessionUsageEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type SessionUsageEventType string
+
+const (
+	SessionUsageEventTypeSessionUsage SessionUsageEventType = "session.usage"
+)
+
+// AllValues returns all SessionUsageEventType values.
+func (SessionUsageEventType) AllValues() []SessionUsageEventType {
+	return []SessionUsageEventType{
+		SessionUsageEventTypeSessionUsage,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SessionUsageEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SessionUsageEventTypeSessionUsage:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SessionUsageEventType) UnmarshalText(data []byte) error {
+	switch SessionUsageEventType(data) {
+	case SessionUsageEventTypeSessionUsage:
+		*s = SessionUsageEventTypeSessionUsage
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type SessionsArchiveBadRequest ArkControlErrorsErrorResponse
@@ -8963,6 +18682,1645 @@ type SessionsUpdateUnauthorized ArkControlErrorsErrorResponse
 
 func (*SessionsUpdateUnauthorized) sessionsUpdateRes() {}
 
+// Pre_tool_use 可放行、替换或拒绝；turn_start 可放行或阻止；turn_end
+// 可放行或继续。
+// user_input、pre_model_call、post_model_call 可放行、替换或阻止。
+// input 和 chat_history 是原始 JSON，调用方无需预先序列化。.
+// Ref: #/components/schemas/SpanHookDecision
+type SpanHookDecision struct {
+	Type        SpanHookDecisionType                  `json:"type"`
+	Input       jx.Raw                                `json:"input"`
+	Reason      OptString                             `json:"reason"`
+	Code        OptString                             `json:"code"`
+	Content     []ManagedAgentsToolResultContentBlock `json:"content"`
+	ChatHistory jx.Raw                                `json:"chat_history"`
+	ToolUses    []HookToolUse                         `json:"tool_uses"`
+	ModelUsage  OptSpanModelUsage                     `json:"model_usage"`
+}
+
+// GetType returns the value of Type.
+func (s *SpanHookDecision) GetType() SpanHookDecisionType {
+	return s.Type
+}
+
+// GetInput returns the value of Input.
+func (s *SpanHookDecision) GetInput() jx.Raw {
+	return s.Input
+}
+
+// GetReason returns the value of Reason.
+func (s *SpanHookDecision) GetReason() OptString {
+	return s.Reason
+}
+
+// GetCode returns the value of Code.
+func (s *SpanHookDecision) GetCode() OptString {
+	return s.Code
+}
+
+// GetContent returns the value of Content.
+func (s *SpanHookDecision) GetContent() []ManagedAgentsToolResultContentBlock {
+	return s.Content
+}
+
+// GetChatHistory returns the value of ChatHistory.
+func (s *SpanHookDecision) GetChatHistory() jx.Raw {
+	return s.ChatHistory
+}
+
+// GetToolUses returns the value of ToolUses.
+func (s *SpanHookDecision) GetToolUses() []HookToolUse {
+	return s.ToolUses
+}
+
+// GetModelUsage returns the value of ModelUsage.
+func (s *SpanHookDecision) GetModelUsage() OptSpanModelUsage {
+	return s.ModelUsage
+}
+
+// SetType sets the value of Type.
+func (s *SpanHookDecision) SetType(val SpanHookDecisionType) {
+	s.Type = val
+}
+
+// SetInput sets the value of Input.
+func (s *SpanHookDecision) SetInput(val jx.Raw) {
+	s.Input = val
+}
+
+// SetReason sets the value of Reason.
+func (s *SpanHookDecision) SetReason(val OptString) {
+	s.Reason = val
+}
+
+// SetCode sets the value of Code.
+func (s *SpanHookDecision) SetCode(val OptString) {
+	s.Code = val
+}
+
+// SetContent sets the value of Content.
+func (s *SpanHookDecision) SetContent(val []ManagedAgentsToolResultContentBlock) {
+	s.Content = val
+}
+
+// SetChatHistory sets the value of ChatHistory.
+func (s *SpanHookDecision) SetChatHistory(val jx.Raw) {
+	s.ChatHistory = val
+}
+
+// SetToolUses sets the value of ToolUses.
+func (s *SpanHookDecision) SetToolUses(val []HookToolUse) {
+	s.ToolUses = val
+}
+
+// SetModelUsage sets the value of ModelUsage.
+func (s *SpanHookDecision) SetModelUsage(val OptSpanModelUsage) {
+	s.ModelUsage = val
+}
+
+type SpanHookDecisionType string
+
+const (
+	SpanHookDecisionTypePassthrough SpanHookDecisionType = "passthrough"
+	SpanHookDecisionTypeReplace     SpanHookDecisionType = "replace"
+	SpanHookDecisionTypeBlock       SpanHookDecisionType = "block"
+	SpanHookDecisionTypeContinue    SpanHookDecisionType = "continue"
+	SpanHookDecisionTypeDeny        SpanHookDecisionType = "deny"
+)
+
+// AllValues returns all SpanHookDecisionType values.
+func (SpanHookDecisionType) AllValues() []SpanHookDecisionType {
+	return []SpanHookDecisionType{
+		SpanHookDecisionTypePassthrough,
+		SpanHookDecisionTypeReplace,
+		SpanHookDecisionTypeBlock,
+		SpanHookDecisionTypeContinue,
+		SpanHookDecisionTypeDeny,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SpanHookDecisionType) MarshalText() ([]byte, error) {
+	switch s {
+	case SpanHookDecisionTypePassthrough:
+		return []byte(s), nil
+	case SpanHookDecisionTypeReplace:
+		return []byte(s), nil
+	case SpanHookDecisionTypeBlock:
+		return []byte(s), nil
+	case SpanHookDecisionTypeContinue:
+		return []byte(s), nil
+	case SpanHookDecisionTypeDeny:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SpanHookDecisionType) UnmarshalText(data []byte) error {
+	switch SpanHookDecisionType(data) {
+	case SpanHookDecisionTypePassthrough:
+		*s = SpanHookDecisionTypePassthrough
+		return nil
+	case SpanHookDecisionTypeReplace:
+		*s = SpanHookDecisionTypeReplace
+		return nil
+	case SpanHookDecisionTypeBlock:
+		*s = SpanHookDecisionTypeBlock
+		return nil
+	case SpanHookDecisionTypeContinue:
+		*s = SpanHookDecisionTypeContinue
+		return nil
+	case SpanHookDecisionTypeDeny:
+		*s = SpanHookDecisionTypeDeny
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/SpanHookEvent
+type SpanHookEvent struct {
+	ID              string             `json:"id"`
+	Type            SpanHookEventType  `json:"type"`
+	ProcessedAt     string             `json:"processed_at"`
+	Point           string             `json:"point"`
+	SessionThreadID OptString          `json:"session_thread_id"`
+	FireID          OptString          `json:"fire_id"`
+	InvocationID    OptString          `json:"invocation_id"`
+	Payload         OptSpanHookPayload `json:"payload"`
+}
+
+// GetID returns the value of ID.
+func (s *SpanHookEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SpanHookEvent) GetType() SpanHookEventType {
+	return s.Type
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SpanHookEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetPoint returns the value of Point.
+func (s *SpanHookEvent) GetPoint() string {
+	return s.Point
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *SpanHookEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetFireID returns the value of FireID.
+func (s *SpanHookEvent) GetFireID() OptString {
+	return s.FireID
+}
+
+// GetInvocationID returns the value of InvocationID.
+func (s *SpanHookEvent) GetInvocationID() OptString {
+	return s.InvocationID
+}
+
+// GetPayload returns the value of Payload.
+func (s *SpanHookEvent) GetPayload() OptSpanHookPayload {
+	return s.Payload
+}
+
+// SetID sets the value of ID.
+func (s *SpanHookEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SpanHookEvent) SetType(val SpanHookEventType) {
+	s.Type = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SpanHookEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetPoint sets the value of Point.
+func (s *SpanHookEvent) SetPoint(val string) {
+	s.Point = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *SpanHookEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetFireID sets the value of FireID.
+func (s *SpanHookEvent) SetFireID(val OptString) {
+	s.FireID = val
+}
+
+// SetInvocationID sets the value of InvocationID.
+func (s *SpanHookEvent) SetInvocationID(val OptString) {
+	s.InvocationID = val
+}
+
+// SetPayload sets the value of Payload.
+func (s *SpanHookEvent) SetPayload(val OptSpanHookPayload) {
+	s.Payload = val
+}
+
+type SpanHookEventType string
+
+const (
+	SpanHookEventTypeSpanHook SpanHookEventType = "span.hook"
+)
+
+// AllValues returns all SpanHookEventType values.
+func (SpanHookEventType) AllValues() []SpanHookEventType {
+	return []SpanHookEventType{
+		SpanHookEventTypeSpanHook,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SpanHookEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SpanHookEventTypeSpanHook:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SpanHookEventType) UnmarshalText(data []byte) error {
+	switch SpanHookEventType(data) {
+	case SpanHookEventTypeSpanHook:
+		*s = SpanHookEventTypeSpanHook
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/SpanHookPayload
+type SpanHookPayload struct {
+	Attempt        OptInt32                                    `json:"attempt"`
+	RequiresResult OptBool                                     `json:"requires_result"`
+	IsRoot         OptBool                                     `json:"is_root"`
+	DeadlineMs     OptInt64                                    `json:"deadline_ms"`
+	Listeners      []HookPluginListener                        `json:"listeners"`
+	ToolUseID      OptString                                   `json:"tool_use_id"`
+	Name           OptString                                   `json:"name"`
+	Input          jx.Raw                                      `json:"input"`
+	Content        []OutputManagedAgentsToolResultContentBlock `json:"content"`
+	IsError        OptBool                                     `json:"is_error"`
+	Model          OptString                                   `json:"model"`
+	ModelCallIndex OptInt32                                    `json:"model_call_index"`
+	ToolNames      []string                                    `json:"tool_names"`
+	ChatHistory    jx.Raw                                      `json:"chat_history"`
+	ToolUses       []HookToolUse                               `json:"tool_uses"`
+	ModelUsage     OptSpanModelUsage                           `json:"model_usage"`
+	TurnIndex      OptInt32                                    `json:"turn_index"`
+	Trigger        OptString                                   `json:"trigger"`
+	Source         OptString                                   `json:"source"`
+}
+
+// GetAttempt returns the value of Attempt.
+func (s *SpanHookPayload) GetAttempt() OptInt32 {
+	return s.Attempt
+}
+
+// GetRequiresResult returns the value of RequiresResult.
+func (s *SpanHookPayload) GetRequiresResult() OptBool {
+	return s.RequiresResult
+}
+
+// GetIsRoot returns the value of IsRoot.
+func (s *SpanHookPayload) GetIsRoot() OptBool {
+	return s.IsRoot
+}
+
+// GetDeadlineMs returns the value of DeadlineMs.
+func (s *SpanHookPayload) GetDeadlineMs() OptInt64 {
+	return s.DeadlineMs
+}
+
+// GetListeners returns the value of Listeners.
+func (s *SpanHookPayload) GetListeners() []HookPluginListener {
+	return s.Listeners
+}
+
+// GetToolUseID returns the value of ToolUseID.
+func (s *SpanHookPayload) GetToolUseID() OptString {
+	return s.ToolUseID
+}
+
+// GetName returns the value of Name.
+func (s *SpanHookPayload) GetName() OptString {
+	return s.Name
+}
+
+// GetInput returns the value of Input.
+func (s *SpanHookPayload) GetInput() jx.Raw {
+	return s.Input
+}
+
+// GetContent returns the value of Content.
+func (s *SpanHookPayload) GetContent() []OutputManagedAgentsToolResultContentBlock {
+	return s.Content
+}
+
+// GetIsError returns the value of IsError.
+func (s *SpanHookPayload) GetIsError() OptBool {
+	return s.IsError
+}
+
+// GetModel returns the value of Model.
+func (s *SpanHookPayload) GetModel() OptString {
+	return s.Model
+}
+
+// GetModelCallIndex returns the value of ModelCallIndex.
+func (s *SpanHookPayload) GetModelCallIndex() OptInt32 {
+	return s.ModelCallIndex
+}
+
+// GetToolNames returns the value of ToolNames.
+func (s *SpanHookPayload) GetToolNames() []string {
+	return s.ToolNames
+}
+
+// GetChatHistory returns the value of ChatHistory.
+func (s *SpanHookPayload) GetChatHistory() jx.Raw {
+	return s.ChatHistory
+}
+
+// GetToolUses returns the value of ToolUses.
+func (s *SpanHookPayload) GetToolUses() []HookToolUse {
+	return s.ToolUses
+}
+
+// GetModelUsage returns the value of ModelUsage.
+func (s *SpanHookPayload) GetModelUsage() OptSpanModelUsage {
+	return s.ModelUsage
+}
+
+// GetTurnIndex returns the value of TurnIndex.
+func (s *SpanHookPayload) GetTurnIndex() OptInt32 {
+	return s.TurnIndex
+}
+
+// GetTrigger returns the value of Trigger.
+func (s *SpanHookPayload) GetTrigger() OptString {
+	return s.Trigger
+}
+
+// GetSource returns the value of Source.
+func (s *SpanHookPayload) GetSource() OptString {
+	return s.Source
+}
+
+// SetAttempt sets the value of Attempt.
+func (s *SpanHookPayload) SetAttempt(val OptInt32) {
+	s.Attempt = val
+}
+
+// SetRequiresResult sets the value of RequiresResult.
+func (s *SpanHookPayload) SetRequiresResult(val OptBool) {
+	s.RequiresResult = val
+}
+
+// SetIsRoot sets the value of IsRoot.
+func (s *SpanHookPayload) SetIsRoot(val OptBool) {
+	s.IsRoot = val
+}
+
+// SetDeadlineMs sets the value of DeadlineMs.
+func (s *SpanHookPayload) SetDeadlineMs(val OptInt64) {
+	s.DeadlineMs = val
+}
+
+// SetListeners sets the value of Listeners.
+func (s *SpanHookPayload) SetListeners(val []HookPluginListener) {
+	s.Listeners = val
+}
+
+// SetToolUseID sets the value of ToolUseID.
+func (s *SpanHookPayload) SetToolUseID(val OptString) {
+	s.ToolUseID = val
+}
+
+// SetName sets the value of Name.
+func (s *SpanHookPayload) SetName(val OptString) {
+	s.Name = val
+}
+
+// SetInput sets the value of Input.
+func (s *SpanHookPayload) SetInput(val jx.Raw) {
+	s.Input = val
+}
+
+// SetContent sets the value of Content.
+func (s *SpanHookPayload) SetContent(val []OutputManagedAgentsToolResultContentBlock) {
+	s.Content = val
+}
+
+// SetIsError sets the value of IsError.
+func (s *SpanHookPayload) SetIsError(val OptBool) {
+	s.IsError = val
+}
+
+// SetModel sets the value of Model.
+func (s *SpanHookPayload) SetModel(val OptString) {
+	s.Model = val
+}
+
+// SetModelCallIndex sets the value of ModelCallIndex.
+func (s *SpanHookPayload) SetModelCallIndex(val OptInt32) {
+	s.ModelCallIndex = val
+}
+
+// SetToolNames sets the value of ToolNames.
+func (s *SpanHookPayload) SetToolNames(val []string) {
+	s.ToolNames = val
+}
+
+// SetChatHistory sets the value of ChatHistory.
+func (s *SpanHookPayload) SetChatHistory(val jx.Raw) {
+	s.ChatHistory = val
+}
+
+// SetToolUses sets the value of ToolUses.
+func (s *SpanHookPayload) SetToolUses(val []HookToolUse) {
+	s.ToolUses = val
+}
+
+// SetModelUsage sets the value of ModelUsage.
+func (s *SpanHookPayload) SetModelUsage(val OptSpanModelUsage) {
+	s.ModelUsage = val
+}
+
+// SetTurnIndex sets the value of TurnIndex.
+func (s *SpanHookPayload) SetTurnIndex(val OptInt32) {
+	s.TurnIndex = val
+}
+
+// SetTrigger sets the value of Trigger.
+func (s *SpanHookPayload) SetTrigger(val OptString) {
+	s.Trigger = val
+}
+
+// SetSource sets the value of Source.
+func (s *SpanHookPayload) SetSource(val OptString) {
+	s.Source = val
+}
+
+// Ref: #/components/schemas/SpanHookResultEvent
+type SpanHookResultEvent struct {
+	ID            string                         `json:"id"`
+	Type          SpanHookResultEventType        `json:"type"`
+	Point         string                         `json:"point"`
+	HookRequestID string                         `json:"hook_request_id"`
+	ProcessedAt   OptString                      `json:"processed_at"`
+	Payload       OptOutputSpanHookResultPayload `json:"payload"`
+}
+
+// GetID returns the value of ID.
+func (s *SpanHookResultEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SpanHookResultEvent) GetType() SpanHookResultEventType {
+	return s.Type
+}
+
+// GetPoint returns the value of Point.
+func (s *SpanHookResultEvent) GetPoint() string {
+	return s.Point
+}
+
+// GetHookRequestID returns the value of HookRequestID.
+func (s *SpanHookResultEvent) GetHookRequestID() string {
+	return s.HookRequestID
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SpanHookResultEvent) GetProcessedAt() OptString {
+	return s.ProcessedAt
+}
+
+// GetPayload returns the value of Payload.
+func (s *SpanHookResultEvent) GetPayload() OptOutputSpanHookResultPayload {
+	return s.Payload
+}
+
+// SetID sets the value of ID.
+func (s *SpanHookResultEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SpanHookResultEvent) SetType(val SpanHookResultEventType) {
+	s.Type = val
+}
+
+// SetPoint sets the value of Point.
+func (s *SpanHookResultEvent) SetPoint(val string) {
+	s.Point = val
+}
+
+// SetHookRequestID sets the value of HookRequestID.
+func (s *SpanHookResultEvent) SetHookRequestID(val string) {
+	s.HookRequestID = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SpanHookResultEvent) SetProcessedAt(val OptString) {
+	s.ProcessedAt = val
+}
+
+// SetPayload sets the value of Payload.
+func (s *SpanHookResultEvent) SetPayload(val OptOutputSpanHookResultPayload) {
+	s.Payload = val
+}
+
+type SpanHookResultEventType string
+
+const (
+	SpanHookResultEventTypeSpanHookResult SpanHookResultEventType = "span.hook_result"
+)
+
+// AllValues returns all SpanHookResultEventType values.
+func (SpanHookResultEventType) AllValues() []SpanHookResultEventType {
+	return []SpanHookResultEventType{
+		SpanHookResultEventTypeSpanHookResult,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SpanHookResultEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SpanHookResultEventTypeSpanHookResult:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SpanHookResultEventType) UnmarshalText(data []byte) error {
+	switch SpanHookResultEventType(data) {
+	case SpanHookResultEventTypeSpanHookResult:
+		*s = SpanHookResultEventTypeSpanHookResult
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// 自托管宿主回复。post_tool_use、thread_start 仅通知，不接受回复。
+// 服务端按 point 校验 decision 及其字段。失败或超时等非 ok 状态需要 error。.
+// Ref: #/components/schemas/SpanHookResultParams
+type SpanHookResultParams struct {
+	Point         SpanHookResultParamsPoint `json:"point"`
+	HookRequestID string                    `json:"hook_request_id"`
+	Payload       SpanHookResultPayload     `json:"payload"`
+}
+
+// GetPoint returns the value of Point.
+func (s *SpanHookResultParams) GetPoint() SpanHookResultParamsPoint {
+	return s.Point
+}
+
+// GetHookRequestID returns the value of HookRequestID.
+func (s *SpanHookResultParams) GetHookRequestID() string {
+	return s.HookRequestID
+}
+
+// GetPayload returns the value of Payload.
+func (s *SpanHookResultParams) GetPayload() SpanHookResultPayload {
+	return s.Payload
+}
+
+// SetPoint sets the value of Point.
+func (s *SpanHookResultParams) SetPoint(val SpanHookResultParamsPoint) {
+	s.Point = val
+}
+
+// SetHookRequestID sets the value of HookRequestID.
+func (s *SpanHookResultParams) SetHookRequestID(val string) {
+	s.HookRequestID = val
+}
+
+// SetPayload sets the value of Payload.
+func (s *SpanHookResultParams) SetPayload(val SpanHookResultPayload) {
+	s.Payload = val
+}
+
+type SpanHookResultParamsPoint string
+
+const (
+	SpanHookResultParamsPointPreToolUse    SpanHookResultParamsPoint = "pre_tool_use"
+	SpanHookResultParamsPointTurnStart     SpanHookResultParamsPoint = "turn_start"
+	SpanHookResultParamsPointTurnEnd       SpanHookResultParamsPoint = "turn_end"
+	SpanHookResultParamsPointUserInput     SpanHookResultParamsPoint = "user_input"
+	SpanHookResultParamsPointPreModelCall  SpanHookResultParamsPoint = "pre_model_call"
+	SpanHookResultParamsPointPostModelCall SpanHookResultParamsPoint = "post_model_call"
+)
+
+// AllValues returns all SpanHookResultParamsPoint values.
+func (SpanHookResultParamsPoint) AllValues() []SpanHookResultParamsPoint {
+	return []SpanHookResultParamsPoint{
+		SpanHookResultParamsPointPreToolUse,
+		SpanHookResultParamsPointTurnStart,
+		SpanHookResultParamsPointTurnEnd,
+		SpanHookResultParamsPointUserInput,
+		SpanHookResultParamsPointPreModelCall,
+		SpanHookResultParamsPointPostModelCall,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SpanHookResultParamsPoint) MarshalText() ([]byte, error) {
+	switch s {
+	case SpanHookResultParamsPointPreToolUse:
+		return []byte(s), nil
+	case SpanHookResultParamsPointTurnStart:
+		return []byte(s), nil
+	case SpanHookResultParamsPointTurnEnd:
+		return []byte(s), nil
+	case SpanHookResultParamsPointUserInput:
+		return []byte(s), nil
+	case SpanHookResultParamsPointPreModelCall:
+		return []byte(s), nil
+	case SpanHookResultParamsPointPostModelCall:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SpanHookResultParamsPoint) UnmarshalText(data []byte) error {
+	switch SpanHookResultParamsPoint(data) {
+	case SpanHookResultParamsPointPreToolUse:
+		*s = SpanHookResultParamsPointPreToolUse
+		return nil
+	case SpanHookResultParamsPointTurnStart:
+		*s = SpanHookResultParamsPointTurnStart
+		return nil
+	case SpanHookResultParamsPointTurnEnd:
+		*s = SpanHookResultParamsPointTurnEnd
+		return nil
+	case SpanHookResultParamsPointUserInput:
+		*s = SpanHookResultParamsPointUserInput
+		return nil
+	case SpanHookResultParamsPointPreModelCall:
+		*s = SpanHookResultParamsPointPreModelCall
+		return nil
+	case SpanHookResultParamsPointPostModelCall:
+		*s = SpanHookResultParamsPointPostModelCall
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/SpanHookResultPayload
+type SpanHookResultPayload struct {
+	Attempt  int32                       `json:"attempt"`
+	Status   SpanHookResultPayloadStatus `json:"status"`
+	Decision SpanHookDecision            `json:"decision"`
+	// 没有插件结果时也必须发送空数组。.
+	PluginResults []HookPluginResult `json:"plugin_results"`
+	LatencyMs     int64              `json:"latency_ms"`
+	Error         OptHookError       `json:"error"`
+}
+
+// GetAttempt returns the value of Attempt.
+func (s *SpanHookResultPayload) GetAttempt() int32 {
+	return s.Attempt
+}
+
+// GetStatus returns the value of Status.
+func (s *SpanHookResultPayload) GetStatus() SpanHookResultPayloadStatus {
+	return s.Status
+}
+
+// GetDecision returns the value of Decision.
+func (s *SpanHookResultPayload) GetDecision() SpanHookDecision {
+	return s.Decision
+}
+
+// GetPluginResults returns the value of PluginResults.
+func (s *SpanHookResultPayload) GetPluginResults() []HookPluginResult {
+	return s.PluginResults
+}
+
+// GetLatencyMs returns the value of LatencyMs.
+func (s *SpanHookResultPayload) GetLatencyMs() int64 {
+	return s.LatencyMs
+}
+
+// GetError returns the value of Error.
+func (s *SpanHookResultPayload) GetError() OptHookError {
+	return s.Error
+}
+
+// SetAttempt sets the value of Attempt.
+func (s *SpanHookResultPayload) SetAttempt(val int32) {
+	s.Attempt = val
+}
+
+// SetStatus sets the value of Status.
+func (s *SpanHookResultPayload) SetStatus(val SpanHookResultPayloadStatus) {
+	s.Status = val
+}
+
+// SetDecision sets the value of Decision.
+func (s *SpanHookResultPayload) SetDecision(val SpanHookDecision) {
+	s.Decision = val
+}
+
+// SetPluginResults sets the value of PluginResults.
+func (s *SpanHookResultPayload) SetPluginResults(val []HookPluginResult) {
+	s.PluginResults = val
+}
+
+// SetLatencyMs sets the value of LatencyMs.
+func (s *SpanHookResultPayload) SetLatencyMs(val int64) {
+	s.LatencyMs = val
+}
+
+// SetError sets the value of Error.
+func (s *SpanHookResultPayload) SetError(val OptHookError) {
+	s.Error = val
+}
+
+type SpanHookResultPayloadStatus string
+
+const (
+	SpanHookResultPayloadStatusOk       SpanHookResultPayloadStatus = "ok"
+	SpanHookResultPayloadStatusError    SpanHookResultPayloadStatus = "error"
+	SpanHookResultPayloadStatusTimeout  SpanHookResultPayloadStatus = "timeout"
+	SpanHookResultPayloadStatusCanceled SpanHookResultPayloadStatus = "canceled"
+)
+
+// AllValues returns all SpanHookResultPayloadStatus values.
+func (SpanHookResultPayloadStatus) AllValues() []SpanHookResultPayloadStatus {
+	return []SpanHookResultPayloadStatus{
+		SpanHookResultPayloadStatusOk,
+		SpanHookResultPayloadStatusError,
+		SpanHookResultPayloadStatusTimeout,
+		SpanHookResultPayloadStatusCanceled,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SpanHookResultPayloadStatus) MarshalText() ([]byte, error) {
+	switch s {
+	case SpanHookResultPayloadStatusOk:
+		return []byte(s), nil
+	case SpanHookResultPayloadStatusError:
+		return []byte(s), nil
+	case SpanHookResultPayloadStatusTimeout:
+		return []byte(s), nil
+	case SpanHookResultPayloadStatusCanceled:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SpanHookResultPayloadStatus) UnmarshalText(data []byte) error {
+	switch SpanHookResultPayloadStatus(data) {
+	case SpanHookResultPayloadStatusOk:
+		*s = SpanHookResultPayloadStatusOk
+		return nil
+	case SpanHookResultPayloadStatusError:
+		*s = SpanHookResultPayloadStatusError
+		return nil
+	case SpanHookResultPayloadStatusTimeout:
+		*s = SpanHookResultPayloadStatusTimeout
+		return nil
+	case SpanHookResultPayloadStatusCanceled:
+		*s = SpanHookResultPayloadStatusCanceled
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/SpanModelRequestEndEvent
+type SpanModelRequestEndEvent struct {
+	ID                  string                       `json:"id"`
+	Type                SpanModelRequestEndEventType `json:"type"`
+	ModelRequestStartID string                       `json:"model_request_start_id"`
+	ModelUsage          SpanModelUsage               `json:"model_usage"`
+	IsError             bool                         `json:"is_error"`
+	ProcessedAt         string                       `json:"processed_at"`
+	SessionThreadID     OptString                    `json:"session_thread_id"`
+	TurnID              OptNilString                 `json:"turn_id"`
+	SettlementStatus    OptString                    `json:"settlement_status"`
+	Provider            OptString                    `json:"provider"`
+	ModelID             OptString                    `json:"model_id"`
+	CreatedAt           OptString                    `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *SpanModelRequestEndEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SpanModelRequestEndEvent) GetType() SpanModelRequestEndEventType {
+	return s.Type
+}
+
+// GetModelRequestStartID returns the value of ModelRequestStartID.
+func (s *SpanModelRequestEndEvent) GetModelRequestStartID() string {
+	return s.ModelRequestStartID
+}
+
+// GetModelUsage returns the value of ModelUsage.
+func (s *SpanModelRequestEndEvent) GetModelUsage() SpanModelUsage {
+	return s.ModelUsage
+}
+
+// GetIsError returns the value of IsError.
+func (s *SpanModelRequestEndEvent) GetIsError() bool {
+	return s.IsError
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SpanModelRequestEndEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *SpanModelRequestEndEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *SpanModelRequestEndEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetSettlementStatus returns the value of SettlementStatus.
+func (s *SpanModelRequestEndEvent) GetSettlementStatus() OptString {
+	return s.SettlementStatus
+}
+
+// GetProvider returns the value of Provider.
+func (s *SpanModelRequestEndEvent) GetProvider() OptString {
+	return s.Provider
+}
+
+// GetModelID returns the value of ModelID.
+func (s *SpanModelRequestEndEvent) GetModelID() OptString {
+	return s.ModelID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SpanModelRequestEndEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *SpanModelRequestEndEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SpanModelRequestEndEvent) SetType(val SpanModelRequestEndEventType) {
+	s.Type = val
+}
+
+// SetModelRequestStartID sets the value of ModelRequestStartID.
+func (s *SpanModelRequestEndEvent) SetModelRequestStartID(val string) {
+	s.ModelRequestStartID = val
+}
+
+// SetModelUsage sets the value of ModelUsage.
+func (s *SpanModelRequestEndEvent) SetModelUsage(val SpanModelUsage) {
+	s.ModelUsage = val
+}
+
+// SetIsError sets the value of IsError.
+func (s *SpanModelRequestEndEvent) SetIsError(val bool) {
+	s.IsError = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SpanModelRequestEndEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *SpanModelRequestEndEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *SpanModelRequestEndEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetSettlementStatus sets the value of SettlementStatus.
+func (s *SpanModelRequestEndEvent) SetSettlementStatus(val OptString) {
+	s.SettlementStatus = val
+}
+
+// SetProvider sets the value of Provider.
+func (s *SpanModelRequestEndEvent) SetProvider(val OptString) {
+	s.Provider = val
+}
+
+// SetModelID sets the value of ModelID.
+func (s *SpanModelRequestEndEvent) SetModelID(val OptString) {
+	s.ModelID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SpanModelRequestEndEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type SpanModelRequestEndEventType string
+
+const (
+	SpanModelRequestEndEventTypeSpanModelRequestEnd SpanModelRequestEndEventType = "span.model_request_end"
+)
+
+// AllValues returns all SpanModelRequestEndEventType values.
+func (SpanModelRequestEndEventType) AllValues() []SpanModelRequestEndEventType {
+	return []SpanModelRequestEndEventType{
+		SpanModelRequestEndEventTypeSpanModelRequestEnd,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SpanModelRequestEndEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SpanModelRequestEndEventTypeSpanModelRequestEnd:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SpanModelRequestEndEventType) UnmarshalText(data []byte) error {
+	switch SpanModelRequestEndEventType(data) {
+	case SpanModelRequestEndEventTypeSpanModelRequestEnd:
+		*s = SpanModelRequestEndEventTypeSpanModelRequestEnd
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/SpanModelRequestStartEvent
+type SpanModelRequestStartEvent struct {
+	ID              string                         `json:"id"`
+	Type            SpanModelRequestStartEventType `json:"type"`
+	ProcessedAt     string                         `json:"processed_at"`
+	SessionThreadID OptString                      `json:"session_thread_id"`
+	TurnID          OptNilString                   `json:"turn_id"`
+	CreatedAt       OptString                      `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *SpanModelRequestStartEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SpanModelRequestStartEvent) GetType() SpanModelRequestStartEventType {
+	return s.Type
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SpanModelRequestStartEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *SpanModelRequestStartEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *SpanModelRequestStartEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SpanModelRequestStartEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *SpanModelRequestStartEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SpanModelRequestStartEvent) SetType(val SpanModelRequestStartEventType) {
+	s.Type = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SpanModelRequestStartEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *SpanModelRequestStartEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *SpanModelRequestStartEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SpanModelRequestStartEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type SpanModelRequestStartEventType string
+
+const (
+	SpanModelRequestStartEventTypeSpanModelRequestStart SpanModelRequestStartEventType = "span.model_request_start"
+)
+
+// AllValues returns all SpanModelRequestStartEventType values.
+func (SpanModelRequestStartEventType) AllValues() []SpanModelRequestStartEventType {
+	return []SpanModelRequestStartEventType{
+		SpanModelRequestStartEventTypeSpanModelRequestStart,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SpanModelRequestStartEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SpanModelRequestStartEventTypeSpanModelRequestStart:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SpanModelRequestStartEventType) UnmarshalText(data []byte) error {
+	switch SpanModelRequestStartEventType(data) {
+	case SpanModelRequestStartEventTypeSpanModelRequestStart:
+		*s = SpanModelRequestStartEventTypeSpanModelRequestStart
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/SpanModelUsage
+type SpanModelUsage struct {
+	CacheCreationInputTokens int32     `json:"cache_creation_input_tokens"`
+	CacheReadInputTokens     int32     `json:"cache_read_input_tokens"`
+	InputTokens              int32     `json:"input_tokens"`
+	OutputTokens             int32     `json:"output_tokens"`
+	Speed                    OptString `json:"speed"`
+	AudioTokens              OptInt32  `json:"audio_tokens"`
+}
+
+// GetCacheCreationInputTokens returns the value of CacheCreationInputTokens.
+func (s *SpanModelUsage) GetCacheCreationInputTokens() int32 {
+	return s.CacheCreationInputTokens
+}
+
+// GetCacheReadInputTokens returns the value of CacheReadInputTokens.
+func (s *SpanModelUsage) GetCacheReadInputTokens() int32 {
+	return s.CacheReadInputTokens
+}
+
+// GetInputTokens returns the value of InputTokens.
+func (s *SpanModelUsage) GetInputTokens() int32 {
+	return s.InputTokens
+}
+
+// GetOutputTokens returns the value of OutputTokens.
+func (s *SpanModelUsage) GetOutputTokens() int32 {
+	return s.OutputTokens
+}
+
+// GetSpeed returns the value of Speed.
+func (s *SpanModelUsage) GetSpeed() OptString {
+	return s.Speed
+}
+
+// GetAudioTokens returns the value of AudioTokens.
+func (s *SpanModelUsage) GetAudioTokens() OptInt32 {
+	return s.AudioTokens
+}
+
+// SetCacheCreationInputTokens sets the value of CacheCreationInputTokens.
+func (s *SpanModelUsage) SetCacheCreationInputTokens(val int32) {
+	s.CacheCreationInputTokens = val
+}
+
+// SetCacheReadInputTokens sets the value of CacheReadInputTokens.
+func (s *SpanModelUsage) SetCacheReadInputTokens(val int32) {
+	s.CacheReadInputTokens = val
+}
+
+// SetInputTokens sets the value of InputTokens.
+func (s *SpanModelUsage) SetInputTokens(val int32) {
+	s.InputTokens = val
+}
+
+// SetOutputTokens sets the value of OutputTokens.
+func (s *SpanModelUsage) SetOutputTokens(val int32) {
+	s.OutputTokens = val
+}
+
+// SetSpeed sets the value of Speed.
+func (s *SpanModelUsage) SetSpeed(val OptString) {
+	s.Speed = val
+}
+
+// SetAudioTokens sets the value of AudioTokens.
+func (s *SpanModelUsage) SetAudioTokens(val OptInt32) {
+	s.AudioTokens = val
+}
+
+// Ref: #/components/schemas/SpanOutcomeEvaluationEndEvent
+type SpanOutcomeEvaluationEndEvent struct {
+	ID                       string                            `json:"id"`
+	Type                     SpanOutcomeEvaluationEndEventType `json:"type"`
+	OutcomeID                string                            `json:"outcome_id"`
+	OutcomeEvaluationStartID string                            `json:"outcome_evaluation_start_id"`
+	Iteration                int32                             `json:"iteration"`
+	Explanation              string                            `json:"explanation"`
+	Result                   string                            `json:"result"`
+	Usage                    OptSpanModelUsage                 `json:"usage"`
+	ProcessedAt              string                            `json:"processed_at"`
+	CreatedAt                OptString                         `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *SpanOutcomeEvaluationEndEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SpanOutcomeEvaluationEndEvent) GetType() SpanOutcomeEvaluationEndEventType {
+	return s.Type
+}
+
+// GetOutcomeID returns the value of OutcomeID.
+func (s *SpanOutcomeEvaluationEndEvent) GetOutcomeID() string {
+	return s.OutcomeID
+}
+
+// GetOutcomeEvaluationStartID returns the value of OutcomeEvaluationStartID.
+func (s *SpanOutcomeEvaluationEndEvent) GetOutcomeEvaluationStartID() string {
+	return s.OutcomeEvaluationStartID
+}
+
+// GetIteration returns the value of Iteration.
+func (s *SpanOutcomeEvaluationEndEvent) GetIteration() int32 {
+	return s.Iteration
+}
+
+// GetExplanation returns the value of Explanation.
+func (s *SpanOutcomeEvaluationEndEvent) GetExplanation() string {
+	return s.Explanation
+}
+
+// GetResult returns the value of Result.
+func (s *SpanOutcomeEvaluationEndEvent) GetResult() string {
+	return s.Result
+}
+
+// GetUsage returns the value of Usage.
+func (s *SpanOutcomeEvaluationEndEvent) GetUsage() OptSpanModelUsage {
+	return s.Usage
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SpanOutcomeEvaluationEndEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SpanOutcomeEvaluationEndEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *SpanOutcomeEvaluationEndEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SpanOutcomeEvaluationEndEvent) SetType(val SpanOutcomeEvaluationEndEventType) {
+	s.Type = val
+}
+
+// SetOutcomeID sets the value of OutcomeID.
+func (s *SpanOutcomeEvaluationEndEvent) SetOutcomeID(val string) {
+	s.OutcomeID = val
+}
+
+// SetOutcomeEvaluationStartID sets the value of OutcomeEvaluationStartID.
+func (s *SpanOutcomeEvaluationEndEvent) SetOutcomeEvaluationStartID(val string) {
+	s.OutcomeEvaluationStartID = val
+}
+
+// SetIteration sets the value of Iteration.
+func (s *SpanOutcomeEvaluationEndEvent) SetIteration(val int32) {
+	s.Iteration = val
+}
+
+// SetExplanation sets the value of Explanation.
+func (s *SpanOutcomeEvaluationEndEvent) SetExplanation(val string) {
+	s.Explanation = val
+}
+
+// SetResult sets the value of Result.
+func (s *SpanOutcomeEvaluationEndEvent) SetResult(val string) {
+	s.Result = val
+}
+
+// SetUsage sets the value of Usage.
+func (s *SpanOutcomeEvaluationEndEvent) SetUsage(val OptSpanModelUsage) {
+	s.Usage = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SpanOutcomeEvaluationEndEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SpanOutcomeEvaluationEndEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type SpanOutcomeEvaluationEndEventType string
+
+const (
+	SpanOutcomeEvaluationEndEventTypeSpanOutcomeEvaluationEnd SpanOutcomeEvaluationEndEventType = "span.outcome_evaluation_end"
+)
+
+// AllValues returns all SpanOutcomeEvaluationEndEventType values.
+func (SpanOutcomeEvaluationEndEventType) AllValues() []SpanOutcomeEvaluationEndEventType {
+	return []SpanOutcomeEvaluationEndEventType{
+		SpanOutcomeEvaluationEndEventTypeSpanOutcomeEvaluationEnd,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SpanOutcomeEvaluationEndEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SpanOutcomeEvaluationEndEventTypeSpanOutcomeEvaluationEnd:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SpanOutcomeEvaluationEndEventType) UnmarshalText(data []byte) error {
+	switch SpanOutcomeEvaluationEndEventType(data) {
+	case SpanOutcomeEvaluationEndEventTypeSpanOutcomeEvaluationEnd:
+		*s = SpanOutcomeEvaluationEndEventTypeSpanOutcomeEvaluationEnd
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/SpanOutcomeEvaluationOngoingEvent
+type SpanOutcomeEvaluationOngoingEvent struct {
+	ID          string                                `json:"id"`
+	Type        SpanOutcomeEvaluationOngoingEventType `json:"type"`
+	OutcomeID   string                                `json:"outcome_id"`
+	ProcessedAt string                                `json:"processed_at"`
+	CreatedAt   OptString                             `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *SpanOutcomeEvaluationOngoingEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SpanOutcomeEvaluationOngoingEvent) GetType() SpanOutcomeEvaluationOngoingEventType {
+	return s.Type
+}
+
+// GetOutcomeID returns the value of OutcomeID.
+func (s *SpanOutcomeEvaluationOngoingEvent) GetOutcomeID() string {
+	return s.OutcomeID
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SpanOutcomeEvaluationOngoingEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SpanOutcomeEvaluationOngoingEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *SpanOutcomeEvaluationOngoingEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SpanOutcomeEvaluationOngoingEvent) SetType(val SpanOutcomeEvaluationOngoingEventType) {
+	s.Type = val
+}
+
+// SetOutcomeID sets the value of OutcomeID.
+func (s *SpanOutcomeEvaluationOngoingEvent) SetOutcomeID(val string) {
+	s.OutcomeID = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SpanOutcomeEvaluationOngoingEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SpanOutcomeEvaluationOngoingEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type SpanOutcomeEvaluationOngoingEventType string
+
+const (
+	SpanOutcomeEvaluationOngoingEventTypeSpanOutcomeEvaluationOngoing SpanOutcomeEvaluationOngoingEventType = "span.outcome_evaluation_ongoing"
+)
+
+// AllValues returns all SpanOutcomeEvaluationOngoingEventType values.
+func (SpanOutcomeEvaluationOngoingEventType) AllValues() []SpanOutcomeEvaluationOngoingEventType {
+	return []SpanOutcomeEvaluationOngoingEventType{
+		SpanOutcomeEvaluationOngoingEventTypeSpanOutcomeEvaluationOngoing,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SpanOutcomeEvaluationOngoingEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SpanOutcomeEvaluationOngoingEventTypeSpanOutcomeEvaluationOngoing:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SpanOutcomeEvaluationOngoingEventType) UnmarshalText(data []byte) error {
+	switch SpanOutcomeEvaluationOngoingEventType(data) {
+	case SpanOutcomeEvaluationOngoingEventTypeSpanOutcomeEvaluationOngoing:
+		*s = SpanOutcomeEvaluationOngoingEventTypeSpanOutcomeEvaluationOngoing
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/SpanOutcomeEvaluationStartEvent
+type SpanOutcomeEvaluationStartEvent struct {
+	ID          string                              `json:"id"`
+	Type        SpanOutcomeEvaluationStartEventType `json:"type"`
+	OutcomeID   string                              `json:"outcome_id"`
+	Iteration   int32                               `json:"iteration"`
+	ProcessedAt string                              `json:"processed_at"`
+	CreatedAt   OptString                           `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *SpanOutcomeEvaluationStartEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SpanOutcomeEvaluationStartEvent) GetType() SpanOutcomeEvaluationStartEventType {
+	return s.Type
+}
+
+// GetOutcomeID returns the value of OutcomeID.
+func (s *SpanOutcomeEvaluationStartEvent) GetOutcomeID() string {
+	return s.OutcomeID
+}
+
+// GetIteration returns the value of Iteration.
+func (s *SpanOutcomeEvaluationStartEvent) GetIteration() int32 {
+	return s.Iteration
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SpanOutcomeEvaluationStartEvent) GetProcessedAt() string {
+	return s.ProcessedAt
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SpanOutcomeEvaluationStartEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *SpanOutcomeEvaluationStartEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SpanOutcomeEvaluationStartEvent) SetType(val SpanOutcomeEvaluationStartEventType) {
+	s.Type = val
+}
+
+// SetOutcomeID sets the value of OutcomeID.
+func (s *SpanOutcomeEvaluationStartEvent) SetOutcomeID(val string) {
+	s.OutcomeID = val
+}
+
+// SetIteration sets the value of Iteration.
+func (s *SpanOutcomeEvaluationStartEvent) SetIteration(val int32) {
+	s.Iteration = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SpanOutcomeEvaluationStartEvent) SetProcessedAt(val string) {
+	s.ProcessedAt = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SpanOutcomeEvaluationStartEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type SpanOutcomeEvaluationStartEventType string
+
+const (
+	SpanOutcomeEvaluationStartEventTypeSpanOutcomeEvaluationStart SpanOutcomeEvaluationStartEventType = "span.outcome_evaluation_start"
+)
+
+// AllValues returns all SpanOutcomeEvaluationStartEventType values.
+func (SpanOutcomeEvaluationStartEventType) AllValues() []SpanOutcomeEvaluationStartEventType {
+	return []SpanOutcomeEvaluationStartEventType{
+		SpanOutcomeEvaluationStartEventTypeSpanOutcomeEvaluationStart,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SpanOutcomeEvaluationStartEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SpanOutcomeEvaluationStartEventTypeSpanOutcomeEvaluationStart:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SpanOutcomeEvaluationStartEventType) UnmarshalText(data []byte) error {
+	switch SpanOutcomeEvaluationStartEventType(data) {
+	case SpanOutcomeEvaluationStartEventTypeSpanOutcomeEvaluationStart:
+		*s = SpanOutcomeEvaluationStartEventTypeSpanOutcomeEvaluationStart
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/SystemMessageEvent
+type SystemMessageEvent struct {
+	ID              string                   `json:"id"`
+	Type            SystemMessageEventType   `json:"type"`
+	Content         []ManagedAgentsTextBlock `json:"content"`
+	ProcessedAt     OptString                `json:"processed_at"`
+	SessionThreadID OptString                `json:"session_thread_id"`
+	TurnID          OptNilString             `json:"turn_id"`
+	CreatedAt       OptString                `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *SystemMessageEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *SystemMessageEvent) GetType() SystemMessageEventType {
+	return s.Type
+}
+
+// GetContent returns the value of Content.
+func (s *SystemMessageEvent) GetContent() []ManagedAgentsTextBlock {
+	return s.Content
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *SystemMessageEvent) GetProcessedAt() OptString {
+	return s.ProcessedAt
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *SystemMessageEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *SystemMessageEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *SystemMessageEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *SystemMessageEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *SystemMessageEvent) SetType(val SystemMessageEventType) {
+	s.Type = val
+}
+
+// SetContent sets the value of Content.
+func (s *SystemMessageEvent) SetContent(val []ManagedAgentsTextBlock) {
+	s.Content = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *SystemMessageEvent) SetProcessedAt(val OptString) {
+	s.ProcessedAt = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *SystemMessageEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *SystemMessageEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *SystemMessageEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type SystemMessageEventType string
+
+const (
+	SystemMessageEventTypeSystemMessage SystemMessageEventType = "system.message"
+)
+
+// AllValues returns all SystemMessageEventType values.
+func (SystemMessageEventType) AllValues() []SystemMessageEventType {
+	return []SystemMessageEventType{
+		SystemMessageEventTypeSystemMessage,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s SystemMessageEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case SystemMessageEventTypeSystemMessage:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *SystemMessageEventType) UnmarshalText(data []byte) error {
+	switch SystemMessageEventType(data) {
+	case SystemMessageEventTypeSystemMessage:
+		*s = SystemMessageEventTypeSystemMessage
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // 资源标签。key 必填，value 可空。.
 // Ref: #/components/schemas/Tag
 type Tag struct {
@@ -9035,6 +20393,385 @@ func (s *ToolConfirmationResult) UnmarshalText(data []byte) error {
 	}
 }
 
+// Ref: #/components/schemas/ToolErrorDetail
+type ToolErrorDetail struct {
+	Code    string `json:"code"`
+	Message string `json:"message"`
+}
+
+// GetCode returns the value of Code.
+func (s *ToolErrorDetail) GetCode() string {
+	return s.Code
+}
+
+// GetMessage returns the value of Message.
+func (s *ToolErrorDetail) GetMessage() string {
+	return s.Message
+}
+
+// SetCode sets the value of Code.
+func (s *ToolErrorDetail) SetCode(val string) {
+	s.Code = val
+}
+
+// SetMessage sets the value of Message.
+func (s *ToolErrorDetail) SetMessage(val string) {
+	s.Message = val
+}
+
+// Ref: #/components/schemas/ToolModelInfo
+type ToolModelInfo struct {
+	Name string `json:"name"`
+	ID   string `json:"id"`
+}
+
+// GetName returns the value of Name.
+func (s *ToolModelInfo) GetName() string {
+	return s.Name
+}
+
+// GetID returns the value of ID.
+func (s *ToolModelInfo) GetID() string {
+	return s.ID
+}
+
+// SetName sets the value of Name.
+func (s *ToolModelInfo) SetName(val string) {
+	s.Name = val
+}
+
+// SetID sets the value of ID.
+func (s *ToolModelInfo) SetID(val string) {
+	s.ID = val
+}
+
+// Ref: #/components/schemas/ToolOutputArtifact
+type ToolOutputArtifact struct {
+	Kind       string    `json:"kind"`
+	Format     OptString `json:"format"`
+	Width      OptInt32  `json:"width"`
+	Height     OptInt32  `json:"height"`
+	Fps        OptInt32  `json:"fps"`
+	DurationMs OptInt64  `json:"duration_ms"`
+	HasAudio   OptBool   `json:"has_audio"`
+	HasAlpha   OptBool   `json:"has_alpha"`
+	SizeBytes  OptInt64  `json:"size_bytes"`
+	TrackType  OptString `json:"track_type"`
+	Path       OptString `json:"path"`
+	Draft      OptBool   `json:"draft"`
+	Resolution OptString `json:"resolution"`
+	Ratio      OptString `json:"ratio"`
+	Role       OptString `json:"role"`
+}
+
+// GetKind returns the value of Kind.
+func (s *ToolOutputArtifact) GetKind() string {
+	return s.Kind
+}
+
+// GetFormat returns the value of Format.
+func (s *ToolOutputArtifact) GetFormat() OptString {
+	return s.Format
+}
+
+// GetWidth returns the value of Width.
+func (s *ToolOutputArtifact) GetWidth() OptInt32 {
+	return s.Width
+}
+
+// GetHeight returns the value of Height.
+func (s *ToolOutputArtifact) GetHeight() OptInt32 {
+	return s.Height
+}
+
+// GetFps returns the value of Fps.
+func (s *ToolOutputArtifact) GetFps() OptInt32 {
+	return s.Fps
+}
+
+// GetDurationMs returns the value of DurationMs.
+func (s *ToolOutputArtifact) GetDurationMs() OptInt64 {
+	return s.DurationMs
+}
+
+// GetHasAudio returns the value of HasAudio.
+func (s *ToolOutputArtifact) GetHasAudio() OptBool {
+	return s.HasAudio
+}
+
+// GetHasAlpha returns the value of HasAlpha.
+func (s *ToolOutputArtifact) GetHasAlpha() OptBool {
+	return s.HasAlpha
+}
+
+// GetSizeBytes returns the value of SizeBytes.
+func (s *ToolOutputArtifact) GetSizeBytes() OptInt64 {
+	return s.SizeBytes
+}
+
+// GetTrackType returns the value of TrackType.
+func (s *ToolOutputArtifact) GetTrackType() OptString {
+	return s.TrackType
+}
+
+// GetPath returns the value of Path.
+func (s *ToolOutputArtifact) GetPath() OptString {
+	return s.Path
+}
+
+// GetDraft returns the value of Draft.
+func (s *ToolOutputArtifact) GetDraft() OptBool {
+	return s.Draft
+}
+
+// GetResolution returns the value of Resolution.
+func (s *ToolOutputArtifact) GetResolution() OptString {
+	return s.Resolution
+}
+
+// GetRatio returns the value of Ratio.
+func (s *ToolOutputArtifact) GetRatio() OptString {
+	return s.Ratio
+}
+
+// GetRole returns the value of Role.
+func (s *ToolOutputArtifact) GetRole() OptString {
+	return s.Role
+}
+
+// SetKind sets the value of Kind.
+func (s *ToolOutputArtifact) SetKind(val string) {
+	s.Kind = val
+}
+
+// SetFormat sets the value of Format.
+func (s *ToolOutputArtifact) SetFormat(val OptString) {
+	s.Format = val
+}
+
+// SetWidth sets the value of Width.
+func (s *ToolOutputArtifact) SetWidth(val OptInt32) {
+	s.Width = val
+}
+
+// SetHeight sets the value of Height.
+func (s *ToolOutputArtifact) SetHeight(val OptInt32) {
+	s.Height = val
+}
+
+// SetFps sets the value of Fps.
+func (s *ToolOutputArtifact) SetFps(val OptInt32) {
+	s.Fps = val
+}
+
+// SetDurationMs sets the value of DurationMs.
+func (s *ToolOutputArtifact) SetDurationMs(val OptInt64) {
+	s.DurationMs = val
+}
+
+// SetHasAudio sets the value of HasAudio.
+func (s *ToolOutputArtifact) SetHasAudio(val OptBool) {
+	s.HasAudio = val
+}
+
+// SetHasAlpha sets the value of HasAlpha.
+func (s *ToolOutputArtifact) SetHasAlpha(val OptBool) {
+	s.HasAlpha = val
+}
+
+// SetSizeBytes sets the value of SizeBytes.
+func (s *ToolOutputArtifact) SetSizeBytes(val OptInt64) {
+	s.SizeBytes = val
+}
+
+// SetTrackType sets the value of TrackType.
+func (s *ToolOutputArtifact) SetTrackType(val OptString) {
+	s.TrackType = val
+}
+
+// SetPath sets the value of Path.
+func (s *ToolOutputArtifact) SetPath(val OptString) {
+	s.Path = val
+}
+
+// SetDraft sets the value of Draft.
+func (s *ToolOutputArtifact) SetDraft(val OptBool) {
+	s.Draft = val
+}
+
+// SetResolution sets the value of Resolution.
+func (s *ToolOutputArtifact) SetResolution(val OptString) {
+	s.Resolution = val
+}
+
+// SetRatio sets the value of Ratio.
+func (s *ToolOutputArtifact) SetRatio(val OptString) {
+	s.Ratio = val
+}
+
+// SetRole sets the value of Role.
+func (s *ToolOutputArtifact) SetRole(val OptString) {
+	s.Role = val
+}
+
+// Ref: #/components/schemas/ToolResultDetail
+type ToolResultDetail struct {
+	Type   string             `json:"type"`
+	TaskID OptString          `json:"task_id"`
+	Model  OptToolModelInfo   `json:"model"`
+	Error  OptToolErrorDetail `json:"error"`
+	// 下载失败时可显式返回空数组，与未提供输出信息区分。.
+	Outputs []ToolOutputArtifact `json:"outputs"`
+	// 按工具类型返回视频、图片或音频统计。.
+	Usage OptToolResultDetailUsage `json:"usage"`
+}
+
+// GetType returns the value of Type.
+func (s *ToolResultDetail) GetType() string {
+	return s.Type
+}
+
+// GetTaskID returns the value of TaskID.
+func (s *ToolResultDetail) GetTaskID() OptString {
+	return s.TaskID
+}
+
+// GetModel returns the value of Model.
+func (s *ToolResultDetail) GetModel() OptToolModelInfo {
+	return s.Model
+}
+
+// GetError returns the value of Error.
+func (s *ToolResultDetail) GetError() OptToolErrorDetail {
+	return s.Error
+}
+
+// GetOutputs returns the value of Outputs.
+func (s *ToolResultDetail) GetOutputs() []ToolOutputArtifact {
+	return s.Outputs
+}
+
+// GetUsage returns the value of Usage.
+func (s *ToolResultDetail) GetUsage() OptToolResultDetailUsage {
+	return s.Usage
+}
+
+// SetType sets the value of Type.
+func (s *ToolResultDetail) SetType(val string) {
+	s.Type = val
+}
+
+// SetTaskID sets the value of TaskID.
+func (s *ToolResultDetail) SetTaskID(val OptString) {
+	s.TaskID = val
+}
+
+// SetModel sets the value of Model.
+func (s *ToolResultDetail) SetModel(val OptToolModelInfo) {
+	s.Model = val
+}
+
+// SetError sets the value of Error.
+func (s *ToolResultDetail) SetError(val OptToolErrorDetail) {
+	s.Error = val
+}
+
+// SetOutputs sets the value of Outputs.
+func (s *ToolResultDetail) SetOutputs(val []ToolOutputArtifact) {
+	s.Outputs = val
+}
+
+// SetUsage sets the value of Usage.
+func (s *ToolResultDetail) SetUsage(val OptToolResultDetailUsage) {
+	s.Usage = val
+}
+
+// 按工具类型返回视频、图片或音频统计。.
+type ToolResultDetailUsage map[string]jx.Raw
+
+func (s *ToolResultDetailUsage) init() ToolResultDetailUsage {
+	m := *s
+	if m == nil {
+		m = map[string]jx.Raw{}
+		*s = m
+	}
+	return m
+}
+
+// Ref: #/components/schemas/ToolUsage
+type ToolUsage struct {
+	ToolName     string `json:"tool_name"`
+	SuccessCount int64  `json:"success_count"`
+}
+
+// GetToolName returns the value of ToolName.
+func (s *ToolUsage) GetToolName() string {
+	return s.ToolName
+}
+
+// GetSuccessCount returns the value of SuccessCount.
+func (s *ToolUsage) GetSuccessCount() int64 {
+	return s.SuccessCount
+}
+
+// SetToolName sets the value of ToolName.
+func (s *ToolUsage) SetToolName(val string) {
+	s.ToolName = val
+}
+
+// SetSuccessCount sets the value of SuccessCount.
+func (s *ToolUsage) SetSuccessCount(val int64) {
+	s.SuccessCount = val
+}
+
+// Ref: #/components/schemas/ToolUseDetail
+type ToolUseDetail struct {
+	Type   string           `json:"type"`
+	TaskID OptString        `json:"task_id"`
+	Model  OptToolModelInfo `json:"model"`
+	Params jx.Raw           `json:"params"`
+}
+
+// GetType returns the value of Type.
+func (s *ToolUseDetail) GetType() string {
+	return s.Type
+}
+
+// GetTaskID returns the value of TaskID.
+func (s *ToolUseDetail) GetTaskID() OptString {
+	return s.TaskID
+}
+
+// GetModel returns the value of Model.
+func (s *ToolUseDetail) GetModel() OptToolModelInfo {
+	return s.Model
+}
+
+// GetParams returns the value of Params.
+func (s *ToolUseDetail) GetParams() jx.Raw {
+	return s.Params
+}
+
+// SetType sets the value of Type.
+func (s *ToolUseDetail) SetType(val string) {
+	s.Type = val
+}
+
+// SetTaskID sets the value of TaskID.
+func (s *ToolUseDetail) SetTaskID(val OptString) {
+	s.TaskID = val
+}
+
+// SetModel sets the value of Model.
+func (s *ToolUseDetail) SetModel(val OptToolModelInfo) {
+	s.Model = val
+}
+
+// SetParams sets the value of Params.
+func (s *ToolUseDetail) SetParams(val jx.Raw) {
+	s.Params = val
+}
+
 // 局部更新会话；所有字段均 optional，omit 表示保留。.
 // Ref: #/components/schemas/UpdateSessionRequest
 type UpdateSessionRequest struct {
@@ -9075,6 +20812,66 @@ func (s *UpdateSessionRequest) SetTags(val []Tag) {
 // SetTitle sets the value of Title.
 func (s *UpdateSessionRequest) SetTitle(val OptString) {
 	s.Title = val
+}
+
+// Ref: #/components/schemas/UrlAudioSource
+type UrlAudioSource struct {
+	Type UrlAudioSourceType `json:"type"`
+	URL  string             `json:"url"`
+}
+
+// GetType returns the value of Type.
+func (s *UrlAudioSource) GetType() UrlAudioSourceType {
+	return s.Type
+}
+
+// GetURL returns the value of URL.
+func (s *UrlAudioSource) GetURL() string {
+	return s.URL
+}
+
+// SetType sets the value of Type.
+func (s *UrlAudioSource) SetType(val UrlAudioSourceType) {
+	s.Type = val
+}
+
+// SetURL sets the value of URL.
+func (s *UrlAudioSource) SetURL(val string) {
+	s.URL = val
+}
+
+type UrlAudioSourceType string
+
+const (
+	UrlAudioSourceTypeURL UrlAudioSourceType = "url"
+)
+
+// AllValues returns all UrlAudioSourceType values.
+func (UrlAudioSourceType) AllValues() []UrlAudioSourceType {
+	return []UrlAudioSourceType{
+		UrlAudioSourceTypeURL,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UrlAudioSourceType) MarshalText() ([]byte, error) {
+	switch s {
+	case UrlAudioSourceTypeURL:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UrlAudioSourceType) UnmarshalText(data []byte) error {
+	switch UrlAudioSourceType(data) {
+	case UrlAudioSourceTypeURL:
+		*s = UrlAudioSourceTypeURL
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 // 通过 URL 引用的文档。.
@@ -9275,6 +21072,839 @@ func (s *UrlVideoSourceType) UnmarshalText(data []byte) error {
 	}
 }
 
+// Ref: #/components/schemas/UserCustomToolResultEvent
+type UserCustomToolResultEvent struct {
+	ID              string                                      `json:"id"`
+	Type            UserCustomToolResultEventType               `json:"type"`
+	CustomToolUseID string                                      `json:"custom_tool_use_id"`
+	Content         []OutputManagedAgentsToolResultContentBlock `json:"content"`
+	IsError         OptNilBool                                  `json:"is_error"`
+	ProcessedAt     OptString                                   `json:"processed_at"`
+	SessionThreadID OptString                                   `json:"session_thread_id"`
+	AfterResult     OptString                                   `json:"after_result"`
+	TurnID          OptNilString                                `json:"turn_id"`
+	CreatedAt       OptString                                   `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *UserCustomToolResultEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *UserCustomToolResultEvent) GetType() UserCustomToolResultEventType {
+	return s.Type
+}
+
+// GetCustomToolUseID returns the value of CustomToolUseID.
+func (s *UserCustomToolResultEvent) GetCustomToolUseID() string {
+	return s.CustomToolUseID
+}
+
+// GetContent returns the value of Content.
+func (s *UserCustomToolResultEvent) GetContent() []OutputManagedAgentsToolResultContentBlock {
+	return s.Content
+}
+
+// GetIsError returns the value of IsError.
+func (s *UserCustomToolResultEvent) GetIsError() OptNilBool {
+	return s.IsError
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *UserCustomToolResultEvent) GetProcessedAt() OptString {
+	return s.ProcessedAt
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *UserCustomToolResultEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetAfterResult returns the value of AfterResult.
+func (s *UserCustomToolResultEvent) GetAfterResult() OptString {
+	return s.AfterResult
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *UserCustomToolResultEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *UserCustomToolResultEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *UserCustomToolResultEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *UserCustomToolResultEvent) SetType(val UserCustomToolResultEventType) {
+	s.Type = val
+}
+
+// SetCustomToolUseID sets the value of CustomToolUseID.
+func (s *UserCustomToolResultEvent) SetCustomToolUseID(val string) {
+	s.CustomToolUseID = val
+}
+
+// SetContent sets the value of Content.
+func (s *UserCustomToolResultEvent) SetContent(val []OutputManagedAgentsToolResultContentBlock) {
+	s.Content = val
+}
+
+// SetIsError sets the value of IsError.
+func (s *UserCustomToolResultEvent) SetIsError(val OptNilBool) {
+	s.IsError = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *UserCustomToolResultEvent) SetProcessedAt(val OptString) {
+	s.ProcessedAt = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *UserCustomToolResultEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetAfterResult sets the value of AfterResult.
+func (s *UserCustomToolResultEvent) SetAfterResult(val OptString) {
+	s.AfterResult = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *UserCustomToolResultEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *UserCustomToolResultEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type UserCustomToolResultEventType string
+
+const (
+	UserCustomToolResultEventTypeUserCustomToolResult UserCustomToolResultEventType = "user.custom_tool_result"
+)
+
+// AllValues returns all UserCustomToolResultEventType values.
+func (UserCustomToolResultEventType) AllValues() []UserCustomToolResultEventType {
+	return []UserCustomToolResultEventType{
+		UserCustomToolResultEventTypeUserCustomToolResult,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UserCustomToolResultEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case UserCustomToolResultEventTypeUserCustomToolResult:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UserCustomToolResultEventType) UnmarshalText(data []byte) error {
+	switch UserCustomToolResultEventType(data) {
+	case UserCustomToolResultEventTypeUserCustomToolResult:
+		*s = UserCustomToolResultEventTypeUserCustomToolResult
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/UserDefineOutcomeEvent
+type UserDefineOutcomeEvent struct {
+	ID            string                     `json:"id"`
+	Type          UserDefineOutcomeEventType `json:"type"`
+	Description   string                     `json:"description"`
+	MaxIterations OptInt32                   `json:"max_iterations"`
+	OutcomeID     OptString                  `json:"outcome_id"`
+	Rubric        OutputManagedAgentsRubric  `json:"rubric"`
+	ProcessedAt   OptString                  `json:"processed_at"`
+	CreatedAt     OptString                  `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *UserDefineOutcomeEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *UserDefineOutcomeEvent) GetType() UserDefineOutcomeEventType {
+	return s.Type
+}
+
+// GetDescription returns the value of Description.
+func (s *UserDefineOutcomeEvent) GetDescription() string {
+	return s.Description
+}
+
+// GetMaxIterations returns the value of MaxIterations.
+func (s *UserDefineOutcomeEvent) GetMaxIterations() OptInt32 {
+	return s.MaxIterations
+}
+
+// GetOutcomeID returns the value of OutcomeID.
+func (s *UserDefineOutcomeEvent) GetOutcomeID() OptString {
+	return s.OutcomeID
+}
+
+// GetRubric returns the value of Rubric.
+func (s *UserDefineOutcomeEvent) GetRubric() OutputManagedAgentsRubric {
+	return s.Rubric
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *UserDefineOutcomeEvent) GetProcessedAt() OptString {
+	return s.ProcessedAt
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *UserDefineOutcomeEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *UserDefineOutcomeEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *UserDefineOutcomeEvent) SetType(val UserDefineOutcomeEventType) {
+	s.Type = val
+}
+
+// SetDescription sets the value of Description.
+func (s *UserDefineOutcomeEvent) SetDescription(val string) {
+	s.Description = val
+}
+
+// SetMaxIterations sets the value of MaxIterations.
+func (s *UserDefineOutcomeEvent) SetMaxIterations(val OptInt32) {
+	s.MaxIterations = val
+}
+
+// SetOutcomeID sets the value of OutcomeID.
+func (s *UserDefineOutcomeEvent) SetOutcomeID(val OptString) {
+	s.OutcomeID = val
+}
+
+// SetRubric sets the value of Rubric.
+func (s *UserDefineOutcomeEvent) SetRubric(val OutputManagedAgentsRubric) {
+	s.Rubric = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *UserDefineOutcomeEvent) SetProcessedAt(val OptString) {
+	s.ProcessedAt = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *UserDefineOutcomeEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type UserDefineOutcomeEventType string
+
+const (
+	UserDefineOutcomeEventTypeUserDefineOutcome UserDefineOutcomeEventType = "user.define_outcome"
+)
+
+// AllValues returns all UserDefineOutcomeEventType values.
+func (UserDefineOutcomeEventType) AllValues() []UserDefineOutcomeEventType {
+	return []UserDefineOutcomeEventType{
+		UserDefineOutcomeEventTypeUserDefineOutcome,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UserDefineOutcomeEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case UserDefineOutcomeEventTypeUserDefineOutcome:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UserDefineOutcomeEventType) UnmarshalText(data []byte) error {
+	switch UserDefineOutcomeEventType(data) {
+	case UserDefineOutcomeEventTypeUserDefineOutcome:
+		*s = UserDefineOutcomeEventTypeUserDefineOutcome
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/UserInterruptEvent
+type UserInterruptEvent struct {
+	ID              string                 `json:"id"`
+	Type            UserInterruptEventType `json:"type"`
+	ProcessedAt     OptString              `json:"processed_at"`
+	SessionThreadID OptString              `json:"session_thread_id"`
+	TurnID          OptNilString           `json:"turn_id"`
+	Scope           OptString              `json:"scope"`
+	Reason          OptString              `json:"reason"`
+	CreatedAt       OptString              `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *UserInterruptEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *UserInterruptEvent) GetType() UserInterruptEventType {
+	return s.Type
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *UserInterruptEvent) GetProcessedAt() OptString {
+	return s.ProcessedAt
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *UserInterruptEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *UserInterruptEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetScope returns the value of Scope.
+func (s *UserInterruptEvent) GetScope() OptString {
+	return s.Scope
+}
+
+// GetReason returns the value of Reason.
+func (s *UserInterruptEvent) GetReason() OptString {
+	return s.Reason
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *UserInterruptEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *UserInterruptEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *UserInterruptEvent) SetType(val UserInterruptEventType) {
+	s.Type = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *UserInterruptEvent) SetProcessedAt(val OptString) {
+	s.ProcessedAt = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *UserInterruptEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *UserInterruptEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetScope sets the value of Scope.
+func (s *UserInterruptEvent) SetScope(val OptString) {
+	s.Scope = val
+}
+
+// SetReason sets the value of Reason.
+func (s *UserInterruptEvent) SetReason(val OptString) {
+	s.Reason = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *UserInterruptEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type UserInterruptEventType string
+
+const (
+	UserInterruptEventTypeUserInterrupt UserInterruptEventType = "user.interrupt"
+)
+
+// AllValues returns all UserInterruptEventType values.
+func (UserInterruptEventType) AllValues() []UserInterruptEventType {
+	return []UserInterruptEventType{
+		UserInterruptEventTypeUserInterrupt,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UserInterruptEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case UserInterruptEventTypeUserInterrupt:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UserInterruptEventType) UnmarshalText(data []byte) error {
+	switch UserInterruptEventType(data) {
+	case UserInterruptEventTypeUserInterrupt:
+		*s = UserInterruptEventTypeUserInterrupt
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/UserMessageEvent
+type UserMessageEvent struct {
+	ID                string                                   `json:"id"`
+	Type              UserMessageEventType                     `json:"type"`
+	Content           []OutputManagedAgentsMessageContentBlock `json:"content"`
+	ProcessedAt       OptString                                `json:"processed_at"`
+	SessionThreadID   OptString                                `json:"session_thread_id"`
+	TurnID            OptNilString                             `json:"turn_id"`
+	ToolOutput        OptString                                `json:"tool_output"`
+	AdditionalContext OptUserMessageEventAdditionalContext     `json:"additional_context"`
+	CreatedAt         OptString                                `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *UserMessageEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *UserMessageEvent) GetType() UserMessageEventType {
+	return s.Type
+}
+
+// GetContent returns the value of Content.
+func (s *UserMessageEvent) GetContent() []OutputManagedAgentsMessageContentBlock {
+	return s.Content
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *UserMessageEvent) GetProcessedAt() OptString {
+	return s.ProcessedAt
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *UserMessageEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *UserMessageEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetToolOutput returns the value of ToolOutput.
+func (s *UserMessageEvent) GetToolOutput() OptString {
+	return s.ToolOutput
+}
+
+// GetAdditionalContext returns the value of AdditionalContext.
+func (s *UserMessageEvent) GetAdditionalContext() OptUserMessageEventAdditionalContext {
+	return s.AdditionalContext
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *UserMessageEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *UserMessageEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *UserMessageEvent) SetType(val UserMessageEventType) {
+	s.Type = val
+}
+
+// SetContent sets the value of Content.
+func (s *UserMessageEvent) SetContent(val []OutputManagedAgentsMessageContentBlock) {
+	s.Content = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *UserMessageEvent) SetProcessedAt(val OptString) {
+	s.ProcessedAt = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *UserMessageEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *UserMessageEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetToolOutput sets the value of ToolOutput.
+func (s *UserMessageEvent) SetToolOutput(val OptString) {
+	s.ToolOutput = val
+}
+
+// SetAdditionalContext sets the value of AdditionalContext.
+func (s *UserMessageEvent) SetAdditionalContext(val OptUserMessageEventAdditionalContext) {
+	s.AdditionalContext = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *UserMessageEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type UserMessageEventAdditionalContext map[string]AdditionalContextEntry
+
+func (s *UserMessageEventAdditionalContext) init() UserMessageEventAdditionalContext {
+	m := *s
+	if m == nil {
+		m = map[string]AdditionalContextEntry{}
+		*s = m
+	}
+	return m
+}
+
+type UserMessageEventType string
+
+const (
+	UserMessageEventTypeUserMessage UserMessageEventType = "user.message"
+)
+
+// AllValues returns all UserMessageEventType values.
+func (UserMessageEventType) AllValues() []UserMessageEventType {
+	return []UserMessageEventType{
+		UserMessageEventTypeUserMessage,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UserMessageEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case UserMessageEventTypeUserMessage:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UserMessageEventType) UnmarshalText(data []byte) error {
+	switch UserMessageEventType(data) {
+	case UserMessageEventTypeUserMessage:
+		*s = UserMessageEventTypeUserMessage
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/UserToolConfirmationEvent
+type UserToolConfirmationEvent struct {
+	ID                  string                        `json:"id"`
+	Type                UserToolConfirmationEventType `json:"type"`
+	Result              string                        `json:"result"`
+	ToolUseID           string                        `json:"tool_use_id"`
+	DenyMessage         OptString                     `json:"deny_message"`
+	ProcessedAt         OptString                     `json:"processed_at"`
+	SessionThreadID     OptString                     `json:"session_thread_id"`
+	TurnID              OptNilString                  `json:"turn_id"`
+	PermissionRequestID OptString                     `json:"permission_request_id"`
+	CreatedAt           OptString                     `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *UserToolConfirmationEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *UserToolConfirmationEvent) GetType() UserToolConfirmationEventType {
+	return s.Type
+}
+
+// GetResult returns the value of Result.
+func (s *UserToolConfirmationEvent) GetResult() string {
+	return s.Result
+}
+
+// GetToolUseID returns the value of ToolUseID.
+func (s *UserToolConfirmationEvent) GetToolUseID() string {
+	return s.ToolUseID
+}
+
+// GetDenyMessage returns the value of DenyMessage.
+func (s *UserToolConfirmationEvent) GetDenyMessage() OptString {
+	return s.DenyMessage
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *UserToolConfirmationEvent) GetProcessedAt() OptString {
+	return s.ProcessedAt
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *UserToolConfirmationEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *UserToolConfirmationEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetPermissionRequestID returns the value of PermissionRequestID.
+func (s *UserToolConfirmationEvent) GetPermissionRequestID() OptString {
+	return s.PermissionRequestID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *UserToolConfirmationEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *UserToolConfirmationEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *UserToolConfirmationEvent) SetType(val UserToolConfirmationEventType) {
+	s.Type = val
+}
+
+// SetResult sets the value of Result.
+func (s *UserToolConfirmationEvent) SetResult(val string) {
+	s.Result = val
+}
+
+// SetToolUseID sets the value of ToolUseID.
+func (s *UserToolConfirmationEvent) SetToolUseID(val string) {
+	s.ToolUseID = val
+}
+
+// SetDenyMessage sets the value of DenyMessage.
+func (s *UserToolConfirmationEvent) SetDenyMessage(val OptString) {
+	s.DenyMessage = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *UserToolConfirmationEvent) SetProcessedAt(val OptString) {
+	s.ProcessedAt = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *UserToolConfirmationEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *UserToolConfirmationEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetPermissionRequestID sets the value of PermissionRequestID.
+func (s *UserToolConfirmationEvent) SetPermissionRequestID(val OptString) {
+	s.PermissionRequestID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *UserToolConfirmationEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type UserToolConfirmationEventType string
+
+const (
+	UserToolConfirmationEventTypeUserToolConfirmation UserToolConfirmationEventType = "user.tool_confirmation"
+)
+
+// AllValues returns all UserToolConfirmationEventType values.
+func (UserToolConfirmationEventType) AllValues() []UserToolConfirmationEventType {
+	return []UserToolConfirmationEventType{
+		UserToolConfirmationEventTypeUserToolConfirmation,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UserToolConfirmationEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case UserToolConfirmationEventTypeUserToolConfirmation:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UserToolConfirmationEventType) UnmarshalText(data []byte) error {
+	switch UserToolConfirmationEventType(data) {
+	case UserToolConfirmationEventTypeUserToolConfirmation:
+		*s = UserToolConfirmationEventTypeUserToolConfirmation
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/UserToolResultEvent
+type UserToolResultEvent struct {
+	ID              string                                      `json:"id"`
+	Type            UserToolResultEventType                     `json:"type"`
+	ToolUseID       string                                      `json:"tool_use_id"`
+	Content         []OutputManagedAgentsToolResultContentBlock `json:"content"`
+	IsError         OptNilBool                                  `json:"is_error"`
+	ProcessedAt     OptString                                   `json:"processed_at"`
+	SessionThreadID OptString                                   `json:"session_thread_id"`
+	TurnID          OptNilString                                `json:"turn_id"`
+	CreatedAt       OptString                                   `json:"created_at"`
+}
+
+// GetID returns the value of ID.
+func (s *UserToolResultEvent) GetID() string {
+	return s.ID
+}
+
+// GetType returns the value of Type.
+func (s *UserToolResultEvent) GetType() UserToolResultEventType {
+	return s.Type
+}
+
+// GetToolUseID returns the value of ToolUseID.
+func (s *UserToolResultEvent) GetToolUseID() string {
+	return s.ToolUseID
+}
+
+// GetContent returns the value of Content.
+func (s *UserToolResultEvent) GetContent() []OutputManagedAgentsToolResultContentBlock {
+	return s.Content
+}
+
+// GetIsError returns the value of IsError.
+func (s *UserToolResultEvent) GetIsError() OptNilBool {
+	return s.IsError
+}
+
+// GetProcessedAt returns the value of ProcessedAt.
+func (s *UserToolResultEvent) GetProcessedAt() OptString {
+	return s.ProcessedAt
+}
+
+// GetSessionThreadID returns the value of SessionThreadID.
+func (s *UserToolResultEvent) GetSessionThreadID() OptString {
+	return s.SessionThreadID
+}
+
+// GetTurnID returns the value of TurnID.
+func (s *UserToolResultEvent) GetTurnID() OptNilString {
+	return s.TurnID
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *UserToolResultEvent) GetCreatedAt() OptString {
+	return s.CreatedAt
+}
+
+// SetID sets the value of ID.
+func (s *UserToolResultEvent) SetID(val string) {
+	s.ID = val
+}
+
+// SetType sets the value of Type.
+func (s *UserToolResultEvent) SetType(val UserToolResultEventType) {
+	s.Type = val
+}
+
+// SetToolUseID sets the value of ToolUseID.
+func (s *UserToolResultEvent) SetToolUseID(val string) {
+	s.ToolUseID = val
+}
+
+// SetContent sets the value of Content.
+func (s *UserToolResultEvent) SetContent(val []OutputManagedAgentsToolResultContentBlock) {
+	s.Content = val
+}
+
+// SetIsError sets the value of IsError.
+func (s *UserToolResultEvent) SetIsError(val OptNilBool) {
+	s.IsError = val
+}
+
+// SetProcessedAt sets the value of ProcessedAt.
+func (s *UserToolResultEvent) SetProcessedAt(val OptString) {
+	s.ProcessedAt = val
+}
+
+// SetSessionThreadID sets the value of SessionThreadID.
+func (s *UserToolResultEvent) SetSessionThreadID(val OptString) {
+	s.SessionThreadID = val
+}
+
+// SetTurnID sets the value of TurnID.
+func (s *UserToolResultEvent) SetTurnID(val OptNilString) {
+	s.TurnID = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *UserToolResultEvent) SetCreatedAt(val OptString) {
+	s.CreatedAt = val
+}
+
+type UserToolResultEventType string
+
+const (
+	UserToolResultEventTypeUserToolResult UserToolResultEventType = "user.tool_result"
+)
+
+// AllValues returns all UserToolResultEventType values.
+func (UserToolResultEventType) AllValues() []UserToolResultEventType {
+	return []UserToolResultEventType{
+		UserToolResultEventTypeUserToolResult,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UserToolResultEventType) MarshalText() ([]byte, error) {
+	switch s {
+	case UserToolResultEventTypeUserToolResult:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UserToolResultEventType) UnmarshalText(data []byte) error {
+	switch UserToolResultEventType(data) {
+	case UserToolResultEventTypeUserToolResult:
+		*s = UserToolResultEventTypeUserToolResult
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // 按模型累计的视频生成用量。.
 // Ref: #/components/schemas/VideoGenerateUsage
 type VideoGenerateUsage struct {
@@ -9428,4 +22058,52 @@ func NewFileVideoSourceVideoSourceSum(v FileVideoSource) VideoSourceSum {
 	var s VideoSourceSum
 	s.SetFileVideoSource(v)
 	return s
+}
+
+// Ref: #/components/schemas/VideoUsage
+type VideoUsage struct {
+	ModelName     string `json:"model_name"`
+	OutputTokens  int64  `json:"output_tokens"`
+	Resolution    string `json:"resolution"`
+	HasInputVideo bool   `json:"has_input_video"`
+}
+
+// GetModelName returns the value of ModelName.
+func (s *VideoUsage) GetModelName() string {
+	return s.ModelName
+}
+
+// GetOutputTokens returns the value of OutputTokens.
+func (s *VideoUsage) GetOutputTokens() int64 {
+	return s.OutputTokens
+}
+
+// GetResolution returns the value of Resolution.
+func (s *VideoUsage) GetResolution() string {
+	return s.Resolution
+}
+
+// GetHasInputVideo returns the value of HasInputVideo.
+func (s *VideoUsage) GetHasInputVideo() bool {
+	return s.HasInputVideo
+}
+
+// SetModelName sets the value of ModelName.
+func (s *VideoUsage) SetModelName(val string) {
+	s.ModelName = val
+}
+
+// SetOutputTokens sets the value of OutputTokens.
+func (s *VideoUsage) SetOutputTokens(val int64) {
+	s.OutputTokens = val
+}
+
+// SetResolution sets the value of Resolution.
+func (s *VideoUsage) SetResolution(val string) {
+	s.Resolution = val
+}
+
+// SetHasInputVideo sets the value of HasInputVideo.
+func (s *VideoUsage) SetHasInputVideo(val bool) {
+	s.HasInputVideo = val
 }
