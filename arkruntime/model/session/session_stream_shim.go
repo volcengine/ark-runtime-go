@@ -52,6 +52,10 @@ import (
 // GetProcessedAt() surface the envelope-level fields shared by every
 // variant so callers can read metadata off a heterogeneous slice without
 // type-asserting each variant separately.
+//
+// For events decoded by the SDK, use the optional interface assertion
+// e, ok := event.(interface{ GetTurnID() OptNilString }) to read turn metadata.
+// Check ok first because callers can implement ManagedAgentsSessionEvent.
 type ManagedAgentsSessionEvent interface {
 	// Type returns the wire `type` discriminator ("agent.message",
 	// "span.outcome_evaluation_end", …). Never empty for well-formed frames.
@@ -67,10 +71,17 @@ type ManagedAgentsSessionEvent interface {
 // sessionEventBase carries fields every wire event ships and provides the
 // interface implementation once. Every typed event struct embeds it.
 type sessionEventBase struct {
+	turnID OptNilString
+
 	EventType   string `json:"type"`
 	ID          string `json:"id,omitempty"`
 	ProcessedAt string `json:"processed_at,omitempty"`
 }
+
+// GetTurnID distinguishes missing, null, and assigned turn IDs.
+func (e sessionEventBase) GetTurnID() OptNilString { return e.turnID }
+
+func (e *sessionEventBase) setTurnID(id OptNilString) { e.turnID = id }
 
 // Type returns the wire `type` discriminator.
 func (e sessionEventBase) Type() string { return e.EventType }
@@ -229,7 +240,9 @@ type ManagedAgentsUserToolConfirmationEvent struct {
 	ToolUseID       string `json:"tool_use_id"`
 	Result          string `json:"result"`
 	DenyMessage     string `json:"deny_message,omitempty"`
-	TurnID          string `json:"turn_id,omitempty"`
+	// TurnID is kept for existing callers. Both missing and null decode as "".
+	// Use GetTurnID() on SDK list and stream events to distinguish them.
+	TurnID string `json:"turn_id,omitempty"`
 }
 
 // ---- Agent output events ---------------------------------------------------
@@ -401,15 +414,28 @@ type ManagedAgentsUnknownSessionEvent struct {
 // preserved.
 func decodeSessionEvent(raw []byte) ManagedAgentsSessionEvent {
 	var peek struct {
-		Type string `json:"type"`
+		TurnID OptNilString `json:"turn_id"`
+		Type   string       `json:"type"`
 	}
-	if len(raw) == 0 || json.Unmarshal(raw, &peek) != nil {
-		return &ManagedAgentsUnknownSessionEvent{
-			sessionEventBase: sessionEventBase{EventType: peek.Type},
-			RawPayload:       append([]byte(nil), raw...),
+	if err := json.Unmarshal(raw, &peek); err != nil {
+		// An invalid optional turn_id can stop decoding before type is read.
+		// Retry the original type-only dispatch and discard any partial ID.
+		peek.TurnID = OptNilString{}
+		var legacy struct {
+			Type string `json:"type"`
 		}
+		if err := json.Unmarshal(raw, &legacy); err != nil {
+			return &ManagedAgentsUnknownSessionEvent{
+				sessionEventBase: sessionEventBase{EventType: peek.Type, turnID: peek.TurnID},
+				RawPayload:       append([]byte(nil), raw...),
+			}
+		}
+		peek.Type = legacy.Type
 	}
-	var out ManagedAgentsSessionEvent
+	var out interface {
+		ManagedAgentsSessionEvent
+		setTurnID(OptNilString)
+	}
 	switch peek.Type {
 	case "session.status_running":
 		out = &ManagedAgentsSessionStatusRunningEvent{}
@@ -471,16 +497,17 @@ func decodeSessionEvent(raw []byte) ManagedAgentsSessionEvent {
 		out = &ManagedAgentsDeltaEvent{}
 	default:
 		return &ManagedAgentsUnknownSessionEvent{
-			sessionEventBase: sessionEventBase{EventType: peek.Type},
+			sessionEventBase: sessionEventBase{EventType: peek.Type, turnID: peek.TurnID},
 			RawPayload:       append([]byte(nil), raw...),
 		}
 	}
 	if err := json.Unmarshal(raw, out); err != nil {
 		return &ManagedAgentsUnknownSessionEvent{
-			sessionEventBase: sessionEventBase{EventType: peek.Type},
+			sessionEventBase: sessionEventBase{EventType: peek.Type, turnID: peek.TurnID},
 			RawPayload:       append([]byte(nil), raw...),
 		}
 	}
+	out.setTurnID(peek.TurnID)
 	return out
 }
 

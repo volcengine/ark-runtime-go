@@ -68,3 +68,28 @@ func TestArkAPISLegacyStopReason(t *testing.T) {
 		}
 	}
 }
+
+func TestArkAPISStreamTurnID(t *testing.T) {
+	for _, test := range []struct {
+		suffix string
+		want   OptNilString
+	}{
+		{"", OptNilString{}},
+		{`,"turn_id":null`, OptNilString{Set: true, Null: true}},
+		{`,"turn_id":"turn-1"`, OptNilString{Set: true, Value: "turn-1"}},
+	} {
+		for _, kind := range []string{"session.thread_status_idle", "agent.message", "user.tool_confirmation", "future.type"} {
+			raw := []byte(`{"type":"` + kind + `"` + test.suffix + `}`)
+			var page ListSessionEventsResponse
+			if err := json.Unmarshal(append(append([]byte(`{"data":[`), raw...), ']', '}'), &page); err != nil {
+				t.Fatal(err)
+			}
+			for _, e := range []ManagedAgentsSessionEvent{decodeSessionEvent(raw), page.Events[0]} {
+				got := e.(interface{ GetTurnID() OptNilString }).GetTurnID()
+				if got != test.want {
+					t.Fatalf("%s: got %+v want %+v", raw, got, test.want)
+				}
+			}
+		}
+	}
+}
