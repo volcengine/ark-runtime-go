@@ -923,6 +923,10 @@ func (s *EnvConfigTemplateID) Decode(d *jx.Decoder) error {
 		*s = EnvConfigTemplateIDBase
 	case EnvConfigTemplateIDBrowser:
 		*s = EnvConfigTemplateIDBrowser
+	case EnvConfigTemplateIDComputer:
+		*s = EnvConfigTemplateIDComputer
+	case EnvConfigTemplateIDWindowsAio:
+		*s = EnvConfigTemplateIDWindowsAio
 	default:
 		*s = EnvConfigTemplateID(v)
 	}

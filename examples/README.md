@@ -50,3 +50,37 @@ Compile all cloud examples without making API calls with `cd examples && go buil
 `EvaluateSystemOne`. Set `ARK_MODEL` to a model supporting System One. The example
 passes the temporary `ark-beta-systemone-api: true` header explicitly; the client
 does not inject it. Run `go run ./volc/systemone` from `examples/`.
+
+## Responses over Protobuf
+
+Three examples demonstrate sending native Protobuf requests (`Content-Type: application/protobuf`) with `arkruntime.WithProtobufRequest(...)`. All accept `ARK_API_KEY`, optional `ARK_MODEL`, and optional `ARK_BASE_URL`:
+
+```bash
+cd examples
+go run ./volc/responses/protobuf_image_bytes          # raw binary image_bytes (pass -image /path/to/img.png or use built-in PNG)
+go run ./volc/responses/protobuf_function_call        # 2-round function calling loop over Protobuf
+go run ./volc/responses/protobuf_prompt_cache         # multi-turn sync + stream with PromptCacheKey
+```
+
+## Seed World
+
+Set `ARK_API_KEY` to your API key, `ARK_MODEL` to a Seed World model or endpoint
+for the operation, and `ARK_SEED_WORLD_PROMPT` to the text prompt. Run these
+commands from `examples/`.
+
+```bash
+# Realtime World and Session HTTP calls
+go run ./volc/seedworld create-world
+export ARK_SEED_WORLD_ID='returned-world-id'
+go run ./volc/seedworld get-world
+# Run after the World status reaches succeeded.
+go run ./volc/seedworld create-session
+export ARK_SEED_WORLD_SESSION_ID='returned-session-id'
+go run ./volc/seedworld get-session
+# Delete a World when it has no active build or unfinished Sessions.
+go run ./volc/seedworld delete-world
+```
+
+The realtime example prints the Session ID. A separate Seed World client handles
+RTC using the connection configuration and short-lived token in the Session
+creation response.

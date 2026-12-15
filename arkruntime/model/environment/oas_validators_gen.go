@@ -20,6 +20,11 @@ func (s *CreateEnvironmentRequest) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if value, ok := s.Config.Get(); ok {
+			if id, set := value.TemplateID.Get(); set && id != "base" && id != "browser" && id != "computer" && id != "windows-aio" {
+				return &validate.Error{Fields: []validate.FieldError{{
+					Name: "template_id", Error: errors.Errorf("invalid value: %v", id),
+				}}}
+			}
 			if err := func() error {
 				if err := value.Validate(); err != nil {
 					return err
@@ -178,6 +183,10 @@ func (s EnvConfigTemplateID) Validate() error {
 	case "base":
 		return nil
 	case "browser":
+		return nil
+	case "computer":
+		return nil
+	case "windows-aio":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
@@ -672,6 +681,11 @@ func (s *UpdateEnvironmentRequest) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if value, ok := s.Config.Get(); ok {
+			if id, set := value.TemplateID.Get(); set && id != "base" && id != "browser" && id != "computer" && id != "windows-aio" {
+				return &validate.Error{Fields: []validate.FieldError{{
+					Name: "template_id", Error: errors.Errorf("invalid value: %v", id),
+				}}}
+			}
 			if err := func() error {
 				if err := value.Validate(); err != nil {
 					return err
