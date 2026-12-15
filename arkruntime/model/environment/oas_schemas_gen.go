@@ -219,7 +219,8 @@ type EnvConfig struct {
 	Networking OptNetworkingConfig `json:"networking"`
 	// 启动时预装的依赖包。.
 	Packages OptPackagesConfig `json:"packages"`
-	// 逻辑基础镜像模板，支持 base 和 browser。.
+	// 逻辑基础镜像。创建和更新环境支持 base、browser、computer 和
+	// windows-aio，后两种由服务端校验 CUA 权限。响应可返回新镜像类型。.
 	TemplateID OptEnvConfigTemplateID `json:"template_id"`
 	// 安装依赖后执行的构建脚本。.
 	BuildScript OptString `json:"build_script"`
@@ -347,12 +348,15 @@ func (s *EnvConfigEnv) init() EnvConfigEnv {
 	return m
 }
 
-// 逻辑基础镜像模板，支持 base 和 browser。.
+// 逻辑基础镜像。创建和更新环境支持 base、browser、computer 和
+// windows-aio，后两种由服务端校验 CUA 权限。响应可返回新镜像类型。.
 type EnvConfigTemplateID string
 
 const (
-	EnvConfigTemplateIDBase    EnvConfigTemplateID = "base"
-	EnvConfigTemplateIDBrowser EnvConfigTemplateID = "browser"
+	EnvConfigTemplateIDBase       EnvConfigTemplateID = "base"
+	EnvConfigTemplateIDBrowser    EnvConfigTemplateID = "browser"
+	EnvConfigTemplateIDComputer   EnvConfigTemplateID = "computer"
+	EnvConfigTemplateIDWindowsAio EnvConfigTemplateID = "windows-aio"
 )
 
 // AllValues returns all EnvConfigTemplateID values.
@@ -360,6 +364,8 @@ func (EnvConfigTemplateID) AllValues() []EnvConfigTemplateID {
 	return []EnvConfigTemplateID{
 		EnvConfigTemplateIDBase,
 		EnvConfigTemplateIDBrowser,
+		EnvConfigTemplateIDComputer,
+		EnvConfigTemplateIDWindowsAio,
 	}
 }
 
@@ -369,6 +375,10 @@ func (s EnvConfigTemplateID) MarshalText() ([]byte, error) {
 	case EnvConfigTemplateIDBase:
 		return []byte(s), nil
 	case EnvConfigTemplateIDBrowser:
+		return []byte(s), nil
+	case EnvConfigTemplateIDComputer:
+		return []byte(s), nil
+	case EnvConfigTemplateIDWindowsAio:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -383,6 +393,12 @@ func (s *EnvConfigTemplateID) UnmarshalText(data []byte) error {
 		return nil
 	case EnvConfigTemplateIDBrowser:
 		*s = EnvConfigTemplateIDBrowser
+		return nil
+	case EnvConfigTemplateIDComputer:
+		*s = EnvConfigTemplateIDComputer
+		return nil
+	case EnvConfigTemplateIDWindowsAio:
+		*s = EnvConfigTemplateIDWindowsAio
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)

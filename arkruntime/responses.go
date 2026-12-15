@@ -23,9 +23,8 @@ import (
 func (c *Client) CreateResponses(ctx context.Context, body *responses.ResponsesRequest, opts ...requestOption) (res *responses.ResponseWithHeader, err error) {
 	body.Stream = responses.NewOptBool(false)
 	path := "/responses"
-	opts = append(opts, withBody(body))
-	// preprocess input multi modal files
-	if err := c.preprocessResponseInput(ctx, &body.Input); err != nil {
+	opts, err = c.prepareResponsesRequestOpts(ctx, body, opts)
+	if err != nil {
 		return nil, err
 	}
 	res = &responses.ResponseWithHeader{}
@@ -36,13 +35,43 @@ func (c *Client) CreateResponses(ctx context.Context, body *responses.ResponsesR
 // CreateResponsesStream Creates a model response.
 func (c *Client) CreateResponsesStream(ctx context.Context, body *responses.ResponsesRequest, opts ...requestOption) (stream *utils.ResponsesStreamReader, err error) {
 	body.Stream = responses.NewOptBool(true)
-	opts = append(opts, withBody(body))
-	// preprocess input multi modal files
-	if err := c.preprocessResponseInput(ctx, &body.Input); err != nil {
+	opts, err = c.prepareResponsesRequestOpts(ctx, body, opts)
+	if err != nil {
 		return nil, err
 	}
 	path := "/responses"
 	return c.ResponsesRequestStreamDo(ctx, http.MethodPost, c.fullURL(path), resourceTypeEndpoint, body.Model, opts...)
+}
+
+func (c *Client) prepareResponsesRequestOpts(ctx context.Context, body *responses.ResponsesRequest, opts []requestOption) ([]requestOption, error) {
+	nonNil := make([]requestOption, 0, len(opts))
+	probe := &requestOptions{header: make(http.Header)}
+	for _, opt := range opts {
+		if opt != nil {
+			nonNil = append(nonNil, opt)
+			opt(probe)
+		}
+	}
+	if probe.protobufRequest != nil {
+		if len(probe.extraBody) > 0 {
+			return nil, errors.New("WithExtraBody is not supported with WithProtobufRequest")
+		}
+		wireBytes, err := marshalResponsesProtobuf(body, probe.protobufRequest)
+		if err != nil {
+			return nil, err
+		}
+		out := make([]requestOption, 0, len(nonNil)+2)
+		out = append(out, nonNil...)
+		out = append(out, withContentType(ContentTypeProtobuf), withBody(wireBytes))
+		return out, nil
+	}
+	if err := c.preprocessResponseInput(ctx, &body.Input); err != nil {
+		return nil, err
+	}
+	out := make([]requestOption, 0, len(nonNil)+1)
+	out = append(out, nonNil...)
+	out = append(out, withBody(body))
+	return out, nil
 }
 
 // GetResponses retrieves a model response with the given ID.

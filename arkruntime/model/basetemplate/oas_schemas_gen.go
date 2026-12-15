@@ -372,7 +372,7 @@ func (s *ArkEnvironmentTosConfig) SetPrefix(val OptString) {
 	s.Prefix = val
 }
 
-// 可直接传给 CreateEnvironment 的云环境配置；场景模板 ID 与镜像类型分开。.
+// 基础模板返回的云环境配置。场景模板 ID 与镜像类型分开。.
 // Ref: #/components/schemas/BaseTemplateConfig
 type BaseTemplateConfig struct {
 	// 运行环境类型。.
@@ -389,7 +389,7 @@ type BaseTemplateConfig struct {
 	Tos         OptArkEnvironmentTosConfig      `json:"tos"`
 	TemplateID  OptBaseTemplateConfigTemplateID `json:"template_id"`
 	BuildScript OptString                       `json:"build_script"`
-	// 模板公开支持的运行规格，最大为 8x。.
+	// 模板返回的运行规格，可随新规格扩展。.
 	Spec OptBaseTemplateConfigSpec `json:"spec"`
 }
 
@@ -495,7 +495,7 @@ func (s *BaseTemplateConfigEnv) init() BaseTemplateConfigEnv {
 	return m
 }
 
-// 模板公开支持的运行规格，最大为 8x。.
+// 模板返回的运行规格，可随新规格扩展。.
 type BaseTemplateConfigSpec string
 
 const (
@@ -554,8 +554,10 @@ func (s *BaseTemplateConfigSpec) UnmarshalText(data []byte) error {
 type BaseTemplateConfigTemplateID string
 
 const (
-	BaseTemplateConfigTemplateIDBase    BaseTemplateConfigTemplateID = "base"
-	BaseTemplateConfigTemplateIDBrowser BaseTemplateConfigTemplateID = "browser"
+	BaseTemplateConfigTemplateIDBase       BaseTemplateConfigTemplateID = "base"
+	BaseTemplateConfigTemplateIDBrowser    BaseTemplateConfigTemplateID = "browser"
+	BaseTemplateConfigTemplateIDComputer   BaseTemplateConfigTemplateID = "computer"
+	BaseTemplateConfigTemplateIDWindowsAio BaseTemplateConfigTemplateID = "windows-aio"
 )
 
 // AllValues returns all BaseTemplateConfigTemplateID values.
@@ -563,6 +565,8 @@ func (BaseTemplateConfigTemplateID) AllValues() []BaseTemplateConfigTemplateID {
 	return []BaseTemplateConfigTemplateID{
 		BaseTemplateConfigTemplateIDBase,
 		BaseTemplateConfigTemplateIDBrowser,
+		BaseTemplateConfigTemplateIDComputer,
+		BaseTemplateConfigTemplateIDWindowsAio,
 	}
 }
 
@@ -572,6 +576,10 @@ func (s BaseTemplateConfigTemplateID) MarshalText() ([]byte, error) {
 	case BaseTemplateConfigTemplateIDBase:
 		return []byte(s), nil
 	case BaseTemplateConfigTemplateIDBrowser:
+		return []byte(s), nil
+	case BaseTemplateConfigTemplateIDComputer:
+		return []byte(s), nil
+	case BaseTemplateConfigTemplateIDWindowsAio:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -586,6 +594,12 @@ func (s *BaseTemplateConfigTemplateID) UnmarshalText(data []byte) error {
 		return nil
 	case BaseTemplateConfigTemplateIDBrowser:
 		*s = BaseTemplateConfigTemplateIDBrowser
+		return nil
+	case BaseTemplateConfigTemplateIDComputer:
+		*s = BaseTemplateConfigTemplateIDComputer
+		return nil
+	case BaseTemplateConfigTemplateIDWindowsAio:
+		*s = BaseTemplateConfigTemplateIDWindowsAio
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)

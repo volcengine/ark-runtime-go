@@ -1205,6 +1205,10 @@ func (s *BaseTemplateConfigTemplateID) Decode(d *jx.Decoder) error {
 		*s = BaseTemplateConfigTemplateIDBase
 	case BaseTemplateConfigTemplateIDBrowser:
 		*s = BaseTemplateConfigTemplateIDBrowser
+	case BaseTemplateConfigTemplateIDComputer:
+		*s = BaseTemplateConfigTemplateIDComputer
+	case BaseTemplateConfigTemplateIDWindowsAio:
+		*s = BaseTemplateConfigTemplateIDWindowsAio
 	default:
 		*s = BaseTemplateConfigTemplateID(v)
 	}

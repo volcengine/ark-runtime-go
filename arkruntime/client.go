@@ -257,6 +257,7 @@ type requestOptions struct {
 	onReconnect      func(string)
 	body             interface{}
 	extraBody        map[string]interface{}
+	protobufRequest  *protobufRequestConfig
 	header           http.Header
 	query            url.Values
 }
@@ -514,7 +515,9 @@ func sendImageGenerationStream(client *Client, httpClient *http.Client, req *htt
 
 func sendCreateResponsesRequestStream(client *Client, httpClient *http.Client, req *http.Request) (*utils.ResponsesStreamReader, error) {
 	requestID := req.Header.Get(model.ClientRequestHeader)
-	req.Header.Set("Content-Type", "application/json")
+	if req.Header.Get("Content-Type") == "" {
+		req.Header.Set("Content-Type", "application/json")
+	}
 	req.Header.Set("Accept", "text/event-stream")
 	req.Header.Set("Cache-Control", "no-cache")
 	req.Header.Set("Connection", "keep-alive")

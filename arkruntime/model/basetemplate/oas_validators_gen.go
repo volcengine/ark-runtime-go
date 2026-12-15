@@ -212,6 +212,10 @@ func (s BaseTemplateConfigTemplateID) Validate() error {
 		return nil
 	case "browser":
 		return nil
+	case "computer":
+		return nil
+	case "windows-aio":
+		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
 	}
