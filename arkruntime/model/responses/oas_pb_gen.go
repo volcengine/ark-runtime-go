@@ -2180,6 +2180,15 @@ func pbSizeResponsesRequest(v *ResponsesRequest, cfg *protobufMarshalConfig, st 
 	if v.SafetyIdentifier.Set {
 		total += pbSizeStringField(24, v.SafetyIdentifier.Value)
 	}
+	if v.StreamOptions.Set {
+		slot := st.reserveSize()
+		n, err := pbSizeResponsesStreamOptions(&v.StreamOptions.Value, st)
+		if err != nil {
+			return 0, err
+		}
+		st.setSize(slot, n)
+		total += pbSizeMessageField(29, n)
+	}
 	if len(cfg.metadata) > 0 {
 		total += pbSizeMapStringString(26, cfg.metadata)
 	}
@@ -2283,6 +2292,10 @@ func pbAppendResponsesRequest(out []byte, v *ResponsesRequest, cfg *protobufMars
 	if v.SafetyIdentifier.Set {
 		out = pbAppendStringField(out, 24, v.SafetyIdentifier.Value)
 	}
+	if v.StreamOptions.Set {
+		out = pbAppendMessageHeader(out, 29, st.nextSize())
+		out = pbAppendResponsesStreamOptions(out, &v.StreamOptions.Value, st)
+	}
 	if len(cfg.metadata) > 0 {
 		out = pbAppendMapStringString(out, 26, cfg.metadata)
 	}
@@ -2304,6 +2317,21 @@ func pbAppendResponsesRequest(out []byte, v *ResponsesRequest, cfg *protobufMars
 	}
 	for _, stopSeq := range cfg.stop {
 		out = pbAppendStringField(out, 28, stopSeq)
+	}
+	return out
+}
+
+func pbSizeResponsesStreamOptions(v *ResponsesStreamOptions, st *pbEncodeState) (int, error) {
+	total := 0
+	if v.ChunkIncludeUsage.Set {
+		total += pbSizeBoolField(1)
+	}
+	return total, nil
+}
+
+func pbAppendResponsesStreamOptions(out []byte, v *ResponsesStreamOptions, st *pbEncodeState) []byte {
+	if v.ChunkIncludeUsage.Set {
+		out = pbAppendBoolField(out, 1, v.ChunkIncludeUsage.Value)
 	}
 	return out
 }
