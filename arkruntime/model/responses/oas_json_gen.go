@@ -15232,6 +15232,39 @@ func (s *OptResponseTextConfig) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
+// Encode encodes ResponsesStreamOptions as json.
+func (o OptResponsesStreamOptions) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes ResponsesStreamOptions from json.
+func (o *OptResponsesStreamOptions) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptResponsesStreamOptions to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptResponsesStreamOptions) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptResponsesStreamOptions) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes ServiceTier as json.
 func (o OptServiceTier) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -20428,15 +20461,22 @@ func (s *ResponseDoubaoAppCallOutputTextDeltaEvent) encodeFields(e *jx.Encoder) 
 		e.FieldStart("sequence_number")
 		e.Int64(s.SequenceNumber)
 	}
+	{
+		if s.Usage.Set {
+			e.FieldStart("usage")
+			s.Usage.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfResponseDoubaoAppCallOutputTextDeltaEvent = [6]string{
+var jsonFieldsNameOfResponseDoubaoAppCallOutputTextDeltaEvent = [7]string{
 	0: "type",
 	1: "item_id",
 	2: "output_index",
 	3: "block_index",
 	4: "delta",
 	5: "sequence_number",
+	6: "usage",
 }
 
 // Decode decodes ResponseDoubaoAppCallOutputTextDeltaEvent from json.
@@ -20513,6 +20553,16 @@ func (s *ResponseDoubaoAppCallOutputTextDeltaEvent) Decode(d *jx.Decoder) error 
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"sequence_number\"")
+			}
+		case "usage":
+			if err := func() error {
+				s.Usage.Reset()
+				if err := s.Usage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"usage\"")
 			}
 		default:
 			return d.Skip()
@@ -21552,15 +21602,22 @@ func (s *ResponseDoubaoAppCallReasoningTextDeltaEvent) encodeFields(e *jx.Encode
 		e.FieldStart("sequence_number")
 		e.Int64(s.SequenceNumber)
 	}
+	{
+		if s.Usage.Set {
+			e.FieldStart("usage")
+			s.Usage.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfResponseDoubaoAppCallReasoningTextDeltaEvent = [6]string{
+var jsonFieldsNameOfResponseDoubaoAppCallReasoningTextDeltaEvent = [7]string{
 	0: "type",
 	1: "item_id",
 	2: "output_index",
 	3: "block_index",
 	4: "delta",
 	5: "sequence_number",
+	6: "usage",
 }
 
 // Decode decodes ResponseDoubaoAppCallReasoningTextDeltaEvent from json.
@@ -21637,6 +21694,16 @@ func (s *ResponseDoubaoAppCallReasoningTextDeltaEvent) Decode(d *jx.Decoder) err
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"sequence_number\"")
+			}
+		case "usage":
+			if err := func() error {
+				s.Usage.Reset()
+				if err := s.Usage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"usage\"")
 			}
 		default:
 			return d.Skip()
@@ -23147,14 +23214,21 @@ func (s *ResponseFunctionCallArgumentsDeltaEvent) encodeFields(e *jx.Encoder) {
 		e.FieldStart("sequence_number")
 		e.Int64(s.SequenceNumber)
 	}
+	{
+		if s.Usage.Set {
+			e.FieldStart("usage")
+			s.Usage.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfResponseFunctionCallArgumentsDeltaEvent = [5]string{
+var jsonFieldsNameOfResponseFunctionCallArgumentsDeltaEvent = [6]string{
 	0: "type",
 	1: "delta",
 	2: "item_id",
 	3: "output_index",
 	4: "sequence_number",
+	5: "usage",
 }
 
 // Decode decodes ResponseFunctionCallArgumentsDeltaEvent from json.
@@ -23221,6 +23295,16 @@ func (s *ResponseFunctionCallArgumentsDeltaEvent) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"sequence_number\"")
+			}
+		case "usage":
+			if err := func() error {
+				s.Usage.Reset()
+				if err := s.Usage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"usage\"")
 			}
 		default:
 			return d.Skip()
@@ -25762,14 +25846,21 @@ func (s *ResponseMcpCallArgumentsDeltaEvent) encodeFields(e *jx.Encoder) {
 		e.FieldStart("sequence_number")
 		e.Int64(s.SequenceNumber)
 	}
+	{
+		if s.Usage.Set {
+			e.FieldStart("usage")
+			s.Usage.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfResponseMcpCallArgumentsDeltaEvent = [5]string{
+var jsonFieldsNameOfResponseMcpCallArgumentsDeltaEvent = [6]string{
 	0: "type",
 	1: "delta",
 	2: "item_id",
 	3: "output_index",
 	4: "sequence_number",
+	5: "usage",
 }
 
 // Decode decodes ResponseMcpCallArgumentsDeltaEvent from json.
@@ -25838,6 +25929,16 @@ func (s *ResponseMcpCallArgumentsDeltaEvent) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"sequence_number\"")
+			}
+		case "usage":
+			if err := func() error {
+				s.Usage.Reset()
+				if err := s.Usage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"usage\"")
 			}
 		default:
 			return d.Skip()
@@ -27898,15 +27999,22 @@ func (s *ResponseReasoningRawTextDeltaEvent) encodeFields(e *jx.Encoder) {
 		e.FieldStart("sequence_number")
 		e.Int64(s.SequenceNumber)
 	}
+	{
+		if s.Usage.Set {
+			e.FieldStart("usage")
+			s.Usage.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfResponseReasoningRawTextDeltaEvent = [6]string{
+var jsonFieldsNameOfResponseReasoningRawTextDeltaEvent = [7]string{
 	0: "type",
 	1: "content_index",
 	2: "delta",
 	3: "item_id",
 	4: "output_index",
 	5: "sequence_number",
+	6: "usage",
 }
 
 // Decode decodes ResponseReasoningRawTextDeltaEvent from json.
@@ -27985,6 +28093,16 @@ func (s *ResponseReasoningRawTextDeltaEvent) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"sequence_number\"")
+			}
+		case "usage":
+			if err := func() error {
+				s.Usage.Reset()
+				if err := s.Usage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"usage\"")
 			}
 		default:
 			return d.Skip()
@@ -28762,15 +28880,22 @@ func (s *ResponseReasoningSummaryTextDeltaEvent) encodeFields(e *jx.Encoder) {
 		e.FieldStart("sequence_number")
 		e.Int64(s.SequenceNumber)
 	}
+	{
+		if s.Usage.Set {
+			e.FieldStart("usage")
+			s.Usage.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfResponseReasoningSummaryTextDeltaEvent = [6]string{
+var jsonFieldsNameOfResponseReasoningSummaryTextDeltaEvent = [7]string{
 	0: "type",
 	1: "delta",
 	2: "item_id",
 	3: "output_index",
 	4: "summary_index",
 	5: "sequence_number",
+	6: "usage",
 }
 
 // Decode decodes ResponseReasoningSummaryTextDeltaEvent from json.
@@ -28849,6 +28974,16 @@ func (s *ResponseReasoningSummaryTextDeltaEvent) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"sequence_number\"")
+			}
+		case "usage":
+			if err := func() error {
+				s.Usage.Reset()
+				if err := s.Usage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"usage\"")
 			}
 		default:
 			return d.Skip()
@@ -29196,15 +29331,22 @@ func (s *ResponseReasoningTextDeltaEvent) encodeFields(e *jx.Encoder) {
 		e.FieldStart("sequence_number")
 		e.Int64(s.SequenceNumber)
 	}
+	{
+		if s.Usage.Set {
+			e.FieldStart("usage")
+			s.Usage.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfResponseReasoningTextDeltaEvent = [6]string{
+var jsonFieldsNameOfResponseReasoningTextDeltaEvent = [7]string{
 	0: "type",
 	1: "content_index",
 	2: "delta",
 	3: "item_id",
 	4: "output_index",
 	5: "sequence_number",
+	6: "usage",
 }
 
 // Decode decodes ResponseReasoningTextDeltaEvent from json.
@@ -29283,6 +29425,16 @@ func (s *ResponseReasoningTextDeltaEvent) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"sequence_number\"")
+			}
+		case "usage":
+			if err := func() error {
+				s.Usage.Reset()
+				if err := s.Usage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"usage\"")
 			}
 		default:
 			return d.Skip()
@@ -29896,6 +30048,12 @@ func (s ResponseStreamEventSum) encodeFields(e *jx.Encoder) {
 				e.FieldStart("sequence_number")
 				e.Int64(s.SequenceNumber)
 			}
+			{
+				if s.Usage.Set {
+					e.FieldStart("usage")
+					s.Usage.Encode(e)
+				}
+			}
 		}
 	case ResponseTextDoneEventResponseStreamEventSum:
 		e.FieldStart("type")
@@ -30036,6 +30194,12 @@ func (s ResponseStreamEventSum) encodeFields(e *jx.Encoder) {
 				e.FieldStart("sequence_number")
 				e.Int64(s.SequenceNumber)
 			}
+			{
+				if s.Usage.Set {
+					e.FieldStart("usage")
+					s.Usage.Encode(e)
+				}
+			}
 		}
 	case ResponseReasoningSummaryTextDoneEventResponseStreamEventSum:
 		e.FieldStart("type")
@@ -30091,6 +30255,12 @@ func (s ResponseStreamEventSum) encodeFields(e *jx.Encoder) {
 			{
 				e.FieldStart("sequence_number")
 				e.Int64(s.SequenceNumber)
+			}
+			{
+				if s.Usage.Set {
+					e.FieldStart("usage")
+					s.Usage.Encode(e)
+				}
 			}
 		}
 	case ResponseReasoningTextDoneEventResponseStreamEventSum:
@@ -30148,6 +30318,12 @@ func (s ResponseStreamEventSum) encodeFields(e *jx.Encoder) {
 				e.FieldStart("sequence_number")
 				e.Int64(s.SequenceNumber)
 			}
+			{
+				if s.Usage.Set {
+					e.FieldStart("usage")
+					s.Usage.Encode(e)
+				}
+			}
 		}
 	case ResponseReasoningRawTextDoneEventResponseStreamEventSum:
 		e.FieldStart("type")
@@ -30199,6 +30375,12 @@ func (s ResponseStreamEventSum) encodeFields(e *jx.Encoder) {
 			{
 				e.FieldStart("sequence_number")
 				e.Int64(s.SequenceNumber)
+			}
+			{
+				if s.Usage.Set {
+					e.FieldStart("usage")
+					s.Usage.Encode(e)
+				}
 			}
 		}
 	case ResponseFunctionCallArgumentsDoneEventResponseStreamEventSum:
@@ -30311,6 +30493,12 @@ func (s ResponseStreamEventSum) encodeFields(e *jx.Encoder) {
 			{
 				e.FieldStart("end_time")
 				e.Int64(s.EndTime)
+			}
+			{
+				if s.Usage.Set {
+					e.FieldStart("usage")
+					s.Usage.Encode(e)
+				}
 			}
 		}
 	case ResponseTranscriptionTextDoneEventResponseStreamEventSum:
@@ -30573,6 +30761,12 @@ func (s ResponseStreamEventSum) encodeFields(e *jx.Encoder) {
 			{
 				e.FieldStart("sequence_number")
 				e.Int64(s.SequenceNumber)
+			}
+			{
+				if s.Usage.Set {
+					e.FieldStart("usage")
+					s.Usage.Encode(e)
+				}
 			}
 		}
 	case ResponseMcpCallArgumentsDoneEventResponseStreamEventSum:
@@ -30872,6 +31066,12 @@ func (s ResponseStreamEventSum) encodeFields(e *jx.Encoder) {
 				e.FieldStart("sequence_number")
 				e.Int64(s.SequenceNumber)
 			}
+			{
+				if s.Usage.Set {
+					e.FieldStart("usage")
+					s.Usage.Encode(e)
+				}
+			}
 		}
 	case ResponseDoubaoAppCallReasoningTextDoneEventResponseStreamEventSum:
 		e.FieldStart("type")
@@ -30931,6 +31131,12 @@ func (s ResponseStreamEventSum) encodeFields(e *jx.Encoder) {
 			{
 				e.FieldStart("sequence_number")
 				e.Int64(s.SequenceNumber)
+			}
+			{
+				if s.Usage.Set {
+					e.FieldStart("usage")
+					s.Usage.Encode(e)
+				}
 			}
 		}
 	case ResponseDoubaoAppCallOutputTextDoneEventResponseStreamEventSum:
@@ -31882,15 +32088,22 @@ func (s *ResponseTextDeltaEvent) encodeFields(e *jx.Encoder) {
 		e.FieldStart("sequence_number")
 		e.Int64(s.SequenceNumber)
 	}
+	{
+		if s.Usage.Set {
+			e.FieldStart("usage")
+			s.Usage.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfResponseTextDeltaEvent = [6]string{
+var jsonFieldsNameOfResponseTextDeltaEvent = [7]string{
 	0: "type",
 	1: "content_index",
 	2: "delta",
 	3: "item_id",
 	4: "output_index",
 	5: "sequence_number",
+	6: "usage",
 }
 
 // Decode decodes ResponseTextDeltaEvent from json.
@@ -31969,6 +32182,16 @@ func (s *ResponseTextDeltaEvent) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"sequence_number\"")
+			}
+		case "usage":
+			if err := func() error {
+				s.Usage.Reset()
+				if err := s.Usage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"usage\"")
 			}
 		default:
 			return d.Skip()
@@ -32754,9 +32977,15 @@ func (s *ResponseTranscriptionTextDeltaEvent) encodeFields(e *jx.Encoder) {
 		e.FieldStart("end_time")
 		e.Int64(s.EndTime)
 	}
+	{
+		if s.Usage.Set {
+			e.FieldStart("usage")
+			s.Usage.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfResponseTranscriptionTextDeltaEvent = [8]string{
+var jsonFieldsNameOfResponseTranscriptionTextDeltaEvent = [9]string{
 	0: "type",
 	1: "transcription_index",
 	2: "delta",
@@ -32765,6 +32994,7 @@ var jsonFieldsNameOfResponseTranscriptionTextDeltaEvent = [8]string{
 	5: "sequence_number",
 	6: "start_time",
 	7: "end_time",
+	8: "usage",
 }
 
 // Decode decodes ResponseTranscriptionTextDeltaEvent from json.
@@ -32772,7 +33002,7 @@ func (s *ResponseTranscriptionTextDeltaEvent) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode ResponseTranscriptionTextDeltaEvent to nil")
 	}
-	var requiredBitSet [1]uint8
+	var requiredBitSet [2]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -32868,6 +33098,16 @@ func (s *ResponseTranscriptionTextDeltaEvent) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"end_time\"")
 			}
+		case "usage":
+			if err := func() error {
+				s.Usage.Reset()
+				if err := s.Usage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"usage\"")
+			}
 		default:
 			return d.Skip()
 		}
@@ -32877,8 +33117,9 @@ func (s *ResponseTranscriptionTextDeltaEvent) Decode(d *jx.Decoder) error {
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
+	for i, mask := range [2]uint8{
 		0b11111011,
+		0b00000000,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -34205,9 +34446,15 @@ func (s *ResponsesRequest) encodeFields(e *jx.Encoder) {
 			s.SafetyIdentifier.Encode(e)
 		}
 	}
+	{
+		if s.StreamOptions.Set {
+			e.FieldStart("stream_options")
+			s.StreamOptions.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfResponsesRequest = [24]string{
+var jsonFieldsNameOfResponsesRequest = [25]string{
 	0:  "input",
 	1:  "model",
 	2:  "max_output_tokens",
@@ -34232,6 +34479,7 @@ var jsonFieldsNameOfResponsesRequest = [24]string{
 	21: "session",
 	22: "prompt_cache_key",
 	23: "safety_identifier",
+	24: "stream_options",
 }
 
 // Decode decodes ResponsesRequest from json.
@@ -34239,7 +34487,7 @@ func (s *ResponsesRequest) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode ResponsesRequest to nil")
 	}
-	var requiredBitSet [3]uint8
+	var requiredBitSet [4]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -34499,6 +34747,16 @@ func (s *ResponsesRequest) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"safety_identifier\"")
 			}
+		case "stream_options":
+			if err := func() error {
+				s.StreamOptions.Reset()
+				if err := s.StreamOptions.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stream_options\"")
+			}
 		default:
 			return d.Skip()
 		}
@@ -34508,8 +34766,9 @@ func (s *ResponsesRequest) Decode(d *jx.Decoder) error {
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
-	for i, mask := range [3]uint8{
+	for i, mask := range [4]uint8{
 		0b00000011,
+		0b00000000,
 		0b00000000,
 		0b00000000,
 	} {
@@ -34553,6 +34812,69 @@ func (s *ResponsesRequest) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *ResponsesRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *ResponsesStreamOptions) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *ResponsesStreamOptions) encodeFields(e *jx.Encoder) {
+	{
+		if s.ChunkIncludeUsage.Set {
+			e.FieldStart("chunk_include_usage")
+			s.ChunkIncludeUsage.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfResponsesStreamOptions = [1]string{
+	0: "chunk_include_usage",
+}
+
+// Decode decodes ResponsesStreamOptions from json.
+func (s *ResponsesStreamOptions) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ResponsesStreamOptions to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "chunk_include_usage":
+			if err := func() error {
+				s.ChunkIncludeUsage.Reset()
+				if err := s.ChunkIncludeUsage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"chunk_include_usage\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode ResponsesStreamOptions")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ResponsesStreamOptions) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ResponsesStreamOptions) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }

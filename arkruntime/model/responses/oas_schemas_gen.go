@@ -8987,6 +8987,52 @@ func (o OptResponseTextConfig) Or(d ResponseTextConfig) ResponseTextConfig {
 	return d
 }
 
+// NewOptResponsesStreamOptions returns new OptResponsesStreamOptions with value set to v.
+func NewOptResponsesStreamOptions(v ResponsesStreamOptions) OptResponsesStreamOptions {
+	return OptResponsesStreamOptions{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptResponsesStreamOptions is optional ResponsesStreamOptions.
+type OptResponsesStreamOptions struct {
+	Value ResponsesStreamOptions
+	Set   bool
+}
+
+// IsSet returns true if OptResponsesStreamOptions was set.
+func (o OptResponsesStreamOptions) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptResponsesStreamOptions) Reset() {
+	var v ResponsesStreamOptions
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptResponsesStreamOptions) SetTo(v ResponsesStreamOptions) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptResponsesStreamOptions) Get() (v ResponsesStreamOptions, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptResponsesStreamOptions) Or(d ResponsesStreamOptions) ResponsesStreamOptions {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptServiceTier returns new OptServiceTier with value set to v.
 func NewOptServiceTier(v ServiceTier) OptServiceTier {
 	return OptServiceTier{
@@ -12291,6 +12337,9 @@ type ResponseDoubaoAppCallOutputTextDeltaEvent struct {
 	BlockIndex     OptInt64                                      `json:"block_index"`
 	Delta          OptString                                     `json:"delta"`
 	SequenceNumber int64                                         `json:"sequence_number"`
+	// Cumulative token usage up to this chunk. Present only when `stream_options.chunk_include_usage` is
+	// enabled.
+	Usage OptNilResponseUsage `json:"usage"`
 }
 
 // GetType returns the value of Type.
@@ -12323,6 +12372,11 @@ func (s *ResponseDoubaoAppCallOutputTextDeltaEvent) GetSequenceNumber() int64 {
 	return s.SequenceNumber
 }
 
+// GetUsage returns the value of Usage.
+func (s *ResponseDoubaoAppCallOutputTextDeltaEvent) GetUsage() OptNilResponseUsage {
+	return s.Usage
+}
+
 // SetType sets the value of Type.
 func (s *ResponseDoubaoAppCallOutputTextDeltaEvent) SetType(val ResponseDoubaoAppCallOutputTextDeltaEventType) {
 	s.Type = val
@@ -12351,6 +12405,11 @@ func (s *ResponseDoubaoAppCallOutputTextDeltaEvent) SetDelta(val OptString) {
 // SetSequenceNumber sets the value of SequenceNumber.
 func (s *ResponseDoubaoAppCallOutputTextDeltaEvent) SetSequenceNumber(val int64) {
 	s.SequenceNumber = val
+}
+
+// SetUsage sets the value of Usage.
+func (s *ResponseDoubaoAppCallOutputTextDeltaEvent) SetUsage(val OptNilResponseUsage) {
+	s.Usage = val
 }
 
 type ResponseDoubaoAppCallOutputTextDeltaEventType string
@@ -12822,6 +12881,9 @@ type ResponseDoubaoAppCallReasoningTextDeltaEvent struct {
 	BlockIndex     OptInt64                                         `json:"block_index"`
 	Delta          OptString                                        `json:"delta"`
 	SequenceNumber int64                                            `json:"sequence_number"`
+	// Cumulative token usage up to this chunk. Present only when `stream_options.chunk_include_usage` is
+	// enabled.
+	Usage OptNilResponseUsage `json:"usage"`
 }
 
 // GetType returns the value of Type.
@@ -12854,6 +12916,11 @@ func (s *ResponseDoubaoAppCallReasoningTextDeltaEvent) GetSequenceNumber() int64
 	return s.SequenceNumber
 }
 
+// GetUsage returns the value of Usage.
+func (s *ResponseDoubaoAppCallReasoningTextDeltaEvent) GetUsage() OptNilResponseUsage {
+	return s.Usage
+}
+
 // SetType sets the value of Type.
 func (s *ResponseDoubaoAppCallReasoningTextDeltaEvent) SetType(val ResponseDoubaoAppCallReasoningTextDeltaEventType) {
 	s.Type = val
@@ -12882,6 +12949,11 @@ func (s *ResponseDoubaoAppCallReasoningTextDeltaEvent) SetDelta(val OptString) {
 // SetSequenceNumber sets the value of SequenceNumber.
 func (s *ResponseDoubaoAppCallReasoningTextDeltaEvent) SetSequenceNumber(val int64) {
 	s.SequenceNumber = val
+}
+
+// SetUsage sets the value of Usage.
+func (s *ResponseDoubaoAppCallReasoningTextDeltaEvent) SetUsage(val OptNilResponseUsage) {
+	s.Usage = val
 }
 
 type ResponseDoubaoAppCallReasoningTextDeltaEventType string
@@ -13559,6 +13631,9 @@ type ResponseFunctionCallArgumentsDeltaEvent struct {
 	OutputIndex int64 `json:"output_index"`
 	// The sequence number of this event.
 	SequenceNumber int64 `json:"sequence_number"`
+	// Cumulative token usage up to this chunk. Present only when `stream_options.chunk_include_usage` is
+	// enabled.
+	Usage OptNilResponseUsage `json:"usage"`
 }
 
 // GetType returns the value of Type.
@@ -13586,6 +13661,11 @@ func (s *ResponseFunctionCallArgumentsDeltaEvent) GetSequenceNumber() int64 {
 	return s.SequenceNumber
 }
 
+// GetUsage returns the value of Usage.
+func (s *ResponseFunctionCallArgumentsDeltaEvent) GetUsage() OptNilResponseUsage {
+	return s.Usage
+}
+
 // SetType sets the value of Type.
 func (s *ResponseFunctionCallArgumentsDeltaEvent) SetType(val ResponseFunctionCallArgumentsDeltaEventType) {
 	s.Type = val
@@ -13609,6 +13689,11 @@ func (s *ResponseFunctionCallArgumentsDeltaEvent) SetOutputIndex(val int64) {
 // SetSequenceNumber sets the value of SequenceNumber.
 func (s *ResponseFunctionCallArgumentsDeltaEvent) SetSequenceNumber(val int64) {
 	s.SequenceNumber = val
+}
+
+// SetUsage sets the value of Usage.
+func (s *ResponseFunctionCallArgumentsDeltaEvent) SetUsage(val OptNilResponseUsage) {
+	s.Usage = val
 }
 
 // The type of the event. Always `response.function_call_arguments.delta`.
@@ -14723,6 +14808,9 @@ type ResponseMcpCallArgumentsDeltaEvent struct {
 	OutputIndex int64 `json:"output_index"`
 	// The sequence number of this event.
 	SequenceNumber int64 `json:"sequence_number"`
+	// Cumulative token usage up to this chunk. Present only when `stream_options.chunk_include_usage` is
+	// enabled.
+	Usage OptNilResponseUsage `json:"usage"`
 }
 
 // GetType returns the value of Type.
@@ -14750,6 +14838,11 @@ func (s *ResponseMcpCallArgumentsDeltaEvent) GetSequenceNumber() int64 {
 	return s.SequenceNumber
 }
 
+// GetUsage returns the value of Usage.
+func (s *ResponseMcpCallArgumentsDeltaEvent) GetUsage() OptNilResponseUsage {
+	return s.Usage
+}
+
 // SetType sets the value of Type.
 func (s *ResponseMcpCallArgumentsDeltaEvent) SetType(val ResponseMcpCallArgumentsDeltaEventType) {
 	s.Type = val
@@ -14773,6 +14866,11 @@ func (s *ResponseMcpCallArgumentsDeltaEvent) SetOutputIndex(val int64) {
 // SetSequenceNumber sets the value of SequenceNumber.
 func (s *ResponseMcpCallArgumentsDeltaEvent) SetSequenceNumber(val int64) {
 	s.SequenceNumber = val
+}
+
+// SetUsage sets the value of Usage.
+func (s *ResponseMcpCallArgumentsDeltaEvent) SetUsage(val OptNilResponseUsage) {
+	s.Usage = val
 }
 
 // The type of the event. Always 'response.mcp_call_arguments.delta'.
@@ -15768,6 +15866,9 @@ type ResponseReasoningRawTextDeltaEvent struct {
 	OutputIndex int64 `json:"output_index"`
 	// The sequence number of this event.
 	SequenceNumber int64 `json:"sequence_number"`
+	// Cumulative token usage up to this chunk. Present only when `stream_options.chunk_include_usage` is
+	// enabled.
+	Usage OptNilResponseUsage `json:"usage"`
 }
 
 // GetType returns the value of Type.
@@ -15800,6 +15901,11 @@ func (s *ResponseReasoningRawTextDeltaEvent) GetSequenceNumber() int64 {
 	return s.SequenceNumber
 }
 
+// GetUsage returns the value of Usage.
+func (s *ResponseReasoningRawTextDeltaEvent) GetUsage() OptNilResponseUsage {
+	return s.Usage
+}
+
 // SetType sets the value of Type.
 func (s *ResponseReasoningRawTextDeltaEvent) SetType(val ResponseReasoningRawTextDeltaEventType) {
 	s.Type = val
@@ -15828,6 +15934,11 @@ func (s *ResponseReasoningRawTextDeltaEvent) SetOutputIndex(val int64) {
 // SetSequenceNumber sets the value of SequenceNumber.
 func (s *ResponseReasoningRawTextDeltaEvent) SetSequenceNumber(val int64) {
 	s.SequenceNumber = val
+}
+
+// SetUsage sets the value of Usage.
+func (s *ResponseReasoningRawTextDeltaEvent) SetUsage(val OptNilResponseUsage) {
+	s.Usage = val
 }
 
 // The type of the event. Always `response.reasoning_raw_text.delta`.
@@ -16198,6 +16309,9 @@ type ResponseReasoningSummaryTextDeltaEvent struct {
 	SummaryIndex int64 `json:"summary_index"`
 	// The sequence number of this event.
 	SequenceNumber int64 `json:"sequence_number"`
+	// Cumulative token usage up to this chunk. Present only when `stream_options.chunk_include_usage` is
+	// enabled.
+	Usage OptNilResponseUsage `json:"usage"`
 }
 
 // GetType returns the value of Type.
@@ -16230,6 +16344,11 @@ func (s *ResponseReasoningSummaryTextDeltaEvent) GetSequenceNumber() int64 {
 	return s.SequenceNumber
 }
 
+// GetUsage returns the value of Usage.
+func (s *ResponseReasoningSummaryTextDeltaEvent) GetUsage() OptNilResponseUsage {
+	return s.Usage
+}
+
 // SetType sets the value of Type.
 func (s *ResponseReasoningSummaryTextDeltaEvent) SetType(val ResponseReasoningSummaryTextDeltaEventType) {
 	s.Type = val
@@ -16258,6 +16377,11 @@ func (s *ResponseReasoningSummaryTextDeltaEvent) SetSummaryIndex(val int64) {
 // SetSequenceNumber sets the value of SequenceNumber.
 func (s *ResponseReasoningSummaryTextDeltaEvent) SetSequenceNumber(val int64) {
 	s.SequenceNumber = val
+}
+
+// SetUsage sets the value of Usage.
+func (s *ResponseReasoningSummaryTextDeltaEvent) SetUsage(val OptNilResponseUsage) {
+	s.Usage = val
 }
 
 // The type of the event. Always `response.reasoning_summary_text.delta`.
@@ -16420,6 +16544,9 @@ type ResponseReasoningTextDeltaEvent struct {
 	OutputIndex int64 `json:"output_index"`
 	// The sequence number of this event.
 	SequenceNumber int64 `json:"sequence_number"`
+	// Cumulative token usage up to this chunk. Present only when `stream_options.chunk_include_usage` is
+	// enabled.
+	Usage OptNilResponseUsage `json:"usage"`
 }
 
 // GetType returns the value of Type.
@@ -16452,6 +16579,11 @@ func (s *ResponseReasoningTextDeltaEvent) GetSequenceNumber() int64 {
 	return s.SequenceNumber
 }
 
+// GetUsage returns the value of Usage.
+func (s *ResponseReasoningTextDeltaEvent) GetUsage() OptNilResponseUsage {
+	return s.Usage
+}
+
 // SetType sets the value of Type.
 func (s *ResponseReasoningTextDeltaEvent) SetType(val ResponseReasoningTextDeltaEventType) {
 	s.Type = val
@@ -16480,6 +16612,11 @@ func (s *ResponseReasoningTextDeltaEvent) SetOutputIndex(val int64) {
 // SetSequenceNumber sets the value of SequenceNumber.
 func (s *ResponseReasoningTextDeltaEvent) SetSequenceNumber(val int64) {
 	s.SequenceNumber = val
+}
+
+// SetUsage sets the value of Usage.
+func (s *ResponseReasoningTextDeltaEvent) SetUsage(val OptNilResponseUsage) {
+	s.Usage = val
 }
 
 // The type of the event. Always `response.reasoning_text.delta`.
@@ -18645,6 +18782,9 @@ type ResponseTextDeltaEvent struct {
 	OutputIndex int64 `json:"output_index"`
 	// The sequence number of this event.
 	SequenceNumber int64 `json:"sequence_number"`
+	// Cumulative token usage up to this chunk. Present only when `stream_options.chunk_include_usage` is
+	// enabled.
+	Usage OptNilResponseUsage `json:"usage"`
 }
 
 // GetType returns the value of Type.
@@ -18677,6 +18817,11 @@ func (s *ResponseTextDeltaEvent) GetSequenceNumber() int64 {
 	return s.SequenceNumber
 }
 
+// GetUsage returns the value of Usage.
+func (s *ResponseTextDeltaEvent) GetUsage() OptNilResponseUsage {
+	return s.Usage
+}
+
 // SetType sets the value of Type.
 func (s *ResponseTextDeltaEvent) SetType(val ResponseTextDeltaEventType) {
 	s.Type = val
@@ -18705,6 +18850,11 @@ func (s *ResponseTextDeltaEvent) SetOutputIndex(val int64) {
 // SetSequenceNumber sets the value of SequenceNumber.
 func (s *ResponseTextDeltaEvent) SetSequenceNumber(val int64) {
 	s.SequenceNumber = val
+}
+
+// SetUsage sets the value of Usage.
+func (s *ResponseTextDeltaEvent) SetUsage(val OptNilResponseUsage) {
+	s.Usage = val
 }
 
 // The type of the event. Always `response.output_text.delta`.
@@ -19079,6 +19229,9 @@ type ResponseTranscriptionTextDeltaEvent struct {
 	StartTime int64 `json:"start_time"`
 	// The end time of this transcription chunk in milliseconds.
 	EndTime int64 `json:"end_time"`
+	// Cumulative token usage up to this chunk. Present only when `stream_options.chunk_include_usage` is
+	// enabled.
+	Usage OptNilResponseUsage `json:"usage"`
 }
 
 // GetType returns the value of Type.
@@ -19121,6 +19274,11 @@ func (s *ResponseTranscriptionTextDeltaEvent) GetEndTime() int64 {
 	return s.EndTime
 }
 
+// GetUsage returns the value of Usage.
+func (s *ResponseTranscriptionTextDeltaEvent) GetUsage() OptNilResponseUsage {
+	return s.Usage
+}
+
 // SetType sets the value of Type.
 func (s *ResponseTranscriptionTextDeltaEvent) SetType(val ResponseTranscriptionTextDeltaEventType) {
 	s.Type = val
@@ -19159,6 +19317,11 @@ func (s *ResponseTranscriptionTextDeltaEvent) SetStartTime(val int64) {
 // SetEndTime sets the value of EndTime.
 func (s *ResponseTranscriptionTextDeltaEvent) SetEndTime(val int64) {
 	s.EndTime = val
+}
+
+// SetUsage sets the value of Usage.
+func (s *ResponseTranscriptionTextDeltaEvent) SetUsage(val OptNilResponseUsage) {
+	s.Usage = val
 }
 
 // The type of the event. Always `response.transcription_text.delta`.
@@ -19784,6 +19947,8 @@ type ResponsesRequest struct {
 	// A routing hint for prompt cache affinity.
 	PromptCacheKey   OptString `json:"prompt_cache_key"`
 	SafetyIdentifier OptString `json:"safety_identifier"`
+	// Options for streaming responses.
+	StreamOptions OptResponsesStreamOptions `json:"stream_options"`
 }
 
 // GetInput returns the value of Input.
@@ -19906,6 +20071,11 @@ func (s *ResponsesRequest) GetSafetyIdentifier() OptString {
 	return s.SafetyIdentifier
 }
 
+// GetStreamOptions returns the value of StreamOptions.
+func (s *ResponsesRequest) GetStreamOptions() OptResponsesStreamOptions {
+	return s.StreamOptions
+}
+
 // SetInput sets the value of Input.
 func (s *ResponsesRequest) SetInput(val ResponsesInput) {
 	s.Input = val
@@ -20024,6 +20194,27 @@ func (s *ResponsesRequest) SetPromptCacheKey(val OptString) {
 // SetSafetyIdentifier sets the value of SafetyIdentifier.
 func (s *ResponsesRequest) SetSafetyIdentifier(val OptString) {
 	s.SafetyIdentifier = val
+}
+
+// SetStreamOptions sets the value of StreamOptions.
+func (s *ResponsesRequest) SetStreamOptions(val OptResponsesStreamOptions) {
+	s.StreamOptions = val
+}
+
+// Ref: #/components/schemas/ResponsesStreamOptions
+type ResponsesStreamOptions struct {
+	// Whether to include cumulative token usage info in each streamed delta event.
+	ChunkIncludeUsage OptBool `json:"chunk_include_usage"`
+}
+
+// GetChunkIncludeUsage returns the value of ChunkIncludeUsage.
+func (s *ResponsesStreamOptions) GetChunkIncludeUsage() OptBool {
+	return s.ChunkIncludeUsage
+}
+
+// SetChunkIncludeUsage sets the value of ChunkIncludeUsage.
+func (s *ResponsesStreamOptions) SetChunkIncludeUsage(val OptBool) {
+	s.ChunkIncludeUsage = val
 }
 
 // Ref: #/components/schemas/ServiceTier
